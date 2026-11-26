@@ -1,0 +1,32 @@
+{
+  "description": "How many of the first non-trivial zeros of the Riemann zeta function had been shown to lie on the critical line, by year. Only 'first N zeros' computations are listed; computations of zeros near a large height (e.g. Odlyzko's) are not, since they don't extend the range checked from the bottom.",
+  "asOf": "2026-11-26",
+  "tableSource": "Counts and years as listed in Wikipedia, 'Riemann hypothesis', section 'Numerical calculations' (https://en.wikipedia.org/wiki/Riemann_hypothesis#Numerical_calculations), accessed 2026-11-26, cross-checked with the original papers where named.",
+  "kinds": {
+    "published": "published in a journal or proceedings",
+    "unpublished": "announced or reported, not published in a refereed journal",
+    "interval": "published, with every step checked in rigorous interval arithmetic"
+  },
+  "entries": [
+    { "year": 1859, "approx": true, "zeros": 3, "who": "Bernhard Riemann", "kind": "unpublished", "note": "in his private notes, found by Siegel", "source": "C. L. Siegel, Über Riemanns Nachlaß zur analytischen Zahlentheorie (1932); count as in the Wikipedia table" },
+    { "year": 1903, "zeros": 15, "who": "J. P. Gram", "kind": "published", "source": "J. P. Gram, Note sur les zéros de la fonction ζ(s) de Riemann, Acta Math. 27 (1903)" },
+    { "year": 1914, "zeros": 79, "who": "R. J. Backlund", "kind": "published", "note": "all zeros up to height 200", "source": "R. J. Backlund (1914); count and height as in the Wikipedia table" },
+    { "year": 1925, "zeros": 138, "who": "J. I. Hutchinson", "kind": "published", "note": "all zeros up to height 300", "source": "J. I. Hutchinson, On the roots of the Riemann zeta function, Trans. Amer. Math. Soc. 27 (1925)" },
+    { "year": 1935, "zeros": 195, "who": "E. C. Titchmarsh", "kind": "published", "source": "E. C. Titchmarsh (1935); count as in the Wikipedia table" },
+    { "year": 1936, "zeros": 1041, "who": "E. C. Titchmarsh and L. J. Comrie", "kind": "published", "source": "E. C. Titchmarsh (1936), with computations by L. J. Comrie; count as in the Wikipedia table" },
+    { "year": 1953, "zeros": 1104, "who": "A. M. Turing", "kind": "published", "note": "the first use of Turing's method for certifying the count", "source": "A. M. Turing, Some calculations of the Riemann zeta-function, Proc. London Math. Soc. (3) 3 (1953)" },
+    { "year": 1956, "zeros": 25000, "who": "D. H. Lehmer", "kind": "published", "note": "15,000 and then 25,000 zeros, in two papers", "source": "D. H. Lehmer, On the roots of the Riemann zeta-function, Acta Math. 95 (1956), and a sequel the same year; counts as in the Wikipedia table" },
+    { "year": 1958, "zeros": 35337, "who": "N. A. Meller", "kind": "published", "source": "N. A. Meller (1958); count as in the Wikipedia table" },
+    { "year": 1966, "zeros": 250000, "who": "R. S. Lehman", "kind": "published", "source": "R. S. Lehman (1966); count as in the Wikipedia table" },
+    { "year": 1968, "zeros": 3500000, "who": "J. B. Rosser, J. M. Yohe and L. Schoenfeld", "kind": "published", "source": "Rosser, Yohe and Schoenfeld (1969, reporting a 1968 computation); count as in the Wikipedia table" },
+    { "year": 1977, "zeros": 40000000, "who": "R. P. Brent", "kind": "published", "source": "R. P. Brent (1977); count as in the Wikipedia table" },
+    { "year": 1979, "zeros": 81000001, "who": "R. P. Brent", "kind": "published", "source": "R. P. Brent (1979); count as in the Wikipedia table" },
+    { "year": 1982, "zeros": 200000001, "who": "R. P. Brent, J. van de Lune, H. J. J. te Riele and D. T. Winter", "kind": "published", "source": "Brent, van de Lune, te Riele and Winter (1982); count as in the Wikipedia table" },
+    { "year": 1983, "zeros": 300000001, "who": "J. van de Lune and H. J. J. te Riele", "kind": "published", "source": "van de Lune and te Riele (1983); count as in the Wikipedia table" },
+    { "year": 1986, "zeros": 1500000001, "who": "J. van de Lune, H. J. J. te Riele and D. T. Winter", "kind": "published", "source": "van de Lune, te Riele and Winter (1986); count as in the Wikipedia table" },
+    { "year": 2001, "zeros": 10000000000, "who": "J. van de Lune", "kind": "unpublished", "source": "J. van de Lune (2001, unpublished); count as in the Wikipedia table" },
+    { "year": 2004, "zeros": 900000000000, "who": "S. Wedeniwski (ZetaGrid)", "kind": "unpublished", "note": "a distributed computation on volunteers' machines", "source": "S. Wedeniwski, ZetaGrid (2004); count as in the Wikipedia table" },
+    { "year": 2004, "zeros": 10000000000000, "who": "X. Gourdon and P. Demichel", "kind": "unpublished", "note": "reported in a preprint, not in a refereed journal", "source": "X. Gourdon (with P. Demichel), The 10^13 first zeros of the Riemann zeta function (2004 preprint); count as in the Wikipedia table" },
+    { "year": 2021, "zeros": 12363153437138, "who": "D. Platt and T. Trudgian", "kind": "interval", "note": "all zeros up to height 3·10¹², checked rigorously", "source": "D. Platt and T. Trudgian, The Riemann hypothesis is true up to 3·10^12, Bull. London Math. Soc. 53 (2021), 792–797" }
+  ]
+}

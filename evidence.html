@@ -39,95 +39,236 @@
       <h1>What We Know — and What We Don't</h1>
       <p class="lede">Isn't it basically true already? What has actually been proved?</p>
 
-      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
-           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
-      <aside class="page-brief">
-        <h2>Page brief <span>(placeholder)</span></h2>
-        <h3>What this page explains</h3>
-        <p>The honest state of the art: trillions of zeros verified on the line; a positive proportion (over 40%) proved to be on the line; zero-free regions near Re(s) = 1; density estimates showing most zeros are near the line; recent progress (e.g. Guth–Maynard 2024); and the striking gap — we cannot even rule out zeros arbitrarily close to Re(s) = 1. Also why numerical evidence, however vast, isn't a proof here.</p>
-        <h3>Why it's here</h3>
-        <p>Readers naturally ask whether RH is 'basically settled'. Separating evidence from proof, and stating precisely what is known, is central to the accuracy bar and protects against the common overstatements found online.</p>
-        <dl>
-          <dt>Builds on</dt><dd><a href="zeros.html">The Zeros and the Critical Line</a>, <a href="history.html">The Story of the Problem</a></dd>
-          <dt>Leads to</dt><dd><a href="why-it-matters.html">Why It Matters</a></dd>
-        </dl>
-        <h3>Intuitive layer (main text)</h3>
-        <ul>
-          <li>Computers have checked trillions of zeros — all on the line</li>
-          <li>Mathematicians have proved a big fraction lie on the line, but not all</li>
-          <li>Proved: no zeros on the edge Re(s) = 1 (that's the PNT); not proved: a zero-free band of any fixed width</li>
-          <li>Why big numbers can fool us: Skewes-type phenomena</li>
-        </ul>
-        <h3>Go-deeper layer</h3>
-        <ul>
-          <li>Classical and Vinogradov–Korobov zero-free regions</li>
-          <li>Proportion results: Selberg, Levinson (1/3), Conrey (2/5), later improvements</li>
-          <li>Zero-density estimates, the density hypothesis, and Guth–Maynard's improvement of Ingham's bound</li>
-          <li>Rigorous verification (e.g. Platt–Trudgian 2021) vs. large non-rigorous computations</li>
-        </ul>
-        <h3>Visualizations</h3>
-        <ul>
-          <li>How far we've checked (visualizations/verification-history.js)</li>
-          <li>Map of the critical strip (visualizations/critical-strip.js)</li>
-        </ul>
-        <h3>Accuracy checks before publishing</h3>
-        <ul>
-          <li>Date-stamp the page ('as of …') — records change</li>
-          <li>Cite every record (verification height, proportion, density exponent) to a paper</li>
-          <li>Don't name or rate specific individuals' claimed proofs</li>
-        </ul>
-      </aside>
+      <p class="callout"><strong>As of 26 November 2026.</strong> Records in this subject change. Every number on
+        this page is dated and cited, and the page will be updated when they change.</p>
+
+      <p>Trillions of zeros have been checked, and every one is on the critical line. It is tempting to conclude
+        that the Riemann Hypothesis is "basically true". This page separates what has been <em>proved</em> from
+        what has been <em>observed</em>, and explains why, for this problem in particular, observation is a weak
+        guide. It starts with the newest development.</p>
+
+    <section id="a-proof-announced">
+      <h2>A proof announced (November 2026)</h2>
+      <p>On 20 November 2026 the mathematician Levent Alpöge released a proof of the Riemann Hypothesis. It is
+        not written as a conventional paper. It is a <a href="resources.html#formal-proof"><em>formal proof</em></a> in Lean, a programming language in
+        which every logical step of a proof is checked by computer. In a short accompanying note he writes that he
+        found the proof working with Claude, an AI model made by Anthropic; that the same method also proves the
+        Generalized Riemann Hypothesis (the version for related functions, see the
+        <a href="connections.html">connections page</a>); and that the argument is very long, so for now he is
+        presenting only the formal version and intends to write a proper human-readable account
+        <a class="cite" href="resources.html#src-alpoge-2026">[Alpöge 2026]</a>.</p>
+      <p>On 21 November the Lean FRO and the Mathlib Initiative, the groups that maintain Lean and its main
+        library of mathematics, published a joint statement
+        <a class="cite" href="resources.html#src-lean-rh-2026">[Lean FRO and Mathlib Initiative]</a>. It reports
+        that two independent tools confirmed the theorem proved is exactly the Riemann Hypothesis as Mathlib
+        states it (a statement already vetted by experts in Lean and number theory), and that the proof was checked
+        by Lean's own kernel and by several independently written checkers. It concludes: "We hereby certify that
+        both the statement and the proof of the Riemann Hypothesis are correct."</p>
+      <p>What this does and doesn't settle, as of this page's date:</p>
+      <ul>
+        <li><strong>Done:</strong> a machine-checked proof whose formal statement has been matched to the
+          hypothesis, certified by the people who build and maintain the checking software.</li>
+        <li><strong>Not yet done:</strong> a proof that mathematicians can read and understand, conventional peer
+          review, and the broad assessment by the mathematical community that normally marks a problem as solved.
+          The Clay Mathematics Institute, which offers a prize for the problem, only considers a solution two years
+          after it is published in a qualifying journal, and after it has gained general acceptance
+          <a class="cite" href="resources.html#src-clay-rules">[Clay rules]</a>.</li>
+      </ul>
+      <p>Because that assessment is still under way, the rest of this site explains the problem as it has stood
+        since 1859, and this page describes what was established by ordinary means before the announcement.
+        We will update both as things develop.</p>
+    </section>
 
     <section id="numerical-evidence">
       <h2>Numerical evidence</h2>
-      <p class="todo">TODO: How many zeros have been checked and how.</p>
+      <p>The method from the <a href="zeros.html#counting-and-checking">zeros page</a> (count the zeros in the
+        strip, count the sign changes on the line, compare) has been run by hand, by mechanical calculator and by
+        computer for over a century. Riemann himself computed the first few zeros, as Siegel discovered in his
+        unpublished notes. Gram checked 15 in 1903; Turing, 1,104 in 1953. In 2021 David Platt and Tim Trudgian
+        checked every zero up to height \(3 \times 10^{12}\), the first 12,363,153,437,138 of them, with every
+        step done in rigorous interval arithmetic
+        <a class="cite" href="resources.html#src-platt-trudgian-2021">[Platt &amp; Trudgian 2021]</a>. All of
+        them are on the line, and all are simple (not repeated).</p>
       <figure class="viz" data-viz="verification-history">
-        <div class="viz-placeholder">Visualization: <strong>How far we've checked</strong> — Log-scale chart of how many zeros (or what height) were verified on the line, by year, from Riemann's own few to today. <code>visualizations/verification-history.js</code></div>
+        <div class="viz-mount"></div>
+        <figcaption>How many of the first zeros had been checked to lie on the critical line, by year (vertical
+          axis logarithmic: each gridline is 100 times the one below). Hollow points were never published in a
+          refereed journal; the diamond is Platt and Trudgian's rigorous computation. Point at a record for its
+          details and source. Counts and years follow the table in
+          <a href="resources.html#src-verification-table">Wikipedia's article</a>, cross-checked with the
+          original papers where named.</figcaption>
       </figure>
+      <p>Other computations have looked far higher up, at blocks of zeros near heights like \(10^{20}\) and
+        beyond, without checking everything below them. They too found every zero on the line.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Rigorous vs. non-rigorous computations</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: rigorous and non-rigorous computations</summary>
+        <p>A computer works with numbers of limited precision, so every value of \(Z(t)\) it produces is slightly
+          off. A sign change of a computed value proves a zero only if the error is known to be smaller than the
+          value itself. A computation is <em>rigorous</em> when every such error is bounded: by careful analysis of
+          the formulas' truncation errors and the rounding in each operation, or, as Platt and Trudgian did, by
+          interval arithmetic, in which each number is carried as an interval guaranteed to contain the true
+          value.</p>
+        <p>Rigour also needs the count of zeros to be exact (Turing's method, on the
+          <a href="zeros.html#counting-and-checking">zeros page</a>). Some of the largest computations, such as the
+          2004 distributed project ZetaGrid and Gourdon and Demichel's 10<sup>13</sup> zeros, were reported but
+          not published in refereed journals. This site's own table of 10,000 zeros is not rigorous either: it
+          uses ordinary double precision, checked against the LMFDB.</p>
       </details>
     </section>
 
     <section id="proven-many-zeros-on-the-line">
       <h2>Proven: many zeros on the line</h2>
-      <p class="todo">TODO: Positive-proportion results.</p>
+      <p>Computers can only ever check finitely many zeros. Proofs have to handle all infinitely many at once.
+        Hardy proved in 1914 that infinitely many lie on the line; Atle Selberg proved in 1942 that a positive
+        <em>proportion</em> do. Since then the proportion has been pushed up in a sequence of hard-won steps
+        <a class="cite" href="resources.html#src-proportion">[proportion records]</a>:</p>
+      <div class="table-scroll">
+        <table class="number-table">
+          <caption>Proportion of non-trivial zeros proved to lie on the critical line (in the long run, counting
+            zeros up to height \(T\) as \(T\) grows).</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Who</th><th scope="col">At least</th></tr></thead>
+          <tbody>
+            <tr><td>1942</td><td>Selberg</td><td>a positive proportion</td></tr>
+            <tr><td>1974</td><td>Levinson</td><td>1/3</td></tr>
+            <tr><td>1989</td><td>Conrey</td><td>2/5</td></tr>
+            <tr><td>2020</td><td>Pratt, Robles, Zaharescu, Zeindler</td><td>5/12 (about 41.7%)</td></tr>
+            <tr><td>2026</td><td>Alpöge, Furman (preprint, Lean-verified)</td><td>2/3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The 2026 result, posted in August 2026, also shows that these zeros are simple; with a refinement it
+        reaches 67.25% <a class="cite" href="resources.html#src-alpoge-furman-2026">[Alpöge &amp; Furman 2026]</a>.
+        As of this page's date it is a preprint, accompanied by a Lean formalization. Even 100% "in proportion"
+        would not prove the hypothesis: a proportion can be 100% while infinitely many exceptions remain, as long
+        as they become ever rarer.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Mollifier method; proportion records</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: how proportion results work</summary>
+        <p>Let \(N(T)\) count the zeros with \(0 &lt; \gamma \le T\) and \(N_0(T)\) those on the line. A
+          proportion result says \(N_0(T) \ge \kappa\, N(T)\) for all large \(T\). Levinson's method counts zeros
+          of a combination of \(\zeta\) and its derivative \(\zeta'\) off the line, using an averaging argument
+          (the argument principle applied to a rectangle just left of the line). The quantity being averaged
+          swings wildly, so it is first multiplied by a "mollifier", a short Dirichlet polynomial chosen to
+          approximate \(1/\zeta\) and damp the swings. Longer and more elaborate mollifiers gave each improvement
+          up to 5/12. The 2026 preprint reports a different method and treats the mollifier records (5/12 for
+          zeros on the line) as the previous state of the art
+          <a class="cite" href="resources.html#src-alpoge-furman-2026">[Alpöge &amp; Furman 2026]</a>.</p>
       </details>
     </section>
 
     <section id="proven-regions-with-no-zeros">
       <h2>Proven: regions with no zeros</h2>
-      <p class="todo">TODO: Zero-free region near Re(s) = 1.</p>
-      <figure class="viz" data-viz="critical-strip">
-        <div class="viz-placeholder">Visualization: <strong>Map of the critical strip</strong> — The s-plane with pole, trivial zeros, critical strip, critical line, and computed non-trivial zeros; optional overlay of the proven zero-free region. <code>visualizations/critical-strip.js</code></div>
+      <p>Coming at it from the other side: instead of showing zeros are <em>on</em> the line, show they are
+        <em>not</em> elsewhere. The 1896 proof of the Prime Number Theorem rests on exactly such a fact: no zeros
+        on the edge \(\sigma = 1\). Soon afterwards de la Vallée Poussin widened this to a thin
+        <a href="resources.html#zero-free-region">zero-free region</a>, a band just to
+        the left of that edge, whose width shrinks slowly as \(t\) grows. The best explicit version known today
+        says there are no zeros with</p>
+      \[ \sigma \;\ge\; 1 - \frac{1}{5.558691\,\ln|t|} \qquad \text{for } |t| \ge 2, \]
+      <p>proved by Michael Mossinghoff, Tim Trudgian and Andrew Yang
+        <a class="cite" href="resources.html#src-zero-free-mty">[Mossinghoff, Trudgian &amp; Yang]</a>. By the
+        mirror symmetry there is a matching band near \(\sigma = 0\). Here it is on the map from the zeros page,
+        zoomed in on the strip:</p>
+      <figure class="viz" data-viz="critical-strip" data-options='{"tMax": 100, "xRange": [-0.15, 1.15], "zeroFree": true}'>
+        <div class="viz-mount"></div>
+        <figcaption>The critical strip, stretched sideways. Green: the proven zero-free bands, drawn from the
+          formula above, \(\sigma \ge 1 - 1/(5.558691 \ln|t|)\) and its mirror image (no band is drawn below
+          \(|t| = 2\), where the formula doesn't apply, although there are no zeros there at all). At \(t = 100\)
+          each band is about 0.039 wide; at \(t = 10{,}000\), about 0.020. The bands get narrower forever: nobody
+          has proved a zero-free band of any fixed width, however thin.</figcaption>
       </figure>
+      <p>That last point is the striking gap. The hypothesis says the zero-free region is everything except the
+        single line \(\sigma = \tfrac12\). What has been proved, by ordinary means, can't even rule out zeros with
+        real part 0.999 at some enormous height.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Vinogradov–Korobov</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: the classical and Vinogradov–Korobov regions</summary>
+        <p>The classical region has the shape \(\sigma \ge 1 - c/\ln|t|\). Its proof uses the inequality
+          \(3 + 4\cos\theta + \cos 2\theta \ge 0\), applied to \(\ln|\zeta|\) at \(\sigma\), \(\sigma + it\) and
+          \(\sigma + 2it\). Together with the pole at \(s = 1\), a zero very close to the line \(\sigma = 1\) at height
+          \(t\) would force \(\zeta\) to be larger near \(\sigma + 2it\) than known upper bounds allow. Improving the constant \(c\) (equivalently, lowering the 5.558691 above)
+          comes from better trigonometric inequalities and sharper bounds on \(\zeta\).</p>
+        <p>Vinogradov's and Korobov's methods (1958) bound \(\zeta\) far better high up the strip and give
+          regions of the shape</p>
+        \[ \sigma \ge 1 - \frac{c}{(\ln|t|)^{2/3}(\ln\ln|t|)^{1/3}}, \]
+        <p>wider than the classical band once \(|t|\) is astronomically large. Explicit constants exist for this
+          shape too, and the best-known region at each height is whichever is wider there
+          <a class="cite" href="resources.html#src-zero-free-mty">[Mossinghoff, Trudgian &amp; Yang]</a>. Neither
+          shape reaches a fixed distance from \(\sigma = 1\).</p>
       </details>
     </section>
 
     <section id="proven-most-zeros-are-near-the-line">
       <h2>Proven: most zeros are near the line</h2>
-      <p class="todo">TODO: Density estimates; recent progress.</p>
+      <p>Between "on the line" and "not near the edge" there is a third kind of result: zeros far from the line
+        are <em>rare</em>. Already in 1914 Harald Bohr and Edmund Landau showed that, for any distance you choose,
+        all but a vanishing fraction of the zeros lie within that distance of the critical line
+        <a class="cite" href="resources.html#src-bohr-landau">[Bohr &amp; Landau 1914]</a>.</p>
+      <p><a href="resources.html#zero-density-estimate"><em>Zero-density estimates</em></a> make this quantitative. They bound how many zeros up to height \(T\)
+        could have real part at least \(\sigma\). For example, for zeros with real part at least \(\tfrac34\):</p>
+      <ul>
+        <li>Albert Ingham's 1940 bound allows at most about \(T^{0.6}\) of them;</li>
+        <li>Larry Guth and James Maynard (2024, published 2026) cut this to about \(T^{5/9} \approx T^{0.556}\),
+          the first improvement there in over 80 years
+          <a class="cite" href="resources.html#src-guth-maynard">[Guth &amp; Maynard]</a>;</li>
+        <li>the conjectured "density hypothesis" would give about \(T^{0.5}\);</li>
+        <li>the Riemann Hypothesis says there are none.</li>
+      </ul>
+      <p>For comparison, there are about \(\tfrac{T}{2\pi}\ln T\) zeros up to height \(T\) in total, so all of these
+        bounds say that zeros off the line, if any, are a vanishing minority.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Density hypothesis; Guth–Maynard</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: the density hypothesis and Guth–Maynard</summary>
+        <p>Let \(N(\sigma, T)\) be the number of zeros \(\beta + i\gamma\) with \(\beta \ge \sigma\) and
+          \(0 &lt; \gamma \le T\). Estimates take the form \(N(\sigma, T) \le T^{A(1-\sigma) + o(1)}\). Ingham
+          (1940) proved \(N(\sigma, T) \le T^{3(1-\sigma)/(2-\sigma) + o(1)}\), and Huxley (1972)
+          \(N(\sigma, T) \le T^{3(1-\sigma)/(3\sigma-1) + o(1)}\), better for \(\sigma &gt; \tfrac34\); together
+          they give \(A = 12/5 = 2.4\) for every \(\sigma\). At \(\sigma = \tfrac34\) the two coincide, at
+          \(T^{3/5}\), and that is where any improvement had to happen. Guth and Maynard prove
+          \(N(\sigma, T) \le T^{15(1-\sigma)/(3+5\sigma) + o(1)}\), which at \(\sigma = \tfrac34\) is
+          \(T^{5/9}\); combined with Ingham's bound for \(\sigma \le \tfrac{7}{10}\) it gives \(A = 30/13 \approx
+          2.31\) for every \(\sigma\), the first improvement to Huxley's exponent in half a century. The
+          <em>density hypothesis</em> is \(A = 2\), which at \(\sigma = \tfrac34\) means \(T^{1/2}\)
+          <a class="cite" href="resources.html#src-guth-maynard">[Guth &amp; Maynard]</a>.</p>
+        <p>The density hypothesis is enough for many of the applications of RH to primes in short intervals,
+          which is why progress on \(A\) matters even though it doesn't approach a proof of RH. Guth and Maynard's
+          key new ingredient is an estimate for how often a Dirichlet polynomial \(\sum_{n \sim N} b_n n^{-it}\)
+          can take unusually large values.</p>
       </details>
     </section>
 
     <section id="why-evidence-isn-t-proof">
       <h2>Why evidence isn't proof</h2>
-      <p class="todo">TODO: Skewes-type examples; slowly growing quantities.</p>
+      <p>Twelve trillion confirmations sound overwhelming. In number theory they can mean surprisingly little,
+        because the interesting behaviour often only starts at sizes no computer will ever reach.</p>
+      <ul>
+        <li><strong>Gauss's curve versus the primes.</strong> \(\operatorname{li}(x)\) is bigger than \(\pi(x)\)
+          for every \(x\) anyone has ever computed. Yet Littlewood proved in 1914 that the order flips infinitely
+          often. Where the first flip happens is unknown; the earliest place one is known to happen is near
+          \(1.4 \times 10^{316}\), far beyond any computation
+          <a class="cite" href="resources.html#src-littlewood-1914">[Littlewood 1914]</a>
+          <a class="cite" href="resources.html#src-bays-hudson-2000">[Bays &amp; Hudson 2000]</a>. (See the
+          <a href="primes.html#the-prime-number-theorem">primes page</a>.)</li>
+        <li><strong>The Mertens conjecture.</strong> A statement about prime factors, slightly stronger than RH,
+          that held for every number checked, was disproved in 1985 by Andrew Odlyzko and Herman te Riele, without
+          ever finding an explicit counterexample: it is known one exists, astronomically far out
+          <a class="cite" href="resources.html#src-odlyzko-te-riele-1985">[Odlyzko &amp; te Riele 1985]</a>.
+          (The <a href="why-it-matters.html">next page</a> has the details.)</li>
+        <li><strong>Slowly growing effects.</strong> The small irregularities in how the zeros are spaced, the
+          correction \(S(T)\) in the zero count on the zeros page, are known to be unbounded, but typically grow
+          like \(\sqrt{\ln\ln T}\) <a class="cite" href="resources.html#src-selberg-s">[Selberg]</a>. Between
+          \(T = 10^{3}\) and \(T = 10^{12}\), \(\ln\ln T\) only goes from about 1.9 to 3.3. If anything unusual
+          happens to the zeros, it may well be at heights where such quantities are much larger, far beyond
+          \(10^{12}\).</li>
+      </ul>
     </section>
 
     <section id="claimed-proofs">
       <h2>Claimed proofs</h2>
-      <p class="todo">TODO: Brief, neutral note that many proofs have been claimed, none accepted.</p>
+      <p>Over the years many people, some professional mathematicians among them, have announced proofs (and
+        disproofs) of the Riemann Hypothesis. Until November 2026 none had been accepted, and this site does not
+        list or assess them. The November 2026 announcement above is described separately because it is the first
+        to come with a complete formal proof certified by the maintainers of the proof-checking system it was
+        written in; its assessment by the mathematical community is, as of this page's date, still under way.</p>
+      <p>Next: <a href="why-it-matters.html">Why It Matters</a>, what a proof (or a disproof) means for the rest of
+        mathematics.</p>
     </section>
     </article>
 

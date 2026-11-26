@@ -39,76 +39,164 @@
       <h1>How the Zeros Control the Primes</h1>
       <p class="lede">Why would the location of some zeros tell us anything about prime numbers?</p>
 
-      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
-           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
-      <aside class="page-brief">
-        <h2>Page brief <span>(placeholder)</span></h2>
-        <h3>What this page explains</h3>
-        <p>Riemann's explicit formula: the prime-counting staircase equals a smooth main term minus a sum of oscillating corrections, one per zero. Each zero contributes a wave whose size is set by its real part; if every real part is 1/2, the error in the Prime Number Theorem is as small as it can be (about √x · ln x).</p>
-        <h3>Why it's here</h3>
-        <p>This answers the 'so what?' that every reader carries from the Primes page: it shows concretely, with a reconstruction they can watch, that the zeros are the primes in disguise. It turns RH from a curiosity about a function into a statement about primes.</p>
-        <dl>
-          <dt>Builds on</dt><dd><a href="primes.html">The Primes</a>, <a href="zeros.html">The Zeros and the Critical Line</a></dd>
-          <dt>Leads to</dt><dd><a href="history.html">The Story of the Problem</a></dd>
-        </dl>
-        <h3>Intuitive layer (main text)</h3>
-        <ul>
-          <li>Start with the smooth curve, add the waves from zeros one by one, watch the staircase appear</li>
-          <li>Each zero is a 'harmonic' of the primes (flag this as analogy, not mechanism)</li>
-          <li>A zero off the line would create a wave that grows too fast — a bigger error</li>
-        </ul>
-        <h3>Go-deeper layer</h3>
-        <ul>
-          <li>von Mangoldt's explicit formula for ψ(x) = x − Σ x^ρ/ρ − ln 2π − ½ ln(1 − x^{−2})</li>
-          <li>Riemann's R(x) and its relation to π(x)</li>
-          <li>von Koch (1901): RH ⇔ π(x) = Li(x) + O(√x ln x)</li>
-          <li>Why Re(ρ) controls the size of x^ρ</li>
-        </ul>
-        <h3>Visualizations</h3>
-        <ul>
-          <li>Primes rebuilt from zeros (visualizations/explicit-formula.js)</li>
-          <li>Prime-counting staircase (visualizations/prime-staircase.js)</li>
-        </ul>
-        <h3>Accuracy checks before publishing</h3>
-        <ul>
-          <li>Riemann sketched the formula in 1859; von Mangoldt proved it rigorously in 1895</li>
-          <li>The 'music of the primes' framing is a metaphor — label it</li>
-          <li>Be precise about which function (π, Π, ψ) each formula refers to</li>
-        </ul>
-      </aside>
+      <p>The <a href="primes.html">primes page</a> ended with a question: Gauss's smooth curve
+        \(\operatorname{Li}(x)\) tracks the prime count \(\pi(x)\) remarkably well, but how big can the gap
+        between them get? The <a href="zeros.html">zeros page</a> ended with a claim about where the zeros of
+        \(\zeta\) lie. This page connects the two. Riemann found an exact formula that rebuilds the prime
+        staircase out of the zeros, one zero at a time. Through it, the location of the zeros becomes a
+        statement about how far the primes can stray from Gauss's curve.</p>
 
     <section id="the-recipe">
       <h2>The recipe</h2>
-      <p class="todo">TODO: Main term plus one correction per zero, stated in words.</p>
+      <p>The cleanest version of the formula doesn't count primes one by one. It uses a weighted count called
+        <a href="resources.html#chebyshev-psi">Chebyshev's function</a> \(\psi(x)\) (the Greek letter psi):</p>
+      <ul>
+        <li>each prime \(p \le x\) counts \(\ln p\) instead of 1;</li>
+        <li>each prime power \(p^2, p^3, \ldots \le x\) also counts \(\ln p\).</li>
+      </ul>
+      <p>For example, the prime powers up to 10 are 2, 3, 4, 5, 7, 8, 9, so
+        \(\psi(10) = 3\ln 2 + 2\ln 3 + \ln 5 + \ln 7 \approx 7.83\). The weights are chosen to cancel the thinning
+        of the primes: near \(x\) a proportion of about \(1/\ln x\) of numbers are prime, and each counts about
+        \(\ln x\), so \(\psi(x)\) grows like \(x\) itself. That \(\psi(x)\) is approximately \(x\) is exactly the
+        <a href="resources.html#prime-number-theorem">Prime Number Theorem</a> in another form. Like \(\pi(x)\),
+        \(\psi(x)\) is a staircase, but with steps of height \(\ln p\) at the prime powers.</p>
+      <p>Riemann sketched a formula of this kind in 1859, for a slightly different prime count (see "Go
+        deeper" at the end of the page) <a class="cite" href="resources.html#src-riemann-1859">[Riemann 1859]</a>.
+        Hans von Mangoldt proved Riemann's formula in 1895, together with this version for \(\psi\), now called
+        the <a href="resources.html#explicit-formula">explicit formula</a>
+        <a class="cite" href="resources.html#src-von-mangoldt-1895">[von Mangoldt 1895]</a>:</p>
+      \[ \psi(x) \;=\; \underbrace{x \;-\; \ln 2\pi \;-\; \tfrac12 \ln\left(1 - x^{-2}\right)}_{\text{smooth part}} \;-\; \underbrace{\sum_{\rho} \frac{x^\rho}{\rho}}_{\text{one wave per zero}} \]
+      <p>In words: the weighted prime count equals a smooth curve (essentially just \(x\); the other two terms
+        are tiny corrections), minus one oscillating term for every non-trivial zero \(\rho\). Nothing is
+        approximate here. Add up the waves from <em>all</em> the zeros and the result is exactly the
+        staircase, jumps included. (At a jump itself the formula gives the midpoint of the step.)</p>
       <details class="go-deeper">
-        <summary>Go deeper: von Mangoldt's formula for ψ(x)</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: von Mangoldt's formula, precisely, and where it comes from</summary>
+        <p>For \(x &gt; 1\), with \(\psi_0(x)\) equal to \(\psi(x)\) except at prime powers, where it is the
+          average of the values just before and after,</p>
+        \[ \psi_0(x) = x - \sum_\rho \frac{x^\rho}{\rho} - \ln 2\pi - \tfrac12 \ln\left(1 - x^{-2}\right). \]
+        <p>The sum over zeros only converges conditionally, so the order matters: take each zero together with
+          its mirror image \(\bar\rho\), in order of increasing height. A pair \(\rho = \tfrac12 + i\gamma\),
+          \(\bar\rho\) on the critical line contributes</p>
+        \[ \frac{x^\rho}{\rho} + \frac{x^{\bar\rho}}{\bar\rho} = 2\,\operatorname{Re}\frac{x^\rho}{\rho} = \frac{2\sqrt{x}\left(\tfrac12\cos(\gamma\ln x) + \gamma\sin(\gamma\ln x)\right)}{\tfrac14 + \gamma^2}, \]
+        <p>a wave in \(\ln x\) with "frequency" \(\gamma\) and amplitude about \(2\sqrt{x}/\gamma\). The last
+          term, \(-\tfrac12\ln(1 - x^{-2}) = \sum_{n\ge1} x^{-2n}/(2n)\), is the same kind of sum taken over the
+          trivial zeros \(\rho = -2n\).</p>
+        <p>Where it comes from: taking the logarithmic derivative of the
+          <a href="zeta.html#the-euler-product">Euler product</a> gives
+          \(-\zeta'(s)/\zeta(s) = \sum_{n} \Lambda(n)\, n^{-s}\), where \(\Lambda(n) = \ln p\) if \(n = p^k\) and 0
+          otherwise. So \(\psi(x) = \sum_{n \le x} \Lambda(n)\) is encoded in \(\zeta\). An integral formula
+          (Perron's) extracts it:
+          \(\psi_0(x) = \frac{1}{2\pi i}\int_{c - i\infty}^{c + i\infty} \left(-\frac{\zeta'(s)}{\zeta(s)}\right) \frac{x^s}{s}\, ds\)
+          for \(c &gt; 1\). Moving the line of integration to the left picks up a contribution from every point
+          where the integrand blows up: \(x\) from the pole of \(\zeta\) at 1, \(-x^\rho/\rho\) from each zero,
+          \(-\ln 2\pi = -\zeta'(0)/\zeta(0)\) from \(s = 0\), and the trivial-zero terms. Making this rigorous,
+          in particular controlling the sum over infinitely many zeros, is what von Mangoldt did
+          <a class="cite" href="resources.html#src-edwards">[Edwards]</a>.</p>
       </details>
     </section>
 
     <section id="watching-it-work">
       <h2>Watching it work</h2>
-      <p class="todo">TODO: Reconstruction with N zeros.</p>
-      <figure class="viz" data-viz="explicit-formula">
-        <div class="viz-placeholder">Visualization: <strong>Primes rebuilt from zeros</strong> — ψ(x) (or π(x)) reconstructed from the main term plus the first N zero contributions; slider for N sharpens the staircase. <code>visualizations/explicit-formula.js</code></div>
+      <p>Start with no zeros at all: the formula is then just the smooth part, a gently rising curve. Now add
+        the zeros, in pairs (each zero with its mirror image below the real axis), starting from the lowest.
+        Each pair adds one wave. With a handful of waves the curve begins to wobble; with a few hundred, flat
+        stretches and sudden rises appear; with a thousand it is clearly the staircase, with its jumps in exactly
+        the right places:</p>
+      <figure class="viz" data-viz="explicit-formula" data-options='{"xMax": 50, "n": 10, "x": 20.5}'>
+        <div class="viz-mount"></div>
+        <figcaption>The true \(\psi(x)\) (orange staircase) and the explicit formula using the first \(N\) pairs
+          of zeros from this site's table (blue). With \(N = 0\) the formula is the smooth part alone. As
+          \(N\) grows the jumps sharpen at the prime powers: by \(N = 1000\) the formula jumps by about 1.94 at
+          \(x = 7\) (the step is \(\ln 7 \approx 1.95\)) and by about 0.68 at \(x = 8 = 2^3\) (\(\ln 2 \approx
+          0.69\)). Over \(2 \le x \le 100\) the average gap between formula and staircase falls from 1.20 with no
+          zeros to 0.75, 0.29 and 0.07 with 10, 100 and 1,000 pairs. Small ripples remain near each jump: the
+          price of stopping after finitely many waves.</figcaption>
       </figure>
-      <figure class="viz" data-viz="prime-staircase">
-        <div class="viz-placeholder">Visualization: <strong>Prime-counting staircase</strong> — π(x) against x/ln x and Li(x), zoomable from x≈100 to x≈10^7: jagged up close, smooth from afar; Li(x) is the better fit. <code>visualizations/prime-staircase.js</code></div>
-      </figure>
+      <p>It is hard to overstate how strange this is. The primes, defined by divisibility, appear here as the
+        sum of smooth oscillations, and the "frequencies" of the oscillations are the heights \(\gamma\) of the
+        zeros \(\tfrac12 + i\gamma\). The comparison with music, a sound built from pure tones whose pitches are
+        set by the zeros, has given the subject a popular name, "the music of the primes"
+        <a class="cite" href="resources.html#src-du-sautoy">[du Sautoy]</a>. It is a metaphor: the waves are
+        oscillations in \(\ln x\), nothing is actually sounding, and the formula is not a physical mechanism.
+        But it captures something real. The zeros are to the primes roughly what a list of frequencies is to a
+        sound.</p>
     </section>
 
     <section id="why-the-real-part-matters">
       <h2>Why the real part matters</h2>
-      <p class="todo">TODO: |x^ρ| = x^{Re ρ}: zeros on the line give the smallest possible waves.</p>
+      <p>How big is the wave from a single zero \(\rho = \beta + i\gamma\)? The size of \(x^\rho\) depends only
+        on the real part of \(\rho\), for the same reason as on the
+        <a href="complex.html#raising-n-to-a-complex-power">complex numbers page</a>: the imaginary part only
+        turns it.</p>
+      \[ \left|x^{\rho}\right| = x^{\beta}. \]
+      <p>So a zero on the critical line, with \(\beta = \tfrac12\), contributes a wave of size about \(\sqrt{x}\)
+        (divided by \(|\rho|\)). That is tiny compared with the main term \(x\): at \(x = 10^{12}\),
+        \(\sqrt{x}\) is a million, a millionth of \(x\). A zero <em>off</em> the line would be different. Its
+        partner on the other side of the line has real part \(1 - \beta\), and the one with the larger real
+        part wins: if \(\beta = 0.8\), its wave would grow like \(x^{0.8}\), which at \(x = 10^{12}\) is about
+        four billion, four thousand times bigger.</p>
+      <p>In general, the error \(\psi(x) - x\) is about as large as \(x^{\Theta}\), where \(\Theta\) is the
+        largest real part of any zero. (More precisely, it is never much bigger than that, and infinitely often
+        it is nearly that big.) Since many zeros are known to lie on the line, \(\Theta\) is at least
+        \(\tfrac12\). The Riemann Hypothesis is the claim that \(\Theta = \tfrac12\): the best case possible,
+        in which the primes stray from their average behaviour as little as they possibly could.</p>
+      <p>This also shows what the <a href="primes.html#the-prime-number-theorem">Prime Number Theorem</a>
+        needed. For \(\psi(x)\) to be close to \(x\) <em>in proportion</em>, it is enough that no zero has real
+        part exactly 1, which is what Hadamard and de la Vallée Poussin proved in 1896
+        <a class="cite" href="resources.html#src-pnt-1896">[Hadamard; de la Vallée Poussin]</a>. To control
+        the error itself, you need to know more about where the zeros are.</p>
     </section>
 
     <section id="rh-as-a-statement-about-primes">
       <h2>RH as a statement about primes</h2>
-      <p class="todo">TODO: The error-term equivalence.</p>
+      <p>Translated back from \(\psi\) to the ordinary prime count, all this becomes a theorem of Helge von Koch
+        from 1901 <a class="cite" href="resources.html#src-von-koch-1901">[von Koch 1901]</a>: the Riemann
+        Hypothesis is true <strong>if and only if</strong> the gap between \(\pi(x)\) and Gauss's
+        \(\operatorname{Li}(x)\) never grows much faster than \(\sqrt{x}\,\ln x\).</p>
+      \[ \text{RH} \iff \pi(x) = \operatorname{Li}(x) + O\!\left(\sqrt{x}\,\ln x\right). \]
+      <p>(The \(O(\ldots)\) means "at most a fixed multiple of".) So the Riemann Hypothesis is equivalent to a
+        statement about primes alone: Gauss's curve is as accurate as it could be. It can't
+        be much better, because Littlewood proved in 1914 that the gap swings back and forth by amounts at
+        least about \(\sqrt{x}/\ln x\) (times a very slowly growing factor)
+        <a class="cite" href="resources.html#src-littlewood-1914">[Littlewood 1914]</a>.</p>
+      <p>There is even an explicit version. Lowell Schoenfeld showed in 1976 that <em>if</em> the hypothesis
+        is true, then \(|\pi(x) - \operatorname{li}(x)| &lt; \sqrt{x}\,\ln x / (8\pi)\) for every \(x \ge 2657\)
+        <a class="cite" href="resources.html#src-schoenfeld-1976">[Schoenfeld 1976]</a>. At
+        \(x = 10\) million that bound is about 2,028. The actual gap there is about 339:</p>
+      <figure class="viz" data-viz="prime-staircase" data-options='{"xMax": 10000000, "lookup": 10000000, "view": "differences"}'>
+        <div class="viz-mount"></div>
+        <figcaption>The prime-count errors from the <a href="primes.html#counting-primes-x">primes page</a>, up
+          to \(x = 10^7\): \(\operatorname{Li}(x) - \pi(x)\) and \(x/\ln x - \pi(x)\). (\(\operatorname{Li}\) and
+          \(\operatorname{li}\) differ by the constant 1.045, so \(\operatorname{li}(x) - \pi(x) \approx 339.4\)
+          where the chart shows 338.4.) Under the Riemann Hypothesis the first curve can never leave a band of
+          half-width \(\sqrt{x}\ln x/(8\pi)\), about 2,028 at the right edge; the explicit formula is the reason
+          it wobbles at all.</figcaption>
+      </figure>
       <details class="go-deeper">
-        <summary>Go deeper: von Koch's theorem; Riemann's R(x)</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: von Koch's theorem, and Riemann's formula for \(\pi(x)\)</summary>
+        <p><strong>From \(\psi\) to \(\pi\).</strong> Under RH every wave has size at most about \(\sqrt{x}/|\rho|\),
+          and summing over the zeros up to height \(T\) (there are about \(\frac{T}{2\pi}\ln T\) of them) gives
+          von Koch's estimate \(\psi(x) = x + O(\sqrt{x}\,\ln^2 x)\). Removing the weights \(\ln p\) and the prime
+          powers (partial summation) turns this into \(\pi(x) = \operatorname{li}(x) + O(\sqrt{x}\ln x)\). The
+          converse direction holds because an error that small forces \(\Theta = \tfrac12\).</p>
+        <p><strong>Riemann's own formula</strong> was for a different count,
+          \(\Pi(x) = \pi(x) + \tfrac12\pi(x^{1/2}) + \tfrac13\pi(x^{1/3}) + \cdots\), which counts each prime power
+          \(p^k \le x\) with weight \(1/k\). He found</p>
+        \[ \Pi_0(x) = \operatorname{li}(x) - \sum_\rho \operatorname{li}(x^\rho) - \ln 2 + \int_x^\infty \frac{dt}{t(t^2-1)\ln t}, \]
+        <p>again with the value at each jump replaced by the midpoint, and with \(\operatorname{li}(x^\rho)\)
+          suitably defined for complex \(\rho\). Inverting the relation between \(\Pi\) and \(\pi\) (with the
+          Möbius function \(\mu\)) gives \(\pi(x) = \sum_{n\ge1} \frac{\mu(n)}{n}\Pi(x^{1/n})\). Keeping only the
+          \(\operatorname{li}\) terms gives <a href="resources.html#riemann-r-function">Riemann's smooth
+          approximation</a></p>
+        \[ R(x) = \sum_{n \ge 1} \frac{\mu(n)}{n}\operatorname{li}\left(x^{1/n}\right) = 1 + \sum_{k\ge1} \frac{(\ln x)^k}{k\cdot k!\,\zeta(k+1)}, \]
+        <p>which is strikingly accurate: \(R(10^7) \approx 664{,}667.4\) against \(\pi(10^7) = 664{,}579\), where
+          \(\operatorname{li}(10^7) \approx 664{,}918.4\). (The second form, a rapidly converging series due to
+          Gram, is how \(R\) is computed in practice <a class="cite" href="resources.html#src-riemann-r">[Riemann R]</a>.)
+          The remaining error comes from the zeros, exactly as for \(\psi\).</p>
       </details>
+      <p>Next: <a href="history.html">The Story of the Problem</a>, the people behind these results, from Euler to
+        today.</p>
     </section>
     </article>
 

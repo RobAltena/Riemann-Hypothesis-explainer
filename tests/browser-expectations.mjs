@@ -186,6 +186,145 @@ export const EXPECTATIONS = {
       return (t.includes("partial sums 1, 0, 1, 0, 1") && t.includes("1/(1 − x) = 0.5")) || "readout: " + t;
     `),
   ],
+  "critical-strip": [
+    check("zeros come from data/zeros.json: 29 up to t = 100, all 10,000 in the full view", `
+      const d = await (await fetch("../data/zeros.json")).json();
+      for (let i = 0; i < 100 && !text().includes("Showing"); i++) await sleep(50);
+      button("up to 100").click(); await sleep(50);
+      const n100 = d.zeros.filter((g) => g <= 100).length;
+      if (!text().includes("Showing the " + n100 + " non-trivial zeros with 0 < t ≤ 100")) return "t ≤ 100: " + text();
+      button("all 10,000").click(); await sleep(50);
+      return text().includes("all 10,000 zeros in this site's table") || "all: " + text();
+    `),
+    check("pointing at the first zero reads ½ + 14.134725i at the correct height", `
+      for (let i = 0; i < 100 && !text().includes("Showing"); i++) await sleep(50);
+      button("t up to 30").click(); await sleep(50);
+      const cv = host.querySelector("canvas");
+      const m = JSON.parse(cv.dataset.map);
+      const r = cv.getBoundingClientRect();
+      const x = m.l + (0.5 - m.xmin) / (m.xmax - m.xmin) * m.w, y = m.t + (m.ymax - 14.134725) / (m.ymax - m.ymin) * m.h;
+      cv.dispatchEvent(new PointerEvent("pointermove", { clientX: r.left + x, clientY: r.top + y, bubbles: true }));
+      await sleep(50);
+      return text().includes("Zero #1: ½ + 14.134725i") || "readout: " + text();
+    `),
+    check("zero-free overlay (evidence page options) is drawn from the formula's edge, not by eye", `
+      const { mount, zeroFreeEdge, ZERO_FREE } = await import("./critical-strip.js");
+      const box = document.createElement("div");
+      box.style.width = "600px";
+      document.body.append(box);
+      const inst = mount(box, { tMax: 100, xRange: [-0.15, 1.15], zeroFree: true });
+      try {
+        await sleep(100);
+        const cv = box.querySelector("canvas");
+        const m = JSON.parse(cv.dataset.map);
+        const k = cv.width / cv.clientWidth;
+        const ctx = cv.getContext("2d");
+        const px = (s, t) => [...ctx.getImageData(Math.round(k * (m.l + (s - m.xmin) / (m.xmax - m.xmin) * m.w)), Math.round(k * (m.t + (m.ymax - t) / (m.ymax - m.ymin) * m.h)), 1, 1).data].slice(0, 3);
+        const same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 6);
+        const problems = [];
+        for (const t of [9.3, 41.3, 77.7, -63.1]) {
+          const edge = zeroFreeEdge(t), w = 1 - edge;
+          const inside = px(edge + 0.4 * w, t), outside = px(edge - 0.6 * w, t), mirror = px(0.6 * w, t), plain = px(0.3, t);
+          if (same(inside, outside)) problems.push("t = " + t + ": no band right of the edge");
+          if (!same(outside, plain)) problems.push("t = " + t + ": shading left of the edge " + outside + " vs " + plain);
+          if (!same(mirror, inside)) problems.push("t = " + t + ": mirror band missing near σ = 0");
+        }
+        if (!box.textContent.includes("1 − 1/(" + ZERO_FREE.R0 + " ln|t|)")) problems.push("readout doesn't quote the formula: " + box.textContent);
+        return problems.length ? problems.join("; ") : true;
+      } finally {
+        inst.destroy();
+        box.remove();
+      }
+    `),
+    check("trivial zeros, pole, critical strip and critical line are labelled", `
+      const label = host.querySelector("canvas").getAttribute("aria-label");
+      return ["critical strip", "critical line σ = ½", "pole at s = 1", "trivial zeros at −2, −4, −6"].every((w) => label.includes(w)) || "aria-label: " + label;
+    `),
+  ],
+  "verification-history": [
+    check("loads every record from the JSON, from Riemann's 3 to Platt–Trudgian's 12,363,153,437,138", `
+      for (let i = 0; i < 100 && text().includes("Loading"); i++) await sleep(50);
+      const t = text();
+      return (t.includes("From 3 zeros (Riemann, c. 1859) to 12,363,153,437,138 (D. Platt and T. Trudgian, 2021)")) || "readout: " + t;
+    `),
+    check("pointing at a record shows its details and its source", `
+      const d = await (await fetch("../data/verification-history.json")).json();
+      const cv = host.querySelector("canvas[role=img]");
+      const m = JSON.parse(cv.dataset.map);
+      const r = cv.getBoundingClientRect();
+      const out = [];
+      for (const e of [d.entries[6], d.entries.at(-1)]) {
+        const x = m.l + (e.year - m.xmin) / (m.xmax - m.xmin) * m.w, y = m.t + (m.ymax - Math.log10(e.zeros)) / (m.ymax - m.ymin) * m.h;
+        cv.dispatchEvent(new PointerEvent("pointermove", { clientX: r.left + x, clientY: r.top + y, bubbles: true }));
+        await sleep(50);
+        if (!text().includes(e.who) || !text().includes("Source: " + e.source)) out.push(e.year + ": " + text());
+      }
+      return out.length ? out.join(" | ") : true;
+    `),
+  ],
+  "z-function": [
+    check("sign changes line up with data/zeros.json (first zeros, near 1,000, Lehmer's pair)", `
+      for (let i = 0; i < 100 && !text().includes("in the table"); i++) await sleep(50);
+      const out = [];
+      for (const label of ["First zeros", "Near t = 1,000", "Lehmer's pair (t ≈ 7005)"]) {
+        button(label).click(); await sleep(400);
+        const m = text().match(/changes sign (\\d+) times?(, once at each of the (\\d+) zero)?/);
+        if (!m || !m[2] || m[1] !== m[3]) out.push(label + ": " + text());
+      }
+      return out.length ? out.join(" | ") : true;
+    `),
+    check("hover readout at the first zero is within 0.01 of 14.1347", `
+      button("First zeros").click(); await sleep(400);
+      const cv = host.querySelector("canvas");
+      const m = JSON.parse(cv.dataset.map);
+      const r = cv.getBoundingClientRect();
+      const x = m.l + (14.1347 - m.xmin) / (m.xmax - m.xmin) * m.w;
+      cv.dispatchEvent(new PointerEvent("pointermove", { clientX: r.left + x, clientY: r.top + m.t + 20, bubbles: true }));
+      await sleep(50);
+      const hit = text().match(/t = ([\\d.]+): Z\\(t\\) = (−?[-\\d.]+)\\. Nearest zero in the table: #1, at t = 14\\.134725/);
+      return (hit && Math.abs(Number(hit[1]) - 14.1347) < 0.01) || "readout: " + text();
+    `),
+  ],
+  "zeta-curve": [
+    check("at σ = 0.5 the curve passes through the origin near t ≈ 14.13", `
+      button("σ = 0.5").click(); await sleep(300);
+      return /σ = 0\\.5, t from 0 to 20\\.00: the curve passes through 0 at t ≈ 14\\.134/.test(text()) || "readout: " + text();
+    `),
+    check("at σ = 0.6 it visibly misses (closest approach about 0.08)", `
+      button("σ = 0.6").click(); await sleep(300);
+      return /the curve misses 0\\. Its closest approach is \\|ζ\\| = 0\\.07\\d\\d, at t ≈ 14\\.13/.test(text()) || "readout: " + text();
+    `),
+  ],
+  "explicit-formula": [
+    check("with N = 0 only the smooth term is shown", `
+      for (let i = 0; i < 100 && text().includes("Loading"); i++) await sleep(50);
+      const range = host.querySelector('input[type="range"]');
+      await setInput(range, 0, "input"); await sleep(150);
+      const t = text();
+      return (t.includes("N = 0: with no zeros the formula is just the smooth part") && t.includes("formula with no zeros: smooth part only")) || "readout: " + t;
+    `),
+    check("as N grows, the steps appear at prime powers (jumps of ≈ ln 7 at 7 and ≈ ln 2 at 8)", `
+      for (let i = 0; i < 100 && text().includes("Loading"); i++) await sleep(50);
+      const range = host.querySelector('input[type="range"]');
+      await setInput(range, range.max, "input"); await sleep(400);
+      const look = host.querySelector('input[type="number"]');
+      const valueAt = async (x) => {
+        await setInput(look, x); await sleep(50);
+        const m = text().match(/the formula gives (−?-?[\\d.]+)/);
+        return m ? Number(m[1].replace("−", "-")) : NaN;
+      };
+      const j7 = (await valueAt(7.1)) - (await valueAt(6.9));
+      const j8 = (await valueAt(8.1)) - (await valueAt(7.9));
+      const j10 = (await valueAt(10.1)) - (await valueAt(9.9));
+      return (text().includes("N = 1000") && Math.abs(j7 - Math.log(7)) < 0.15 && Math.abs(j8 - Math.log(2)) < 0.15 && Math.abs(j10) < 0.15)
+        || "jumps: 7 → " + j7 + ", 8 → " + j8 + ", 10 → " + j10 + "; " + text();
+    `),
+    check("the readout names the true ψ(x) and the prime powers it counts", `
+      const look = host.querySelector('input[type="number"]');
+      await setInput(look, 10.5); await sleep(50);
+      return text().includes("the true ψ(x) = 7.832, from the prime powers 2, 3, 4, 5, 7, 8, 9.") || "readout: " + text();
+    `),
+  ],
   "prime-staircase": [
     check("readout at x = 1000 shows π(x) = 168", `
       return text().includes("x = 1,000:") && text().includes("π(x) = 168") || "readout: " + text();

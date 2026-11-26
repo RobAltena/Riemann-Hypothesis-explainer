@@ -58,9 +58,9 @@ closes it out.
 | 6 | `zeta.html` (+ `partial-sums`, `euler-product`) | 2, 5 | Done |
 | 7 | `complex.html` (+ `complex-spiral`, `domain-coloring`) | 3, 6 | Done |
 | 8 | `continuation.html` (+ `geometric-continuation`; `domain-coloring` on ζ) | 7 | Done |
-| 9 | `zeros.html` (+ `z-function`, `zeta-curve`, `critical-strip`) | 4, 8 | |
-| 10 | `explicit-formula.html` (+ `explicit-formula`) | 4, 9 | |
-| 11 | `evidence.html` (+ `verification-history`; zero-free overlay on `critical-strip`) | 9 | |
+| 9 | `zeros.html` (+ `z-function`, `zeta-curve`, `critical-strip`) | 4, 8 | Done |
+| 10 | `explicit-formula.html` (+ `explicit-formula`) | 4, 9 | Done |
+| 11 | `evidence.html` (+ `verification-history`; zero-free overlay on `critical-strip`) | 9 | Done |
 | 12 | `why-it-matters.html` (+ `mertens`, `robin`) | 2, 10 | |
 | 13 | `connections.html` (+ `zero-spacing`) | 4, 9 | |
 | 14 | `history.html` (reuses `verification-history`) | 11 | |
@@ -440,6 +440,54 @@ guards this too.
 - `critical-strip`: the zeros plotted come from `data/zeros.json` at the correct heights; the
   trivial zeros, the pole and the critical line are labelled.
 
+**Done 2026-11-26.** 119 Node tests (10 new in `tests/zeros-page.test.mjs`), 227 browser checks and
+check-site all pass; `zeros.html` counts as finished.
+- **Visualizations:**
+  - `visualizations/lib/zeros-data.js` loads `data/zeros.json` once per page (`loadZeros`) and has
+    `countUpTo` and `nearestIndex`. Every visualization that needs the zeros should use it.
+  - `critical-strip`: σ from −7 to 3, with t symmetric about 0 (the vertical scale is squeezed).
+    Height buttons: 30, 100, 1,000, all 10,000. Hovering a zero shows its value. Options `tMax` and
+    `height` are for reuse on index.html. **Step 11:** add the zero-free overlay as an option here.
+    The canvas has a `data-map` attribute (plot area and plane window) for tests.
+  - `z-function`: 2,000 samples per window. Presets: first zeros (0–50), near 1,000, and Lehmer's
+    pair (7004.95, width 0.25). Pan buttons and a start-t box. The readout compares the number of
+    sign changes in the window with the number of table zeros there.
+  - `zeta-curve`: σ slider (0–1) and trace-up-to-t slider (to 50). The view is fitted to the whole
+    0–50 curve so it doesn't jump. Local minima of |ζ| are refined by golden-section search; a
+    minimum below 10⁻⁶ counts as passing through 0.
+- **Browser checks:**
+  - **critical-strip:** the zero counts match the JSON (29 up to t = 100; all 10,000), and pointing
+    at the first zero's pixel reads ½ + 14.134725i. The aria-label must name the labelled features.
+  - **z-function:** sign changes equal the table count in all three presets, including Lehmer's
+    pair, and the hover readout at 14.1347 is within 0.01.
+  - **zeta-curve:** σ = 0.5 passes through 0 at 14.134…, and σ = 0.6 misses by 0.07x.
+- **Correction made while building:** between Lehmer's two zeros, Z is a tiny *positive* bump (a
+  peak of about 0.0040). It does not dip below the axis, as the first draft of the text said. A test
+  now checks that Z > 0 throughout the gap.
+- **Page-fact tests:**
+  - The first five zeros, and N(T) at 100 and 1,000 (29.0 vs 29; 648.6 vs 649).
+  - θ(T)/π + 1 against the smooth formula, Z real and |Z| = |ζ|.
+  - The Lehmer pair: #6709/#6710, gap 0.038, the closest pair in the table.
+  - The zeta-curve misses of 0.08, the 40 Riemann–Siegel terms at t = 10⁴.
+  - Gram's law first failing at g₁₂₆ and the 824/10,001 count.
+  - Platt–Trudgian's zero count against N(T).
+- **Sources** under "The Zeros and the Critical Line" in `resources.html#sources`:
+  - Hardy 1914, Siegel 1932, von Mangoldt 1905, Gram 1903, Turing 1953 and Lehmer 1956 (Acta 95,
+    291–298).
+  - Gram point (first failure at 126; the name "Gram's law" is Hutchinson's, 1925).
+  - Platt–Trudgian 2021 (Bull. LMS 53, 792–797; 12,363,153,437,138 zeros, rigorous).
+  - LMFDB.
+  - Riemann's "very probable" sentence is quoted verbatim from the Wilkins translation (checked in
+    the PDF text).
+  - **Recheck in step 16:** these page ranges are from memory: von Mangoldt (Math. Ann. 60, 1–19),
+    Gram (Acta 27, 289–304), Siegel (45–80), Turing (99–117), Hutchinson (49–60) and Hardy
+    (1012–1014).
+- **Glossary terms added:** critical line, critical strip, non-trivial zero, Riemann Hypothesis,
+  Hardy's Z-function, Gram point.
+- **Our own numbers are labelled as ours:** the page calls `data/zeros.json` a double-precision
+  computation checked against LMFDB, "not a rigorous verification", and sets it against Platt–Trudgian's
+  rigorous interval-arithmetic result.
+
 ### Step 10 — `explicit-formula.html`
 
 **Verify:**
@@ -449,6 +497,37 @@ guards this too.
 - `explicit-formula`: with N = 0 only the smooth term shows; as N grows, the steps appear at prime
   powers.
 - The page states which of π, Π or ψ each formula is about.
+
+**Done 2026-11-26.** 128 Node tests (9 new in `tests/explicit-formula.test.mjs`), 232 browser checks
+and check-site all pass; `explicit-formula.html` counts as finished.
+- **Math module:** `js/math/explicit.js` exports `psiSmooth`, `pairCoefficients`, `zeroTerms` and
+  `psiFromZeros`. Each conjugate pair on the line is computed in closed form,
+  2√x(½cos(γ ln x) + γ sin(γ ln x))/(¼ + γ²), and tested against plain complex arithmetic.
+- **Verify, as measured:**
+  - The mean |error| over 2 ≤ x ≤ 100 (grid offset from the integers) is 1.20, 0.75, 0.29 and 0.07
+    for N = 0, 10, 100 and 1000.
+  - At N = 1000 the jump is 1.94 at x = 7 and 0.68 at x = 8; at non-prime-powers it is below 0.15.
+  - At a jump the formula gives the midpoint.
+- **Visualization:**
+  - `explicit-formula`: N ladder 0, 1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000 (pairs of zeros);
+    x ranges 20, 50, 100; a look-at-x box; a true-ψ toggle.
+  - Samples are spaced evenly in ln x, at about 0.8·γ_N·ln(x_max) points (capped at 8,000), so the
+    fastest wave is resolved.
+  - The readout lists the prime powers counted.
+  - The page also reuses `prime-staircase` in its "differences" view up to 10⁷, against
+    Schoenfeld's RH bound.
+- **Which function each formula is about:** ψ throughout the main text, with Π and R(x) in the
+  go-deeper box. The page also notes that Li and li differ by 1.045.
+- **Attribution:** Riemann sketched the formula for Π(x) in 1859; von Mangoldt proved it in 1895,
+  together with the ψ version. "Music of the primes" is explicitly labelled a metaphor, citing
+  du Sautoy.
+- **Sources** under "How the Zeros Control the Primes": von Mangoldt 1895 (J. reine angew. Math. 114,
+  255–305; page range from memory, recheck in step 16), Schoenfeld 1976 (Math. Comp. 30, 337–360,
+  Cor. 1, confirmed; plus Johnston's unconditional range up to 1.1·10²⁶), du Sautoy 2003, and
+  Wikipedia for R(x) and Gram's series.
+- **Correction made while building:** R(10⁷) = 664,667.447, which rounds to 664,667.4; the first
+  draft said .5. Fixed on the page and in the glossary, and tested.
+- **Glossary terms added:** Chebyshev's function ψ(x), explicit formula, Riemann's R(x).
 
 ### Step 11 — `evidence.html`
 
@@ -460,6 +539,48 @@ guards this too.
 - The page carries an "as of <date>" stamp, and every record (verification height, proportion on
   the line, density exponent) cites a paper.
 
+**Done 2026-11-26.** 135 Node tests (7 new in `tests/evidence-page.test.mjs`), 237 browser checks and
+check-site all pass; `evidence.html` counts as finished.
+- **The November 2026 proof announcement** came up in this step's research and changed the plan;
+  see "Status of RH" under Shared conventions. The page has a new first section,
+  `#a-proof-announced`, and every other page links to it from its status note.
+- **Visualizations:**
+  - `verification-history` reads `data/verification-history.json`. That file has 20 "first N zeros"
+    records, each with `year`, `zeros`, `who`, `kind` (published, unpublished or interval) and a
+    `source`; the unit test fails on any entry without a source.
+  - Counts follow Wikipedia's table (read 2026-11-26); original papers are named where known.
+    Height-only computations (Odlyzko and others) are left out on purpose.
+  - Markers: filled for published, hollow for unpublished, a diamond for interval arithmetic. Hovering
+    shows the source.
+  - The function `loadHistory()` is exported for history.html (step 14).
+  - `critical-strip` gained the options `xRange` and `zeroFree`, and exports `ZERO_FREE` and
+    `zeroFreeEdge`. The band is drawn row by row from σ ≥ 1 − 1/(5.558691 ln|t|), |t| ≥ 2
+    (Mossinghoff–Trudgian–Yang), plus its mirror image near σ = 0.
+- **Checks:**
+  - A unit test ties the constant to the page text and to resources.
+  - A browser check reads pixels on both sides of the computed edge at four heights, and checks the
+    mirror band.
+- **Corrections made while building:**
+  - Guth–Maynard at σ = ¾ is T^{5/9} (from their Theorem 1.2, 15(1−σ)/(3+5σ)), not T^{15/26}
+    (the uniform 30/13 exponent). Fixed and tested.
+  - The first draft said the first li/π crossing is "believed" to be near 1.4·10³¹⁶; it is only
+    known that one occurs there.
+- **Sources** under "What We Know — and What We Don't":
+  - Alpöge's note (alpo.ge/remark.pdf) and the Lean FRO / Mathlib joint statement (21 Nov 2026).
+  - The Clay rules.
+  - Wikipedia's verification table.
+  - Proportion records (Selberg, Levinson, Conrey, PRZZ; volume details from memory, so recheck in
+    step 16).
+  - Alpöge–Furman (arXiv:2608.13637).
+  - MTY zero-free region.
+  - Bohr–Landau and Selberg's S(T), via Wikipedia.
+  - Guth–Maynard (Annals 203 (2026) 623–675, confirmed).
+  - Odlyzko–te Riele 1985.
+- **Glossary terms added:** formal proof, zero-free region, zero-density estimate.
+- **Not re-verified:** the exact counts for each entry in the verification table beyond Wikipedia
+  (e.g. Lehmer's 15,000 → 25,000, Rosser–Yohe–Schoenfeld 3.5 million). Recheck them against the
+  original papers in step 16.
+
 ### Step 12 — `why-it-matters.html`
 
 **Verify:**
@@ -468,6 +589,8 @@ guards this too.
   the inequality. Add a unit test checking 5041 ≤ n ≤ 10⁵.
 - The cryptography paragraph has been checked against a source. The Mertens conjecture
   (disproved) is clearly distinguished from the RH-equivalent bound.
+- The page carries the status note (Shared conventions, "Status of RH"); its "what would change if
+  someone proved it" framing is consistent with "announced, under assessment".
 
 ### Step 13 — `connections.html`
 
@@ -484,6 +607,8 @@ guards this too.
 - Every date, name and quotation has a source. Riemann is quoted only from a named translation.
 - Cross-check: dates mentioned on other pages (1737, 1859, 1896, 1900, 1914, 2000, …) agree with
   this page. Grep every page for each year.
+- The timeline ends with the 2026 events (Alpöge–Furman, August; the Lean proof and its certification,
+  20–21 November) stated as on evidence.html, plus the status note. Re-check their status on the day.
 
 ### Step 15 — `index.html`
 
@@ -491,6 +616,8 @@ guards this too.
 - The roadmap has one card per finished page, in reading order, and each card's guiding question
   matches the page's lede.
 - After this step check-site reports **0 pending** apart from `resources.html`.
+- The hero and "open since 1859" claims carry the status note; grep every page for "open",
+  "unproved", "unsolved" and "nobody" and check each hit against the status convention.
 
 ### Step 16 — `resources.html` and full-site review
 
@@ -523,6 +650,27 @@ guards this too.
   explorer appears; the default is always the full convention.
 - **Shared chrome:** header nav and footer are duplicated in each HTML file — if you add or rename
   a page, update the nav in all of them.
+- **Status of RH (decided by the site owner, 2026-11-26): "announced, under assessment".** On
+  20 Nov 2026 Levent Alpöge released a Lean proof of RH; on 21 Nov the Lean FRO and Mathlib Initiative
+  certified the statement and proof. There is no human-readable proof or peer review yet, and Clay
+  hasn't acted (its rules need publication + 2 years + general acceptance).
+  - The site keeps explaining the problem "as it has stood since 1859", but **every page that
+    describes RH as open, unproved or unsolved carries the status note** below, word for word,
+    linking to `evidence.html#a-proof-announced`.
+  - Built so far: zeros.html (in "The hypothesis"). The glossary entry has a one-line version.
+  - **Still to do:** index.html (hero / "open since 1859"), history.html ("A million-dollar problem",
+    current status), why-it-matters.html (lede is "What would change if someone proved it?").
+  - When the date in the note changes, update every copy, the evidence page's "as of" stamp and
+    `AS_OF` in `tests/evidence-page.test.mjs`.
+
+  ```html
+  <p class="status-note"><strong>Status as of 26 November 2026.</strong> On 20 November 2026 Levent Alpöge
+    released a proof of the Riemann Hypothesis in the form of a Lean formalization, and on 21 November the
+    Lean FRO and Mathlib Initiative certified the formal statement and proof as correct. There is not yet a
+    human-readable account of the proof, and the mathematical community's assessment is still under way. This
+    site explains the problem as it has stood since 1859 and will be updated as that assessment develops.
+    Details: <a href="evidence.html#a-proof-announced">What We Know — and What We Don't</a>.</p>
+  ```
 
 ## Visualization registry
 
@@ -738,9 +886,9 @@ guards this too.
 - **Counting and checking** — How many zeros up to height T; how computers verify none are off the line. *Go deeper:* N(T) formula; Gram points; Turing's method.
 
 **Accuracy checks**
-- [ ] First zero imaginary part 14.134725… — check digits against LMFDB/Odlyzko
-- [ ] Distinguish 'computed to lie on the line' (rigorous) from 'computed approximately'
-- [ ] Hardy (1914) proved infinitely many zeros on the line — not 'most'
+- [x] First zero imaginary part 14.134725… — check digits against LMFDB/Odlyzko (all 10,000 checked against LMFDB in step 4)
+- [x] Distinguish 'computed to lie on the line' (rigorous) from 'computed approximately' (Platt–Trudgian vs this site's own table)
+- [x] Hardy (1914) proved infinitely many zeros on the line — not 'most' (the page says "infinitely many" says nothing about the fraction)
 
 ### 6. How the Zeros Control the Primes — `explicit-formula.html`
 
@@ -770,9 +918,9 @@ guards this too.
 - **RH as a statement about primes** — The error-term equivalence. *Go deeper:* von Koch's theorem; Riemann's R(x).
 
 **Accuracy checks**
-- [ ] Riemann sketched the formula in 1859; von Mangoldt proved it rigorously in 1895
-- [ ] The 'music of the primes' framing is a metaphor — label it
-- [ ] Be precise about which function (π, Π, ψ) each formula refers to
+- [x] Riemann sketched the formula in 1859; von Mangoldt proved it rigorously in 1895 (Riemann's was for Π; the page says so)
+- [x] The 'music of the primes' framing is a metaphor — label it
+- [x] Be precise about which function (π, Π, ψ) each formula refers to
 
 ### 7. The Story of the Problem — `history.html`
 
@@ -836,9 +984,12 @@ guards this too.
 - **Claimed proofs** — Brief, neutral note that many proofs have been claimed, none accepted.
 
 **Accuracy checks**
-- [ ] Date-stamp the page ('as of …') — records change
-- [ ] Cite every record (verification height, proportion, density exponent) to a paper
-- [ ] Don't name or rate specific individuals' claimed proofs
+- [x] Date-stamp the page ('as of …') — records change (as of 26 November 2026)
+- [x] Cite every record (verification height, proportion, density exponent) to a paper
+- [x] Don't name or rate specific individuals' claimed proofs. *Amended 2026-11-26 by the site owner:*
+  the Alpöge proof (Lean-verified, certified by the Lean FRO and Mathlib) and the Alpöge–Furman 2/3
+  result are named, factually, with no rating beyond what the sources say. The rule still applies to
+  all other claimed proofs.
 
 ### 9. Why It Matters — `why-it-matters.html`
 

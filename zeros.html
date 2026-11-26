@@ -39,90 +39,199 @@
       <h1>The Zeros and the Critical Line</h1>
       <p class="lede">Where are the zeros of zeta, and what exactly does Riemann's hypothesis claim?</p>
 
-      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
-           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
-      <aside class="page-brief">
-        <h2>Page brief <span>(placeholder)</span></h2>
-        <h3>What this page explains</h3>
-        <p>The statement itself. Trivial vs. non-trivial zeros; the critical strip 0 &lt; Re(s) &lt; 1; the symmetries that make zeros come in mirrored sets; the critical line Re(s) = 1/2; the first zero at 1/2 + 14.1347…i; how to 'see' zeros on the line via Hardy's Z-function; and how zeros are counted and checked.</p>
-        <h3>Why it's here</h3>
-        <p>This is the payoff page that the previous four pages build toward: every word in the hypothesis is now defined. It should be the most visual page, letting readers find zeros themselves.</p>
-        <dl>
-          <dt>Builds on</dt><dd><a href="continuation.html">Extending Zeta Everywhere</a></dd>
-          <dt>Leads to</dt><dd><a href="explicit-formula.html">How the Zeros Control the Primes</a></dd>
-        </dl>
-        <h3>Intuitive layer (main text)</h3>
-        <ul>
-          <li>All non-trivial zeros are known to lie in a vertical strip</li>
-          <li>Symmetry forces them to pair up around the middle line</li>
-          <li>RH: they don't just pair up around the line, they sit exactly on it</li>
-          <li>Hunt for zeros: watch the curve pass through zero</li>
-        </ul>
-        <h3>Go-deeper layer</h3>
-        <ul>
-          <li>Riemann–von Mangoldt formula for N(T), the number of zeros up to height T</li>
-          <li>Hardy's Z-function and the Riemann–Siegel formula</li>
-          <li>Gram points and Turing's method for certifying that no zeros were missed</li>
-          <li>Why zeros in the strip come in sets {ρ, 1−ρ, ρ̄, 1−ρ̄}</li>
-        </ul>
-        <h3>Visualizations</h3>
-        <ul>
-          <li>Map of the critical strip (visualizations/critical-strip.js)</li>
-          <li>Hardy Z-function (visualizations/z-function.js)</li>
-          <li>The image of a vertical line (visualizations/zeta-curve.js)</li>
-        </ul>
-        <h3>Accuracy checks before publishing</h3>
-        <ul>
-          <li>First zero imaginary part 14.134725… — check digits against LMFDB/Odlyzko</li>
-          <li>Distinguish 'computed to lie on the line' (rigorous) from 'computed approximately'</li>
-          <li>Hardy (1914) proved infinitely many zeros on the line — not 'most'</li>
-        </ul>
-      </aside>
+      <p>The previous pages built every ingredient: the zeta function, complex inputs \(s = \sigma + it\), and
+        the extension of \(\zeta\) to the whole plane. This page puts them together. It shows where the zeros
+        of \(\zeta\) are known to be, states the Riemann Hypothesis precisely, and lets you find zeros
+        yourself.</p>
 
     <section id="two-kinds-of-zeros">
       <h2>Two kinds of zeros</h2>
-      <p class="todo">TODO: Trivial zeros vs. those in the critical strip.</p>
-      <figure class="viz" data-viz="critical-strip">
-        <div class="viz-placeholder">Visualization: <strong>Map of the critical strip</strong> — The s-plane with pole, trivial zeros, critical strip, critical line, and computed non-trivial zeros; optional overlay of the proven zero-free region. <code>visualizations/critical-strip.js</code></div>
+      <p>The <a href="continuation.html#trivial-zeros">previous page</a> found the first kind: the
+        <a href="resources.html#trivial-zeros">trivial zeros</a> at \(s = -2, -4, -6, \ldots\), on the negative
+        real axis. It also showed there are no other zeros with \(\sigma &lt; 0\), and none with \(\sigma &gt; 1\)
+        (the Euler product rules them out). In 1896 Hadamard and de la Vallée Poussin proved there are none on
+        the edge \(\sigma = 1\) either, the key step in their proof of the
+        <a href="primes.html#the-prime-number-theorem">Prime Number Theorem</a>
+        <a class="cite" href="resources.html#src-pnt-1896">[Hadamard; de la Vallée Poussin]</a>, and by the
+        mirror symmetry none on \(\sigma = 0\).</p>
+      <p>So every other zero, every <a href="resources.html#non-trivial-zero">non-trivial zero</a>, lies
+        strictly between: in the <a href="resources.html#critical-strip">critical strip</a>
+        \(0 &lt; \sigma &lt; 1\). There are infinitely many of them. Non-trivial zeros are traditionally written
+        \(\rho\) (the Greek letter rho).</p>
+      <figure class="viz" data-viz="critical-strip" data-options='{"tMax": 30}'>
+        <div class="viz-mount"></div>
+        <figcaption>The plane of inputs \(s = \sigma + it\), from \(\sigma = -7\) to 3. The vertical axis is
+          squeezed compared with the horizontal one, so that many zeros fit. Shaded: the critical strip.
+          Dashed: the critical line \(\sigma = \tfrac12\). The cross at \(s = 1\) is the pole, the orange dots
+          on the real axis are the trivial zeros, and the blue dots are the non-trivial zeros computed for this
+          site, with their mirror images below the axis. Try "all 10,000": every one of the first 10,000 sits on
+          the dashed line.</figcaption>
       </figure>
     </section>
 
     <section id="symmetry">
       <h2>Symmetry</h2>
-      <p class="todo">TODO: Functional equation + conjugation ⇒ mirrored zeros.</p>
+      <p>Two mirrors from the previous page force the non-trivial zeros into a pattern.</p>
+      <ul>
+        <li><strong>Top and bottom:</strong> \(\zeta(\bar s) = \overline{\zeta(s)}\), so if \(\rho\) is a zero,
+          so is its reflection in the real axis. That's why the map above is symmetric top to bottom.</li>
+        <li><strong>Left and right:</strong> the <a href="resources.html#functional-equation">functional
+          equation</a>, combined with the first mirror, means that a zero at distance \(d\) to the right of the
+          line \(\sigma = \tfrac12\) forces another at the same height, distance \(d\) to the left.</li>
+      </ul>
+      <p>So a zero that is <em>not</em> on the line \(\sigma = \tfrac12\) would never come alone. It would
+        bring three partners, at the corners of a rectangle centred on the real axis and the line. A zero
+        that is on the line is its own left–right mirror image, and only pairs with its reflection below the
+        axis.</p>
       <details class="go-deeper">
-        <summary>Go deeper: The four-fold symmetry</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: the four-fold symmetry</summary>
+        <p>Let \(\rho = \beta + i\gamma\) be a non-trivial zero. Conjugation gives \(\zeta(\bar\rho) =
+          \overline{\zeta(\rho)} = 0\). The functional equation \(\xi(s) = \xi(1-s)\), with
+          <a href="resources.html#riemann-xi-function">\(\xi\)</a> having exactly the non-trivial zeros of
+          \(\zeta\), gives \(\xi(1 - \rho) = 0\). Together:</p>
+        \[ \rho = \beta + i\gamma, \quad \bar\rho = \beta - i\gamma, \quad 1 - \rho = (1 - \beta) - i\gamma, \quad 1 - \bar\rho = (1 - \beta) + i\gamma \]
+        <p>are all zeros. If \(\beta \ne \tfrac12\) these are four different points. If \(\beta = \tfrac12\)
+          then \(1 - \bar\rho = \rho\) and the four collapse to two. The functional equation alone maps
+          \(\rho\) to \(1 - \rho\), a point reflection through \(s = \tfrac12\); it is the combination with
+          conjugation that gives the left–right mirror in the line.</p>
       </details>
     </section>
 
     <section id="the-hypothesis">
       <h2>The hypothesis</h2>
-      <p class="todo">TODO: Formal statement and plain restatement.</p>
+      <p>Symmetry says the non-trivial zeros are arranged in mirror-image pairs either side of the critical
+        line, or sit exactly on it. The Riemann Hypothesis says it's always the second:</p>
+      <p class="callout"><strong><a href="resources.html#riemann-hypothesis">The Riemann Hypothesis</a>.</strong> Every non-trivial zero \(\rho\) of the zeta
+        function has real part \(\tfrac12\). In other words, all the zeros in the critical strip lie on the
+        <a href="resources.html#critical-line">critical line</a> \(\sigma = \tfrac12\).</p>
+      <p>Riemann made the remark in passing, in his 1859 paper. He wrote it in terms of a function whose
+        "roots are real" exactly when the zeros of \(\zeta\) lie on the critical line. In D. R. Wilkins's
+        translation: "it is very probable that all roots are real. Certainly one would wish for a stricter
+        proof here; I have meanwhile temporarily put aside the search for this after some fleeting futile
+        attempts, as it appears unnecessary for the next objective of my investigation"
+        <a class="cite" href="resources.html#src-riemann-1859">[Riemann 1859]</a>. For more than 160 years no
+        accepted proof, and no counterexample, appeared.</p>
+      <p class="status-note"><strong>Status as of 26 November 2026.</strong> On 20 November 2026 Levent Alpöge
+        released a proof of the Riemann Hypothesis in the form of a Lean formalization, and on 21 November the
+        Lean FRO and Mathlib Initiative certified the formal statement and proof as correct. There is not yet a
+        human-readable account of the proof, and the mathematical community's assessment is still under way. This
+        site explains the problem as it has stood since 1859 and will be updated as that assessment develops.
+        Details: <a href="evidence.html#a-proof-announced">What We Know — and What We Don't</a>.</p>
     </section>
 
     <section id="finding-zeros-on-the-line">
       <h2>Finding zeros on the line</h2>
-      <p class="todo">TODO: Z(t) sign changes; the first few zeros.</p>
-      <figure class="viz" data-viz="z-function">
-        <div class="viz-placeholder">Visualization: <strong>Hardy Z-function</strong> — Real-valued Z(t) along the critical line; every sign change is a zero of ζ on the line. Pan along t, zeros marked. <code>visualizations/z-function.js</code></div>
+      <p>How do you find a zero of \(\zeta\) on the critical line? \(\zeta(\tfrac12 + it)\) is a complex
+        number, and a complex number can be small without being zero. The trick, due to G. H. Hardy, is a
+        real-valued companion function \(Z(t)\), now called
+        <a href="resources.html#hardy-z-function">Hardy's Z-function</a>. It has the same size as
+        \(\zeta(\tfrac12 + it)\) at every \(t\), but it is an ordinary real number, positive or negative. So
+        wherever \(Z(t)\) changes sign, it passes through 0, and there \(\zeta(\tfrac12 + it) = 0\). Finding
+        zeros on the line becomes as simple as watching a curve cross an axis:</p>
+      <figure class="viz" data-viz="z-function" data-options='{"t0": 0, "width": 50}'>
+        <div class="viz-mount"></div>
+        <figcaption>Hardy's \(Z(t)\) along the critical line (blue), with the zeros from this site's table
+          marked ▲. Every crossing of the axis is a zero of \(\zeta\) at \(\tfrac12 + it\). The first five are at
+          \(t \approx 14.1347, 21.0220, 25.0109, 30.4249\) and \(32.9351\). Further up the crossings come closer
+          together and the curve swings higher. "Lehmer's pair" zooms in near \(t \approx 7005\), where two
+          zeros lie only 0.038 apart: between them \(Z\) only just pokes above the axis and comes back down (it
+          never gets above 0.004).</figcaption>
       </figure>
-      <figure class="viz" data-viz="zeta-curve">
-        <div class="viz-placeholder">Visualization: <strong>The image of a vertical line</strong> — Trace ζ(σ+it) as t increases, σ on a slider: at σ = 1/2 the curve keeps passing through 0; nearby σ it misses. <code>visualizations/zeta-curve.js</code></div>
+      <p>In 1914 Hardy used \(Z(t)\) to prove that <em>infinitely many</em> zeros lie on the critical line
+        <a class="cite" href="resources.html#src-hardy-1914">[Hardy 1914]</a>. That doesn't prove all of them
+        do: "infinitely many" says nothing about what fraction. (What is known about that fraction is on the
+        <a href="evidence.html">evidence page</a>.)</p>
+      <p>Close calls like Lehmer's pair, found by D. H. Lehmer in 1956
+        <a class="cite" href="resources.html#src-lehmer-1956">[Lehmer 1956]</a>, show why this is delicate. Had
+        that little bump not quite reached the axis, \(Z\) would have missed two crossings, and since the total number of
+        zeros up to that height is known (see below), two zeros would have been missing from the line. They
+        would have had to be off it, and the hypothesis would be false.</p>
+      <p>Another way to see the same thing: follow \(\zeta(\sigma + it)\) as \(t\) increases, for a fixed
+        \(\sigma\), and draw the values it takes. A zero on that vertical line is a moment where the traced
+        curve runs through the origin.</p>
+      <figure class="viz" data-viz="zeta-curve" data-options='{"sigma": 0.5, "t": 20}'>
+        <div class="viz-mount"></div>
+        <figcaption>The values \(\zeta(\sigma + it)\) for \(t\) from 0 up to a chosen height, drawn in the plane
+          of outputs, with the origin circled. At \(\sigma = \tfrac12\) the curve passes right through the
+          origin at \(t \approx 14.13\), and again at every zero on the critical line as you trace further. At
+          \(\sigma = 0.6\) or 0.4 it swings past and misses: its closest approach before \(t = 20\) is about
+          0.08. The Riemann Hypothesis says that for every \(\sigma\) other than \(\tfrac12\) it misses
+          forever.</figcaption>
       </figure>
       <details class="go-deeper">
-        <summary>Go deeper: Z-function and Riemann–Siegel formula</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: the Z-function and the Riemann–Siegel formula</summary>
+        <p>Define the Riemann–Siegel theta function
+          \(\theta(t) = \arg \Gamma\!\left(\tfrac14 + \tfrac{it}{2}\right) - \tfrac{t}{2} \ln \pi\) (with the
+          argument chosen to vary continuously, \(\theta(0) = 0\)), and</p>
+        \[ Z(t) = e^{i\theta(t)}\, \zeta\left(\tfrac12 + it\right). \]
+        <p>The functional equation implies that \(Z(t)\) is real for real \(t\), and \(|Z(t)| = |\zeta(\tfrac12 +
+          it)|\) because \(|e^{i\theta}| = 1\). So the zeros of \(\zeta\) on the critical line are exactly the
+          real zeros of \(Z\), and a sign change of \(Z\) between two points proves (with enough accuracy in the
+          computation) that there is a zero in between.</p>
+        <p>For large \(t\), the <em>Riemann–Siegel formula</em> computes \(Z\) quickly:</p>
+        \[ Z(t) = 2 \sum_{n \le \sqrt{t/2\pi}} \frac{\cos\left(\theta(t) - t \ln n\right)}{\sqrt n} + R(t), \]
+        <p>where the remainder \(R(t)\) is small (of size about \(t^{-1/4}\)) and has an explicit asymptotic
+          expansion. Only about \(\sqrt{t/2\pi}\) terms are needed: 40 at \(t = 10{,}000\). The formula was found
+          in Riemann's unpublished notes by Carl Ludwig Siegel, who published it in 1932
+          <a class="cite" href="resources.html#src-siegel-1932">[Siegel 1932]</a>: Riemann had been computing
+          zeros himself, far more seriously than his paper lets on. This site's code uses it above
+          \(t = 2000\), with four correction terms.</p>
       </details>
     </section>
 
     <section id="counting-and-checking">
       <h2>Counting and checking</h2>
-      <p class="todo">TODO: How many zeros up to height T; how computers verify none are off the line.</p>
+      <p>Finding sign changes of \(Z\) only finds zeros <em>on</em> the line. How can a computer check that
+        there are none <em>off</em> it? By counting. There is a way to count exactly how many zeros the whole
+        critical strip contains up to a height \(T\), wherever in the strip they are. Write that count as
+        \(N(T)\). Riemann gave its approximate size, and Hans von Mangoldt proved it in 1905
+        <a class="cite" href="resources.html#src-von-mangoldt-1905">[von Mangoldt 1905]</a>:</p>
+      \[ N(T) \approx \frac{T}{2\pi} \ln\frac{T}{2\pi e} + \frac78. \]
+      <p>Up to height 100 this gives 29.0, and there are exactly 29 zeros; up to 1,000 it gives 648.6, and
+        there are 649. If the number of sign changes of \(Z\) found on the line equals the number of zeros in
+        the whole strip, then every zero up to that height is on the line. That is how the hypothesis is
+        checked by computer.</p>
+      <p>Done with rigorous error control, this is a proof, height by height. In 2021 David Platt and Tim
+        Trudgian used interval arithmetic to confirm that every zero up to height \(3 \times 10^{12}\), more
+        than 12 trillion of them, lies on the critical line
+        <a class="cite" href="resources.html#src-platt-trudgian-2021">[Platt &amp; Trudgian 2021]</a>. The
+        <a href="evidence.html">evidence page</a> has the history of these records.</p>
+      <p>The zeros shown on this page are more modest, and it's worth being clear about what they are. This
+        site computed the first 10,000 non-trivial zeros itself (up to \(t \approx 9877.78\)), in ordinary
+        double-precision arithmetic, and compared every one with the
+        <a class="cite" href="resources.html#src-lmfdb">LMFDB</a> tables, agreeing to within about
+        \(10^{-9}\). The count matched the expected number at each checkpoint. That makes it a careful
+        <em>computation</em>, good enough to draw, but not a rigorous verification: that needs guaranteed
+        error bounds, which ordinary floating-point arithmetic doesn't give.</p>
       <details class="go-deeper">
-        <summary>Go deeper: N(T) formula; Gram points; Turing's method</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: the formula for \(N(T)\), Gram points and Turing's method</summary>
+        <p><strong>The counting formula.</strong> Let \(N(T)\) be the number of zeros \(\rho = \beta + i\gamma\)
+          with \(0 &lt; \gamma \le T\), counted with multiplicity. The Riemann–von Mangoldt formula is</p>
+        \[ N(T) = \frac{\theta(T)}{\pi} + 1 + S(T), \qquad \frac{\theta(T)}{\pi} = \frac{T}{2\pi}\ln\frac{T}{2\pi e} - \frac18 + O\!\left(\frac1T\right), \]
+        <p>where \(S(T) = \frac1\pi \arg \zeta(\tfrac12 + iT)\) (by continuous variation along a path from 2,
+          via \(2 + iT\)) is small: \(S(T) = O(\ln T)\), and in practice it stays very small at these heights.
+          Over this site's first 10,000 zeros, \(|S(T)|\) never exceeded about 1.44. The \(7/8\) in the main text
+          is \(1 - 1/8\). The exact count comes from the argument principle: the number of zeros inside a
+          contour equals how many times the value of \(\xi\) winds round 0 along it, just like the
+          colour-winding on the <a href="complex.html#seeing-a-complex-function">complex numbers page</a>.</p>
+        <p><strong>Gram points.</strong> The \(n\)th <a href="resources.html#gram-point">Gram point</a>
+          \(g_n\) is where \(\theta(g_n) = n\pi\). There \(Z(g_n) = (-1)^n\, \operatorname{Re}\zeta(\tfrac12 +
+          ig_n)\), and since \(\operatorname{Re}\zeta\) is usually positive, \(Z\) usually alternates in sign from
+          one Gram point to the next, giving one zero in each gap. J. P. Gram used this in his 1903 computation
+          of the first zeros <a class="cite" href="resources.html#src-gram-1903">[Gram 1903]</a>. The pattern,
+          which J. I. Hutchinson called "Gram's law", is only a rule of thumb: it first fails at the 126th Gram
+          point <a class="cite" href="resources.html#src-gram-point">[Gram point]</a>. In this site's computation
+          824 of the first 10,001 Gram points (about 8%) were exceptions, and the zero search had to look more
+          closely in the blocks around them.</p>
+        <p><strong>Turing's method.</strong> Counting sign changes gives a lower bound on the number of zeros
+          on the line. To prove that none were missed you need the exact value of \(N(T)\), which means
+          computing \(S(T)\) exactly enough to round. In 1953 Alan Turing found a much cheaper way: using a
+          bound on the average of \(S(t)\) over a range of \(t\), a few sign changes just above \(T\) certify the
+          exact count below \(T\) <a class="cite" href="resources.html#src-turing-1953">[Turing 1953]</a>.
+          Versions of Turing's method are used in every large verification since.</p>
       </details>
+      <p>Next: <a href="explicit-formula.html">How the Zeros Control the Primes</a>, which explains why anyone
+        cares where these points are.</p>
     </section>
     </article>
 

@@ -73,10 +73,12 @@
 
     <section id="glossary">
       <h2>Glossary</h2>
-      <p class="todo">TODO: Glossary grows as pages are built; entries so far come from The Primes, Euler and the Zeta Function, A Detour into Complex Numbers, and Extending Zeta Everywhere.</p>
+      <p class="todo">TODO: Glossary grows as pages are built; entries so far come from The Primes, Euler and the Zeta Function, A Detour into Complex Numbers, Extending Zeta Everywhere, The Zeros and the Critical Line, How the Zeros Control the Primes, and What We Know — and What We Don't.</p>
       <dl class="glossary">
         <dt id="analytic-continuation">Analytic continuation</dt>
         <dd>Extending a function given by a formula that only works in part of the plane (like \(1 + x + x^2 + \cdots\), which needs \(|x| &lt; 1\)) to a larger region, as a holomorphic function that agrees with the original where both are defined (here \(1/(1-x)\)). When it exists, it is unique. It does not make the divergent series add up. See <a href="continuation.html#a-simpler-example">Extending Zeta Everywhere</a>.</dd>
+        <dt id="chebyshev-psi">Chebyshev's function, \(\psi(x)\)</dt>
+        <dd>A weighted prime count: every prime power \(p^k \le x\) (including the primes themselves) counts \(\ln p\). For example \(\psi(10) = 3\ln 2 + 2\ln 3 + \ln 5 + \ln 7 \approx 7.83\). The Prime Number Theorem says \(\psi(x)/x \to 1\). See <a href="explicit-formula.html#the-recipe">How the Zeros Control the Primes</a>.</dd>
         <dt id="complex-number">Complex number</dt>
         <dd>A number \(a + bi\) built from two ordinary numbers: the <em>real part</em> \(a\) and the <em>imaginary part</em> \(b\), where \(i^2 = -1\). The zeta function's input is written \(s = \sigma + it\). See <a href="complex.html#numbers-in-a-plane">A Detour into Complex Numbers</a>.</dd>
         <dt id="complex-plane">Complex plane</dt>
@@ -85,6 +87,10 @@
         <dd>A whole number greater than 1 that is not prime, such as 12 = 2 · 2 · 3. See <a href="primes.html#atoms-of-arithmetic">The Primes</a>.</dd>
         <dt id="convergent-series">Convergent and divergent series</dt>
         <dd>An infinite sum <em>converges</em> if its running totals settle on a definite number (\(1 + \tfrac12 + \tfrac14 + \cdots = 2\)), and <em>diverges</em> otherwise (\(1 + \tfrac12 + \tfrac13 + \cdots\) grows without limit). See <a href="zeta.html#sums-that-settle-sums-that-don-t">Euler and the Zeta Function</a>.</dd>
+        <dt id="critical-line">Critical line</dt>
+        <dd>The vertical line \(\operatorname{Re}(s) = \tfrac12\) in the middle of the critical strip. The Riemann Hypothesis says every non-trivial zero lies on it. See <a href="zeros.html#the-hypothesis">The Zeros and the Critical Line</a>.</dd>
+        <dt id="critical-strip">Critical strip</dt>
+        <dd>The region \(0 &lt; \operatorname{Re}(s) &lt; 1\) of the complex plane, where all the non-trivial zeros of \(\zeta\) are known to lie. See <a href="zeros.html#two-kinds-of-zeros">The Zeros and the Critical Line</a>.</dd>
         <dt id="dirichlet-eta-function">Dirichlet eta function, \(\eta(s)\)</dt>
         <dd>The alternating series \(\eta(s) = 1 - 2^{-s} + 3^{-s} - 4^{-s} + \cdots\), which converges for \(\operatorname{Re}(s) &gt; 0\). Since \(\zeta(s) = \eta(s)/(1 - 2^{1-s})\), it extends \(\zeta\) into the strip \(0 &lt; \operatorname{Re}(s) \le 1\). See <a href="continuation.html#continuing">Extending Zeta Everywhere</a>.</dd>
         <dt id="domain-colouring">Domain colouring</dt>
@@ -97,10 +103,18 @@
         <dd>\(e^{i\theta} = \cos\theta + i\sin\theta\): the number of size 1 at angle \(\theta\). It turns multiplication of complex numbers into adding angles, and gives \(n^{-it} = e^{-it\ln n}\). See <a href="complex.html#multiplication-as-rotation">A Detour into Complex Numbers</a>.</dd>
         <dt id="functional-equation">Functional equation (of \(\zeta\))</dt>
         <dd>Riemann's 1859 formula tying \(\zeta(s)\) to \(\zeta(1-s)\): \(\zeta(s) = 2^s\pi^{s-1}\sin(\pi s/2)\,\Gamma(1-s)\,\zeta(1-s)\). The points \(s\) and \(1 - s\) are mirror images through \(s = \tfrac12\), so it makes zeros in the critical strip pair up symmetrically about the line \(\operatorname{Re}(s) = \tfrac12\). See <a href="continuation.html#the-mirror-functional-equation">Extending Zeta Everywhere</a>.</dd>
+        <dt id="explicit-formula">Explicit formula</dt>
+        <dd>von Mangoldt's exact formula (1895) \(\psi_0(x) = x - \sum_\rho x^\rho/\rho - \ln 2\pi - \tfrac12\ln(1 - x^{-2})\), which writes the weighted prime count \(\psi\) as a smooth curve minus one wave per non-trivial zero \(\rho\). Riemann's 1859 formula for \(\Pi(x)\) is of the same kind. See <a href="explicit-formula.html#the-recipe">How the Zeros Control the Primes</a>.</dd>
+        <dt id="formal-proof">Formal proof</dt>
+        <dd>A proof written in a computer language (such as Lean) in which every logical step is checked by a program, against precisely stated definitions. If the checker is sound and the formal statement means what it is meant to, the proof is correct whether or not any person has read it. See <a href="evidence.html#a-proof-announced">What We Know — and What We Don't</a>.</dd>
         <dt id="fundamental-theorem-of-arithmetic">Fundamental theorem of arithmetic</dt>
         <dd>Every whole number greater than 1 is a product of primes in exactly one way, apart from the order of the factors. See <a href="primes.html#atoms-of-arithmetic">The Primes</a>.</dd>
         <dt id="gamma-function">Gamma function, \(\Gamma(s)\)</dt>
         <dd>The standard extension of the factorial to complex numbers: \(\Gamma(n) = (n-1)!\) for whole numbers \(n\). It is never zero, and has poles at \(0, -1, -2, \ldots\). It appears in the functional equation of \(\zeta\). See <a href="continuation.html#the-mirror-functional-equation">Extending Zeta Everywhere</a>.</dd>
+        <dt id="gram-point">Gram point</dt>
+        <dd>The points \(g_n\) on the critical line where the Riemann–Siegel theta function \(\theta(g_n) = n\pi\). Hardy's \(Z(t)\) usually, but not always, changes sign between consecutive Gram points, which makes them a convenient grid for searching for zeros. See <a href="zeros.html#counting-and-checking">The Zeros and the Critical Line</a>.</dd>
+        <dt id="hardy-z-function">Hardy's Z-function, \(Z(t)\)</dt>
+        <dd>A real-valued function with \(|Z(t)| = |\zeta(\tfrac12 + it)|\): \(Z(t) = e^{i\theta(t)}\zeta(\tfrac12 + it)\). Its sign changes are exactly where \(\zeta\) has zeros on the critical line. See <a href="zeros.html#finding-zeros-on-the-line">The Zeros and the Critical Line</a>.</dd>
         <dt id="harmonic-series">Harmonic series</dt>
         <dd>\(1 + \tfrac12 + \tfrac13 + \tfrac14 + \cdots\). It diverges, growing like \(\ln N + \gamma\) after \(N\) terms. See <a href="zeta.html#sums-that-settle-sums-that-don-t">Euler and the Zeta Function</a>.</dd>
         <dt id="holomorphic-function">Holomorphic function</dt>
@@ -113,6 +127,8 @@
         <dd>The size (modulus) \(|z| = \sqrt{a^2 + b^2}\) of \(z = a + bi\) is the length of the arrow from 0 to \(z\); its angle (argument) is the arrow's direction, measured counterclockwise from the positive real axis. When complex numbers are multiplied, sizes multiply and angles add. See <a href="complex.html#numbers-in-a-plane">A Detour into Complex Numbers</a>.</dd>
         <dt id="natural-logarithm">Natural logarithm, \(\ln x\)</dt>
         <dd>The logarithm to base \(e \approx 2.718\): \(\ln x\) is the power you raise \(e\) to in order to get \(x\). It grows by \(\ln 10 \approx 2.303\) each time \(x\) is multiplied by 10.</dd>
+        <dt id="non-trivial-zero">Non-trivial zero</dt>
+        <dd>A zero of \(\zeta(s)\) other than the trivial zeros \(-2, -4, -6, \ldots\). They all lie in the critical strip, there are infinitely many, and they are usually written \(\rho\). See <a href="zeros.html#two-kinds-of-zeros">The Zeros and the Critical Line</a>.</dd>
         <dt id="pole">Pole</dt>
         <dd>A point where a function blows up to infinity, like \(z = 0\) for \(1/z\). In a domain-colouring picture it is a white point with the colours running round it in reverse order. The zeta function has exactly one pole, at \(s = 1\). See <a href="complex.html#seeing-a-complex-function">A Detour into Complex Numbers</a>.</dd>
         <dt id="prime-counting-function">Prime-counting function, \(\pi(x)\)</dt>
@@ -121,6 +137,10 @@
         <dd>A whole number greater than 1 whose only divisors are 1 and itself: 2, 3, 5, 7, 11, … See <a href="primes.html#atoms-of-arithmetic">The Primes</a>.</dd>
         <dt id="prime-number-theorem">Prime Number Theorem</dt>
         <dd>The theorem, proved in 1896, that \(\pi(x)/(x/\ln x) \to 1\) as \(x \to \infty\); equivalently \(\pi(x)/\operatorname{Li}(x) \to 1\). It fixes the proportional error but not the absolute error \(\pi(x) - \operatorname{Li}(x)\). See <a href="primes.html#the-prime-number-theorem">The Primes</a>.</dd>
+        <dt id="riemann-hypothesis">Riemann Hypothesis</dt>
+        <dd>The conjecture, stated by Riemann in 1859, that every non-trivial zero of the zeta function has real part \(\tfrac12\). See <a href="zeros.html#the-hypothesis">The Zeros and the Critical Line</a>. Status as of 26 November 2026: a formally verified (Lean) proof was announced on 20 November 2026 and is under assessment; see <a href="evidence.html#a-proof-announced">What We Know — and What We Don't</a>.</dd>
+        <dt id="riemann-r-function">Riemann's \(R(x)\)</dt>
+        <dd>Riemann's smooth approximation to \(\pi(x)\), \(R(x) = \sum_{n\ge1} \frac{\mu(n)}{n}\operatorname{li}(x^{1/n})\). It is usually closer than \(\operatorname{li}(x)\): \(R(10^7) \approx 664{,}667.4\) against \(\pi(10^7) = 664{,}579\). See <a href="explicit-formula.html#rh-as-a-statement-about-primes">How the Zeros Control the Primes</a>.</dd>
         <dt id="riemann-xi-function">Riemann xi function, \(\xi(s)\)</dt>
         <dd>\(\xi(s) = \tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\) in today's usual notation. It is holomorphic on the whole plane, satisfies \(\xi(s) = \xi(1-s)\), and its zeros are exactly the non-trivial zeros of \(\zeta\). See <a href="continuation.html#the-mirror-functional-equation">Extending Zeta Everywhere</a>.</dd>
         <dt id="trivial-zeros">Trivial zeros</dt>
@@ -129,6 +149,10 @@
         <dd>Two primes that differ by 2, like 11 and 13. Whether there are infinitely many is an open problem (the twin prime conjecture).</dd>
         <dt id="zero-of-a-function">Zero (of a function)</dt>
         <dd>A point \(z\) where \(f(z) = 0\). In a domain-colouring picture it is a black point with every colour around it, once round for a simple zero and \(m\) times round for a zero of order \(m\). See <a href="complex.html#seeing-a-complex-function">A Detour into Complex Numbers</a>.</dd>
+        <dt id="zero-density-estimate">Zero-density estimate</dt>
+        <dd>A bound on \(N(\sigma, T)\), the number of zeros up to height \(T\) with real part at least \(\sigma\). The best general bound, by Guth and Maynard, is \(T^{30(1-\sigma)/13 + o(1)}\); the "density hypothesis" would be \(T^{2(1-\sigma) + o(1)}\); RH says \(N(\sigma, T) = 0\) for \(\sigma &gt; \tfrac12\). See <a href="evidence.html#proven-most-zeros-are-near-the-line">What We Know — and What We Don't</a>.</dd>
+        <dt id="zero-free-region">Zero-free region</dt>
+        <dd>A region of the critical strip proved to contain no zeros of \(\zeta\). The best explicit classical one: no zeros with \(\sigma \ge 1 - 1/(5.558691 \ln|t|)\) for \(|t| \ge 2\) (Mossinghoff, Trudgian and Yang). No zero-free band of fixed width is known. See <a href="evidence.html#proven-regions-with-no-zeros">What We Know — and What We Don't</a>.</dd>
         <dt id="zeta-function">Zeta function, \(\zeta(s)\)</dt>
         <dd>For \(s &gt; 1\), \(\zeta(s) = \sum_{n\ge1} 1/n^s\). Riemann extended it to every complex number \(s\) except \(s = 1\); later pages explain how. See <a href="zeta.html#meet-s">Euler and the Zeta Function</a>.</dd>
       </dl>
@@ -221,6 +245,53 @@
           The description of Euler's method (values at negative integers from divergent alternating series, checked case by case, conjectured in general) and the note that accounts differ on how explicit his statement is follow these secondary sources; we have not checked the 1768 text itself.</li>
         <li id="src-one-plus-two">The series \(1 + 2 + 3 + 4 + \cdots\): divergence, zeta regularization, Ramanujan's 1913 letter to Hardy, and the theorem that no summation method that is both linear and stable gives it a finite value.
           Wikipedia, <a href="https://en.wikipedia.org/wiki/1_%2B_2_%2B_3_%2B_4_%2B_%E2%8B%AF">1 + 2 + 3 + 4 + ⋯</a>.</li>
+      </ul>
+      <h3>The Zeros and the Critical Line</h3>
+      <ul class="sources">
+        <li id="src-hardy-1914">G. H. Hardy, "Sur les zéros de la fonction ζ(s) de Riemann", <cite>Comptes Rendus Acad. Sci. Paris</cite> 158 (1914), 1012–1014 (infinitely many zeros on the critical line).</li>
+        <li id="src-siegel-1932">C. L. Siegel, "Über Riemanns Nachlaß zur analytischen Zahlentheorie", <cite>Quellen und Studien zur Geschichte der Mathematik, Astronomie und Physik</cite>, Abt. B, 2 (1932), 45–80 (the Riemann–Siegel formula, from Riemann's unpublished notes).</li>
+        <li id="src-von-mangoldt-1905">H. von Mangoldt, "Zur Verteilung der Nullstellen der Riemannschen Funktion ξ(t)", <cite>Math. Ann.</cite> 60 (1905), 1–19 (proof of Riemann's estimate for \(N(T)\)).</li>
+        <li id="src-gram-1903">J. P. Gram, "Note sur les zéros de la fonction ζ(s) de Riemann", <cite>Acta Math.</cite> 27 (1903), 289–304.</li>
+        <li id="src-gram-point">Gram points and the first failure of "Gram's law" at the 126th Gram point; the name is J. I. Hutchinson's ("On the roots of the Riemann zeta function", <cite>Trans. Amer. Math. Soc.</cite> 27 (1925), 49–60).
+          Overview: Wikipedia, <a href="https://en.wikipedia.org/wiki/Gram_point">Gram point</a>. The first failure at index 126, and the 824 exceptions among the first 10,001 Gram points, were also found by this site's own computation (<code>tools/compute-zeros.mjs</code>).</li>
+        <li id="src-turing-1953">A. M. Turing, "Some calculations of the Riemann zeta-function", <cite>Proc. London Math. Soc.</cite> (3) 3 (1953), 99–117.</li>
+        <li id="src-lehmer-1956">D. H. Lehmer, "On the roots of the Riemann zeta-function", <cite>Acta Math.</cite> 95 (1956), 291–298. The close pair is zeros no. 6709 and 6710 (\(t \approx 7005.0629\) and \(7005.1006\)); overview: Wikipedia, <a href="https://en.wikipedia.org/wiki/Lehmer_pair">Lehmer pair</a>.</li>
+        <li id="src-platt-trudgian-2021">D. Platt and T. Trudgian, "The Riemann hypothesis is true up to \(3 \cdot 10^{12}\)", <cite>Bull. London Math. Soc.</cite> 53 (2021), 792–797; preprint <a href="https://arxiv.org/abs/2004.09765">arXiv:2004.09765</a>
+          (rigorous, with interval arithmetic: the first 12,363,153,437,138 zeros, all simple and on the critical line).</li>
+        <li id="src-lmfdb">The LMFDB Collaboration, <cite>The L-functions and Modular Forms Database</cite>, zeros of \(\zeta(s)\):
+          <a href="https://www.lmfdb.org/zeros/zeta/">lmfdb.org/zeros/zeta</a>. All 10,000 zeros in this site's <code>data/zeros.json</code> were compared with it on 2026-11-26 (largest difference \(6.2 \times 10^{-10}\)).</li>
+      </ul>
+      <h3>How the Zeros Control the Primes</h3>
+      <ul class="sources">
+        <li id="src-von-mangoldt-1895">H. von Mangoldt, "Zu Riemanns Abhandlung ‚Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse'", <cite>J. reine angew. Math.</cite> 114 (1895), 255–305: proof of Riemann's formula for \(\Pi(x)\) and of the explicit formula for \(\psi(x)\).
+          Textbook treatment of both formulas and their derivation: Edwards, <a href="#src-edwards">[Edwards]</a>.</li>
+        <li id="src-schoenfeld-1976">L. Schoenfeld, "Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II", <cite>Math. Comp.</cite> 30 (1976), 337–360, Corollary 1: if RH holds, \(|\pi(x) - \operatorname{li}(x)| &lt; \sqrt{x}\ln x/(8\pi)\) for \(x \ge 2657\).
+          <a href="https://www.ams.org/mcom/1976-30-134/S0025-5718-1976-0457374-X/">ams.org/mcom/1976-30-134/S0025-5718-1976-0457374-X</a>. (Later work using verified zeros shows the bound holds unconditionally for \(2657 \le x \le 1.1 \times 10^{26}\): D. Johnston, <a href="https://arxiv.org/abs/2109.02249">arXiv:2109.02249</a>.)</li>
+        <li id="src-du-sautoy">M. du Sautoy, <cite>The Music of the Primes</cite>, Fourth Estate / HarperCollins, 2003: the popular source of the "music" metaphor.</li>
+        <li id="src-riemann-r">Riemann's \(R(x)\) and Gram's series for it: Wikipedia, <a href="https://en.wikipedia.org/wiki/Prime-counting_function">Prime-counting function</a>; the values quoted on the page were computed by this site and are checked in <code>tests/explicit-formula.test.mjs</code>.</li>
+      </ul>
+      <h3>What We Know — and What We Don't (as of 26 November 2026)</h3>
+      <ul class="sources">
+        <li id="src-alpoge-2026">L. Alpöge, accompanying note to a Lean proof of the Riemann Hypothesis, released 20 November 2026:
+          <a href="https://alpo.ge/remark.pdf">alpo.ge/remark.pdf</a> (read 2026-11-26). The note states that the proof was found working with Claude, that the method extends to the Generalized Riemann Hypothesis, and that only the Lean formalization is presented for now.</li>
+        <li id="src-lean-rh-2026">Lean FRO and Mathlib Initiative, "Lean verification of the Riemann Hypothesis", joint statement, 21 November 2026:
+          <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">leanprover-community.github.io/blog/posts/riemann-hypothesis</a> (read 2026-11-26). The quotation on the page is from this statement.</li>
+        <li id="src-clay-rules">Clay Mathematics Institute, rules for the Millennium Prize Problems (publication in a qualifying outlet, at least two years since publication, and general acceptance):
+          <a href="https://www.claymath.org/millennium-problems/rules/">claymath.org/millennium-problems/rules</a> (read 2026-11-26).</li>
+        <li id="src-verification-table">Table of numerical verifications: Wikipedia, <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis#Numerical_calculations">Riemann hypothesis, Numerical calculations</a> (read 2026-11-26), with the original papers for Gram 1903, Hutchinson 1925, Turing 1953, Lehmer 1956 and Platt–Trudgian 2021 listed under The Zeros and the Critical Line. The chart's data, with a source for every entry, is in <code>data/verification-history.json</code>.</li>
+        <li id="src-proportion">Proportion of zeros on the critical line: A. Selberg, "On the zeros of Riemann's zeta-function", <cite>Skr. Norske Vid.-Akad. Oslo</cite> (1942);
+          N. Levinson, "More than one third of zeros of Riemann's zeta-function are on σ = 1/2", <cite>Adv. Math.</cite> 13 (1974);
+          J. B. Conrey, "More than two fifths of the zeros of the Riemann zeta function are on the critical line", <cite>J. reine angew. Math.</cite> 399 (1989);
+          K. Pratt, N. Robles, A. Zaharescu and D. Zeindler, "More than five-twelfths of the zeros of ζ are on the critical line", <cite>Res. Math. Sci.</cite> 7 (2020).
+          Overview of the sequence: Wikipedia, <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Riemann hypothesis</a>, "Zeros on the critical line".</li>
+        <li id="src-alpoge-furman-2026">L. Alpöge and R. Furman, "More than two thirds of the zeta zeros are simple and on the critical line", preprint, <a href="https://arxiv.org/abs/2608.13637">arXiv:2608.13637</a> (v1 13 August 2026, v2 19 August 2026), with a Lean 4 formalization; 0.6725 with the Montgomery–Taylor refinement.</li>
+        <li id="src-zero-free-mty">M. J. Mossinghoff, T. S. Trudgian and A. Yang, "Explicit zero-free regions for the Riemann zeta-function", <cite>Research in Number Theory</cite>, <a href="https://doi.org/10.1007/s40993-023-00498-y">doi:10.1007/s40993-023-00498-y</a>; <a href="https://arxiv.org/abs/2212.06867">arXiv:2212.06867</a>
+          (no zeros with σ ≥ 1 − 1/(5.558691 ln|t|) for |t| ≥ 2; the paper also surveys the classical and Vinogradov–Korobov regions). The overlay on the page is drawn from this constant (<code>ZERO_FREE</code> in <code>visualizations/critical-strip.js</code>).</li>
+        <li id="src-bohr-landau">H. Bohr and E. Landau (1914): all but a vanishing proportion of zeros lie within any fixed distance of the critical line. Overview: Wikipedia, <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Riemann hypothesis</a>, "Zero-free regions" and following.</li>
+        <li id="src-guth-maynard">L. Guth and J. Maynard, "New large value estimates for Dirichlet polynomials", <cite>Annals of Math.</cite> 203 (2026), 623–675; <a href="https://arxiv.org/abs/2405.20552">arXiv:2405.20552</a> (2024).
+          Theorem 1.2 and equation (1.4); the introduction states Ingham's and Huxley's bounds and that 30/13 improves Huxley's 12/5.</li>
+        <li id="src-odlyzko-te-riele-1985">A. M. Odlyzko and H. J. J. te Riele, "Disproof of the Mertens conjecture", <cite>J. reine angew. Math.</cite> 357 (1985), 138–160.</li>
+        <li id="src-selberg-s">A. Selberg's results on \(S(T)\) (1944–46): it is unbounded, and \(S(T)/\sqrt{\ln\ln T}\) has a Gaussian distribution. Overview: Wikipedia, <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Riemann hypothesis</a>, "Number of zeros".</li>
       </ul>
     </section>
 

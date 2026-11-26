@@ -153,6 +153,16 @@ h2 { margin-top: 2.5rem; }
 .number-table th { font-weight: 600; }
 .table-scroll { overflow-x: auto; }
 .callout { border-left: 3px solid var(--border); padding: 0.25rem 1rem; color: var(--muted); }
+/* Dated status note about the November 2026 announcement (same wording on every page that uses it). */
+.status-note {
+  margin: 1.25rem 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  font: 0.92rem/1.55 system-ui, sans-serif;
+}
+.status-note strong:first-child { color: var(--accent); }
 .sources li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
 .glossary dt { font-weight: 700; margin-top: 0.75rem; }
 .glossary dd { margin-left: 0; }

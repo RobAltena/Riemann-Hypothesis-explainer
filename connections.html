@@ -39,85 +39,258 @@
       <h1>Wider Connections</h1>
       <p class="lede">Why do physicists and other mathematicians care about these zeros?</p>
 
-      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
-           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
-      <aside class="page-brief">
-        <h2>Page brief <span>(placeholder)</span></h2>
-        <h3>What this page explains</h3>
-        <p>Montgomery's pair-correlation work and the 1972 tea-time conversation with Freeman Dyson; Odlyzko's computations matching random-matrix (GUE) statistics; the Hilbert–Pólya idea that zeros might be energy levels of a quantum system; generalizations (Dirichlet L-functions, GRH); and the analogue for curves over finite fields, which has been proved (Weil; Deligne).</p>
-        <h3>Why it's here</h3>
-        <p>Shows RH is a hub of modern mathematics and physics, and that an analogue has actually been proved — a source of hope and of proof strategies. Must clearly separate established results from speculative programmes.</p>
-        <dl>
-          <dt>Builds on</dt><dd><a href="zeros.html">The Zeros and the Critical Line</a></dd>
-          <dt>Leads to</dt><dd><a href="resources.html">Glossary and Further Reading</a></dd>
-        </dl>
-        <h3>Intuitive layer (main text)</h3>
-        <ul>
-          <li>Gaps between zeros look like gaps between energy levels of heavy atoms</li>
-          <li>Maybe the zeros are the 'spectrum' of something — nobody knows what</li>
-          <li>A cousin of RH, in a world with finitely many numbers, has been proved</li>
-        </ul>
-        <h3>Go-deeper layer</h3>
-        <ul>
-          <li>Montgomery's pair-correlation function 1 − (sin πu / πu)²</li>
-          <li>Hilbert–Pólya conjecture; Berry–Keating proposals (speculative)</li>
-          <li>Dirichlet L-functions and GRH</li>
-          <li>Weil conjectures: RH for curves (Weil, 1940s) and varieties (Deligne, 1974)</li>
-        </ul>
-        <h3>Visualizations</h3>
-        <ul>
-          <li>Spacing between zeros (visualizations/zero-spacing.js)</li>
-        </ul>
-        <h3>Accuracy checks before publishing</h3>
-        <ul>
-          <li>The Montgomery–Dyson tea anecdote is well documented — tell it plainly, no embellishment</li>
-          <li>Hilbert–Pólya attribution is itself uncertain (no written source from either) — say so</li>
-          <li>Label speculative programmes as speculative</li>
-        </ul>
-      </aside>
+      <p>The <a href="zeros.html">zeros page</a> was about <em>where</em> the zeros of \(\zeta\) are: on the
+        critical line, as far as anyone has checked. This page is about how they are <em>arranged</em> along that
+        line, and about the relatives of the Riemann Hypothesis elsewhere in mathematics. Three threads run through
+        it. The spacing of the zeros matches a pattern from physics. That match suggests (but does not prove) a
+        reason the hypothesis might be true. And a close cousin of the hypothesis, in a world where arithmetic has
+        only finitely many numbers, has actually been proved.</p>
+      <p>Some of what follows is established mathematics, some is conjecture backed by computation, and some is
+        speculation. Each part says which it is.</p>
 
     <section id="a-chance-meeting">
       <h2>A chance meeting</h2>
-      <p class="todo">TODO: Montgomery, Dyson, and random matrices.</p>
+      <p>In the early 1970s Hugh Montgomery was studying a question that sounds simple: along the critical line,
+        how are the zeros spaced? Not just their average density, which Riemann already knew, but how often two
+        zeros sit a given distance apart. Assuming the Riemann Hypothesis, he found strong evidence for an answer.
+        After rescaling so that the average gap between neighbouring zeros is 1, the density of pairs of zeros a
+        distance \(u\) apart should be</p>
+      \[ 1 - \left(\frac{\sin \pi u}{\pi u}\right)^2 . \]
+      <p>The striking part is near \(u = 0\), where this is close to 0. Two zeros very close together are rare:
+        the zeros seem to <em>repel</em> each other. Random points scattered independently would behave differently;
+        for them the density of pairs is 1 at every distance, close or far
+        <a class="cite" href="resources.html#src-montgomery-1973">[Montgomery 1973]</a>.</p>
+      <p>In April 1972 Montgomery visited the Institute for Advanced Study in Princeton to discuss this work with
+        Atle Selberg. At afternoon tea the number theorist Sarvadaman Chowla introduced him to the physicist Freeman
+        Dyson. By Montgomery's own account he had not wanted to bother Dyson, and Chowla insisted. When Montgomery
+        described his formula, Dyson recognized it at once: it was the pair correlation of the eigenvalues of large
+        random Hermitian matrices, a subject Dyson had worked on a decade earlier
+        <a class="cite" href="resources.html#src-ias-2013">[IAS 2013]</a>
+        <a class="cite" href="resources.html#src-montgomery-recollection">[Montgomery's recollection]</a>.</p>
+      <p>Why would physicists study random matrices? In the 1950s Eugene Wigner proposed modelling the energy levels
+        of heavy atomic nuclei, far too complicated to compute exactly, by the eigenvalues of large matrices with
+        random entries <a class="cite" href="resources.html#src-wigner-1955">[Wigner 1955]</a>. It worked
+        surprisingly well. Dyson then sorted such random matrices into a few classes according to the symmetries of
+        the physical system <a class="cite" href="resources.html#src-dyson-1962">[Dyson 1962]</a>. The class that
+        matches the zeros is the <a href="resources.html#random-matrix-theory">Gaussian Unitary Ensemble</a> (GUE),
+        which models systems <em>without</em> time-reversal symmetry. (Heavy nuclei belong to a different class,
+        the orthogonal one, so the zeros don't literally look like nuclear energy levels; they look like the energy
+        levels of a certain kind of chaotic quantum system.)</p>
       <details class="go-deeper">
-        <summary>Go deeper: Pair-correlation function</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: the pair-correlation function</summary>
+        <p>Write the non-trivial zeros as \(\tfrac12 + i\gamma\). Near height \(T\) there are about
+          \(\frac{1}{2\pi}\ln\frac{T}{2\pi}\) zeros per unit length, so the rescaled distance between two zeros
+          \(\gamma, \gamma'\) near \(T\) is \(u = (\gamma - \gamma')\frac{1}{2\pi}\ln\frac{T}{2\pi}\). Montgomery's
+          <a href="resources.html#pair-correlation">pair correlation</a> conjecture says that for fixed
+          \(0 \le a &lt; b\),</p>
+        \[ \frac{1}{N(T)}\;\#\Big\{\gamma \ne \gamma' \text{ in } (0, T] : a \le (\gamma - \gamma')\tfrac{1}{2\pi}\ln\tfrac{T}{2\pi} \le b \Big\} \;\longrightarrow\; \int_a^b \left(1 - \left(\frac{\sin \pi u}{\pi u}\right)^2\right) du \]
+        <p>as \(T \to \infty\), where \(N(T)\) is the number of zeros up to height \(T\). What Montgomery
+          <em>proved</em>, assuming RH, is a weaker averaged version: the statement holds when the sharp count is
+          replaced by smooth weights whose Fourier transform vanishes outside \((-1, 1)\). That was enough for a
+          concrete consequence: assuming RH, at least two thirds of the zeros are simple (not repeated)
+          <a class="cite" href="resources.html#src-montgomery-1973">[Montgomery 1973]</a>. The full conjecture is
+          open. For GUE matrices of growing size, \(1 - (\sin \pi u/\pi u)^2\) is the exact limiting pair
+          correlation of the eigenvalues.</p>
       </details>
     </section>
 
     <section id="odlyzko-s-experiments">
       <h2>Odlyzko's experiments</h2>
-      <p class="todo">TODO: Spacing statistics at great heights.</p>
-      <figure class="viz" data-viz="zero-spacing">
-        <div class="viz-placeholder">Visualization: <strong>Spacing between zeros</strong> — Histogram of normalized gaps between consecutive zeros vs. the GUE random-matrix prediction and vs. purely random (Poisson) gaps. <code>visualizations/zero-spacing.js</code></div>
+      <p>Montgomery's formula was a conjecture. In the 1980s Andrew Odlyzko tested it on a computer, and he went
+        high: besides the first 100,000 zeros, he computed zeros around the \(10^{12}\)th, far beyond anything
+        before. He compared not just the pair correlation but the distribution of gaps between neighbouring zeros
+        with the GUE prediction. The agreement was good, and it got better the higher he went
+        <a class="cite" href="resources.html#src-odlyzko-1987">[Odlyzko 1987]</a>. Later he went on to the zeros
+        near the \(10^{20}\)th <a class="cite" href="resources.html#src-odlyzko-1989">[Odlyzko 1989]</a>. A
+        histogram of the gaps from those computations, laid over the random-matrix curve, became one of the best-known
+        pictures in the subject.</p>
+      <p>You can see the effect with this site's table of the first 10,000 zeros. Each gap is rescaled so that the
+        average gap is 1 (the zeros get denser as you go up the line, so raw gaps shrink). Then compare the zeros
+        with two predictions: random-matrix eigenvalues, and independent random points.</p>
+      <figure class="viz" data-viz="zero-spacing" data-options='{"range": "1-10000", "mode": "spacing"}'>
+        <div class="viz-mount"></div>
+        <figcaption>Gaps between consecutive zeros, rescaled to average 1 (blue bars). The solid blue curve is the
+          GUE prediction, drawn here using the Wigner surmise \(\frac{32}{\pi^2}s^2e^{-4s^2/\pi}\), an approximation
+          (exact for \(2\times2\) matrices; the large-matrix curve has no simple formula, but is very close to this
+          one). The green dashed curve is independent random points, \(e^{-s}\), for which tiny gaps are the
+          <em>most</em> common. Among the first 10,000 zeros, 0.96% of gaps are smaller than 0.25, against 1.6% for
+          the surmise and 22.1% for random points. The smallest gap, 0.042, is Lehmer's pair, zeros 6,709 and 6,710.
+          "All pairs" switches to Montgomery's pair correlation.</figcaption>
       </figure>
+      <p>The zeros clearly repel: the histogram follows the random-matrix curve, not the random-points one.
+        It is not a perfect fit at these low heights. The first 10,000 zeros are a little <em>more</em> regular than
+        the GUE prediction, with fewer small gaps. That is expected: the random-matrix description is a statement
+        about the limit of great heights, and the deviations at finite height have themselves been analysed and
+        explained <a class="cite" href="resources.html#src-bblm-2006">[Bogomolny et al. 2006]</a>. That is also why
+        Odlyzko's computations at heights near \(10^{20}\) are so much more convincing than any table of the first
+        few thousand zeros.</p>
+      <p>None of this is a proof of anything. It is an observed regularity, now supported by a great deal of
+        computation and by partial theorems, and it is one of the main reasons people expect the zeros to have a
+        deeper structure.</p>
     </section>
 
     <section id="zeros-as-a-spectrum">
       <h2>Zeros as a spectrum?</h2>
-      <p class="todo">TODO: Hilbert–Pólya and physics-inspired approaches.</p>
+      <p>Here is an idea older than Montgomery's discovery. The eigenvalues of a Hermitian (self-adjoint) operator,
+        such as the energy operator of a quantum system, are always real numbers. Write the zeros as
+        \(\tfrac12 + i\gamma\). If someone could find a natural self-adjoint operator whose eigenvalues are exactly
+        the numbers \(\gamma\), then every \(\gamma\) would be real, which is exactly the statement that every zero
+        has real part \(\tfrac12\). The Riemann Hypothesis would follow.</p>
+      <p>This is the <a href="resources.html#hilbert-polya-conjecture">Hilbert–Pólya conjecture</a>, but the name
+        is uncertain history. Neither Hilbert nor Pólya published it. The only documentary evidence is a letter
+        George Pólya wrote to Odlyzko in 1982, recalling that while he was in Göttingen around 1912–1914, Edmund
+        Landau asked him for a physical reason the hypothesis should be true, and Pólya suggested this one. Hilbert's
+        name is attached through a second-hand story. The idea's earliest appearance in print seems to be in
+        Montgomery's 1973 paper <a class="cite" href="resources.html#src-polya-odlyzko">[Pólya–Odlyzko
+        correspondence]</a> <a class="cite" href="resources.html#src-hilbert-polya">[Hilbert–Pólya conjecture]</a>.</p>
+      <p>Montgomery's discovery gave the idea new weight. If the zeros behave like the energy levels of a chaotic
+        quantum system without time-reversal symmetry, perhaps they <em>are</em> the energy levels of some such
+        system. <strong>This is speculation.</strong> Nobody has found the operator, and no physical system is known
+        whose energy levels are the zeros. Several research programmes have tried to construct one, among them
+        proposals by Michael Berry and Jonathan Keating, and Alain Connes's approach through noncommutative
+        geometry <a class="cite" href="resources.html#src-berry-keating-1999">[Berry &amp; Keating 1999]</a>
+        <a class="cite" href="resources.html#src-connes-1999">[Connes 1999]</a>. They have produced suggestive
+        reformulations, not a proof.</p>
       <details class="go-deeper">
         <summary>Go deeper: Berry–Keating (speculative)</summary>
-        <p class="todo">TODO</p>
+        <p>The analogy goes further than spacing statistics. In quantum chaos, Gutzwiller's trace formula writes
+          the density of energy levels as a smooth part plus a sum of oscillations, one for each periodic orbit of
+          the corresponding classical system. The <a href="explicit-formula.html#the-recipe">explicit formula</a>
+          has the same shape, read in reverse: a smooth part plus oscillations, one for each prime power, with the
+          primes playing the role of periodic orbits of "lengths" \(\ln p\). Berry pointed out this correspondence
+          and used it to predict detailed statistics of the zeros, which agree with Odlyzko's data
+          <a class="cite" href="resources.html#src-berry-keating-1999">[Berry &amp; Keating 1999]</a>.</p>
+        <p>Berry and Keating proposed that the classical system might be as simple as the Hamiltonian
+          \(H = xp\) (position times momentum). Counting the quantum states of \(xp\), with a heuristic way of
+          cutting off the infinite regions of phase space, reproduces the leading terms of the smooth part of the
+          zero count \(N(T) \approx \frac{T}{2\pi}\ln\frac{T}{2\pi} - \frac{T}{2\pi}\). But no precise version of
+          \(xp\) is known whose eigenvalues are the zeros themselves; the proposal says what kind of system to look
+          for, not which one. Connes's approach recasts the explicit formula as a trace formula on a geometric space
+          built from all the completions of the rational numbers; RH becomes a positivity statement there, which
+          remains unproved by that route <a class="cite" href="resources.html#src-connes-1999">[Connes 1999]</a>.</p>
       </details>
     </section>
 
     <section id="cousins-of-rh">
       <h2>Cousins of RH</h2>
-      <p class="todo">TODO: GRH and L-functions.</p>
+      <p>\(\zeta\) is the first member of a large family. The most important relatives are the
+        <a href="resources.html#dirichlet-l-function">Dirichlet \(L\)-functions</a>, which Dirichlet introduced in
+        1837 to prove that there are infinitely many primes in arithmetic progressions such as 1, 5, 9, 13, …
+        (numbers of the form \(4k + 1\)). The simplest example attaches a sign to each odd number:</p>
+      \[ L(s) = 1 - \frac{1}{3^s} + \frac{1}{5^s} - \frac{1}{7^s} + \frac{1}{9^s} - \cdots \]
+      <p>(\(+\) for numbers of the form \(4k + 1\), \(-\) for \(4k + 3\)). At \(s = 1\) this is Leibniz's series
+        \(1 - \tfrac13 + \tfrac15 - \cdots = \pi/4\). Like \(\zeta\), each Dirichlet \(L\)-function has an Euler
+        product over primes, extends to the whole complex plane, and satisfies a functional equation with the same
+        line of symmetry \(\operatorname{Re}(s) = \tfrac12\). The
+        <a href="resources.html#generalized-riemann-hypothesis">Generalized Riemann Hypothesis</a> (GRH) says their
+        non-trivial zeros, too, all lie on that line. Just as RH controls how evenly primes are spread overall, GRH
+        controls how evenly they are shared out among the progressions; the
+        <a href="why-it-matters.html#a-foundation-for-other-theorems">previous page</a> lists some theorems proved
+        assuming it.</p>
+      <p>Beyond Dirichlet's functions there are \(L\)-functions attached to number fields, to elliptic curves, to
+        modular forms and more, each with its own version of the hypothesis, and each, as far as computation shows,
+        with its zeros on the line. They are also expected to share the random-matrix statistics of the previous
+        sections, and in a restricted range of distances this has been proved, assuming the corresponding
+        hypothesis <a class="cite" href="resources.html#src-rudnick-sarnak-1996">[Rudnick &amp; Sarnak 1996]</a>. The Euler product seems to be essential. Davenport and Heilbronn constructed a function with the
+        same kind of functional equation but no Euler product, and it has zeros off the line
+        <a class="cite" href="resources.html#src-rh-generalizations">[RH, generalizations]</a>.</p>
+      <p>Alpöge's November 2026 note says that his method also proves the Generalized Riemann Hypothesis. That claim
+        is part of what is now being assessed (see
+        <a href="evidence.html#a-proof-announced">What We Know — and What We Don't</a>).</p>
       <details class="go-deeper">
-        <summary>Go deeper: Dirichlet L-functions</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: Dirichlet \(L\)-functions</summary>
+        <p>A Dirichlet character modulo \(q\) is a function \(\chi\) on the whole numbers that repeats with period
+          \(q\), is multiplicative (\(\chi(mn) = \chi(m)\chi(n)\)), and is 0 exactly on numbers sharing a factor
+          with \(q\). Its \(L\)-function is</p>
+        \[ L(s, \chi) = \sum_{n \ge 1} \frac{\chi(n)}{n^s} = \prod_p \left(1 - \frac{\chi(p)}{p^s}\right)^{-1}, \quad \operatorname{Re}(s) &gt; 1. \]
+        <p>The example above is the character modulo 4 with \(\chi(1) = 1\), \(\chi(3) = -1\). Averaging over all
+          characters modulo \(q\) picks out a single progression: for \(\gcd(a, q) = 1\),
+          \(\frac{1}{\varphi(q)}\sum_\chi \overline{\chi(a)}\chi(n)\) is 1 when \(n \equiv a \pmod q\) and 0
+          otherwise. Dirichlet's theorem then comes down to showing \(L(1, \chi) \ne 0\) for every character other
+          than the trivial one. The zeros of the \(L(s, \chi)\) play the role for primes in progressions that the
+          zeros of \(\zeta\) play for all primes, through an explicit formula of the same shape. GRH asserts that
+          every non-trivial zero of every \(L(s, \chi)\) has real part \(\tfrac12\).</p>
       </details>
     </section>
 
     <section id="a-version-that-s-been-proved">
       <h2>A version that's been proved</h2>
-      <p class="todo">TODO: RH for curves/varieties over finite fields.</p>
+      <p>There is a world in which the analogue of the Riemann Hypothesis is a theorem. It is the arithmetic of a
+        <a href="resources.html#finite-field">finite field</a>: "clock arithmetic" modulo a prime \(p\), where only
+        the numbers \(0, 1, \ldots, p-1\) exist and you wrap around after \(p - 1\).</p>
+      <p>Take an equation such as \(y^2 = x^3 + x + 1\) and count its solutions modulo \(p\): the pairs \((x, y)\)
+        with both sides leaving the same remainder on division by \(p\). For each \(x\), the right side is a square
+        about half the time, and then there are two values of \(y\), so you expect about \(p\) solutions. (By
+        convention one extra "point at infinity" is added, so the expected count is \(p + 1\).) The real count
+        \(N_p\) misses that, but never by much:</p>
+      <div class="table-scroll">
+        <table class="number-table">
+          <caption>Solutions of \(y^2 = x^3 + x + 1\) modulo \(p\), plus the point at infinity</caption>
+          <thead>
+            <tr><th scope="col">\(p\)</th><th scope="col">count \(N_p\)</th><th scope="col">miss \(p + 1 - N_p\)</th><th scope="col">limit \(2\sqrt{p}\)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>5</td><td>9</td><td>−3</td><td>4.5</td></tr>
+            <tr><td>7</td><td>5</td><td>3</td><td>5.3</td></tr>
+            <tr><td>101</td><td>105</td><td>−3</td><td>20.1</td></tr>
+            <tr><td>1,009</td><td>1,034</td><td>−24</td><td>63.5</td></tr>
+            <tr><td>10,007</td><td>10,065</td><td>−57</td><td>200.1</td></tr>
+            <tr><td>1,000,003</td><td>1,000,727</td><td>−723</td><td>2,000.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Helmut Hasse proved in the 1930s that the miss is always at most \(2\sqrt{p}\) for equations of this kind
+        (elliptic curves) <a class="cite" href="resources.html#src-milne-2016">[Milne]</a>. The limit can't be
+        lowered: among primes below 100,000, at \(p = 14{,}051\) this curve misses by 99.97% of the allowed
+        \(2\sqrt{p}\). Once more the error is the size of a square root, as for the primes on the
+        <a href="why-it-matters.html#primes-as-regular-as-possible">previous page</a>, and this is no coincidence.
+        Each such equation has its own zeta function, and Hasse's bound is <em>exactly</em> the statement that its
+        zeros all lie on the line \(\operatorname{Re}(s) = \tfrac12\): the Riemann Hypothesis for that curve.</p>
+      <p>André Weil proved the same for every curve over a finite field, announced in 1940 with full proofs by 1948.
+        In 1949 he conjectured the analogous statements for equations in any number of variables, the
+        <a href="resources.html#weil-conjectures">Weil conjectures</a>. Their hardest part, the analogue of the
+        Riemann Hypothesis, was proved by Pierre Deligne in 1974
+        <a class="cite" href="resources.html#src-deligne-1974">[Deligne 1974]</a>
+        <a class="cite" href="resources.html#src-milne-2016">[Milne]</a>. Even the random-matrix statistics have a
+        proved counterpart there: Nicholas Katz and Peter Sarnak showed that, in large families over finite fields,
+        the zeros follow random-matrix laws <a class="cite" href="resources.html#src-katz-sarnak-1999">[Katz &amp;
+        Sarnak 1999]</a>.</p>
+      <p>Why doesn't this settle the original? The finite-field proofs use geometry: the equation defines a curve
+        (or a higher-dimensional shape), and a natural symmetry of that shape, the Frobenius map, acts on it. The
+        zeros of the curve's zeta function come from the eigenvalues of that map: a working version of the
+        Hilbert–Pólya idea, with an actual operator. For the
+        ordinary whole numbers no such geometric object is known. Finding one, or a substitute for it, has been one
+        of the main hopes for proving the Riemann Hypothesis.</p>
+      <p class="status-note"><strong>Status as of 26 November 2026.</strong> On 20 November 2026 Levent Alpöge
+        released a proof of the Riemann Hypothesis in the form of a Lean formalization, and on 21 November the
+        Lean FRO and Mathlib Initiative certified the formal statement and proof as correct. There is not yet a
+        human-readable account of the proof, and the mathematical community's assessment is still under way. This
+        site explains the problem as it has stood since 1859 and will be updated as that assessment develops.
+        Details: <a href="evidence.html#a-proof-announced">What We Know — and What We Don't</a>.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Weil conjectures and Deligne</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: the zeta function of a curve, and Deligne's theorem</summary>
+        <p>For a curve \(E\) over the field with \(p\) elements, count its points \(N_{p^k}\) over the larger fields
+          with \(p^k\) elements as well, and package the counts as</p>
+        \[ Z(E, T) = \exp\left(\sum_{k \ge 1} \frac{N_{p^k}}{k} T^k\right). \]
+        <p>For an elliptic curve this turns out to be a rational function (Artin, Schmidt, Hasse):</p>
+        \[ Z(E, T) = \frac{1 - aT + pT^2}{(1 - T)(1 - pT)}, \qquad a = p + 1 - N_p . \]
+        <p>Substituting \(T = p^{-s}\) gives \(\zeta_E(s)\), the analogue of \(\zeta(s)\). Factor the numerator as
+          \((1 - \alpha T)(1 - \bar\alpha T)\), so \(\alpha + \bar\alpha = a\) and \(\alpha\bar\alpha = p\). The
+          zeros are where \(p^{s} = \alpha\) or \(\bar\alpha\), so their real part is \(\log_p|\alpha|\). The two
+          roots are complex conjugates with \(|\alpha| = \sqrt{p}\), which puts every zero on
+          \(\operatorname{Re}(s) = \tfrac12\), exactly when \(a^2 \le 4p\), i.e. \(|N_p - (p + 1)| \le 2\sqrt{p}\).
+          That is why Hasse's bound <em>is</em> the Riemann Hypothesis for \(E\). It also gives every later count:
+          \(N_{p^k} = p^k + 1 - \alpha^k - \bar\alpha^k\).</p>
+        <p>For a curve of genus \(g\) the numerator has degree \(2g\), and Weil's theorem is that all its reciprocal
+          roots have absolute value \(\sqrt{p}\). For a variety of dimension \(n\), Weil conjectured that the zeta
+          function is a ratio of polynomials \(P_0, \ldots, P_{2n}\) whose reciprocal roots for \(P_i\) have absolute
+          value \(p^{i/2}\). Dwork proved rationality (1960); Grothendieck and his school built étale cohomology,
+          which supplies the spaces on which Frobenius acts; Deligne proved the absolute-value statement
+          <a class="cite" href="resources.html#src-deligne-1974">[Deligne 1974]</a>
+          <a class="cite" href="resources.html#src-milne-2016">[Milne]</a>.</p>
       </details>
+      <p>Next: <a href="resources.html">Glossary and Further Reading</a>, for definitions, sources and where to go
+        from here.</p>
     </section>
     </article>
 

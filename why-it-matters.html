@@ -39,81 +39,270 @@
       <h1>Why It Matters</h1>
       <p class="lede">What would change if someone proved (or disproved) it?</p>
 
-      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
-           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
-      <aside class="page-brief">
-        <h2>Page brief <span>(placeholder)</span></h2>
-        <h3>What this page explains</h3>
-        <p>Consequences and equivalent forms: the sharpest possible error term for counting primes and bounds on prime gaps; surprisingly elementary equivalent statements (Mertens function, Robin's inequality, Lagarias's harmonic-number criterion); the many theorems already proved 'assuming RH/GRH'; and a correction of the common myth that a proof would break internet cryptography.</p>
-        <h3>Why it's here</h3>
-        <p>Answers the reader's 'so what?' beyond prime counting and shows RH's reach across mathematics. Equivalent forms give newcomers versions of RH they can test themselves; the cryptography section corrects a widespread misconception.</p>
-        <dl>
-          <dt>Builds on</dt><dd><a href="explicit-formula.html">How the Zeros Control the Primes</a>, <a href="evidence.html">What We Know — and What We Don't</a></dd>
-          <dt>Leads to</dt><dd><a href="connections.html">Wider Connections</a></dd>
-        </dl>
-        <h3>Intuitive layer (main text)</h3>
-        <ul>
-          <li>RH would mean primes are spread as evenly as randomness allows</li>
-          <li>You can state RH using only divisors of whole numbers (Robin)</li>
-          <li>Hundreds of results are 'conditional on RH'</li>
-          <li>No, it wouldn't break RSA</li>
-        </ul>
-        <h3>Go-deeper layer</h3>
-        <ul>
-          <li>Mertens function and RH ⇔ M(x) = O(x^{1/2+ε})</li>
-          <li>Robin (1984) and Lagarias (2002) criteria</li>
-          <li>The Generalized Riemann Hypothesis and a conditional theorem (e.g. Miller's primality test)</li>
-          <li>Prime gaps under RH: Cramér's O(√p ln p) bound</li>
-        </ul>
-        <h3>Visualizations</h3>
-        <ul>
-          <li>Mertens function walk (visualizations/mertens.js)</li>
-          <li>Robin's inequality (visualizations/robin.js)</li>
-        </ul>
-        <h3>Accuracy checks before publishing</h3>
-        <ul>
-          <li>State the cryptography point carefully: RSA's security rests on factoring being hard; no known route from an RH proof to fast factoring</li>
-          <li>Robin's inequality: σ(n) &lt; e^γ n ln ln n for all n &gt; 5040 — verify the exact statement and threshold</li>
-          <li>Mertens conjecture (|M(x)| &lt; √x) is false (Odlyzko–te Riele 1985) — don't confuse it with the RH equivalent</li>
-        </ul>
-      </aside>
+      <p>The Riemann Hypothesis is a statement about where the zeros of one function lie. Why should anyone
+        outside that corner of mathematics care? This page gives four answers. It says something precise about
+        the primes. It can be stated with nothing but whole numbers and their divisors. A large body of
+        mathematics has been built on the assumption that it is true. And, just as important, there are things it
+        would <em>not</em> do, whatever you may have read.</p>
+      <p class="status-note"><strong>Status as of 26 November 2026.</strong> On 20 November 2026 Levent Alpöge
+        released a proof of the Riemann Hypothesis in the form of a Lean formalization, and on 21 November the
+        Lean FRO and Mathlib Initiative certified the formal statement and proof as correct. There is not yet a
+        human-readable account of the proof, and the mathematical community's assessment is still under way. This
+        site explains the problem as it has stood since 1859 and will be updated as that assessment develops.
+        Details: <a href="evidence.html#a-proof-announced">What We Know — and What We Don't</a>.</p>
+      <p>So the question "what would change if someone proved it?" is no longer only hypothetical. The answers
+        below describe what a proof <em>means</em>, and they hold whichever proof is eventually accepted.</p>
 
     <section id="primes-as-regular-as-possible">
       <h2>Primes as regular as possible</h2>
-      <p class="todo">TODO: Error term, primes in short intervals.</p>
+      <p>The <a href="explicit-formula.html#rh-as-a-statement-about-primes">previous pages</a> showed the most
+        important consequence. Gauss's curve \(\operatorname{Li}(x)\) estimates the number of primes up to \(x\),
+        and the Riemann Hypothesis is <em>equivalent</em> to the statement that the estimate is never off by much
+        more than \(\sqrt{x}\,\ln x\). With Schoenfeld's explicit constant, at \(x = 10^{12}\), where there are
+        about 37.6 billion primes, the error would be guaranteed to be below about 1.1 million: better than one
+        part in 30,000. And the relative error keeps shrinking as \(x\) grows.</p>
+      <p>Why call this "as regular as possible"? Here is a heuristic, not a theorem. Toss a fair coin \(x\)
+        times. You expect about \(x/2\) heads, and the typical miss is about \(\sqrt{x}\): a square root, not a
+        fixed fraction of \(x\). The Riemann Hypothesis says the primes miss their expected count by about a
+        square root too, no worse than a random process would. The primes are not random (whether a number is
+        prime is completely determined), but on the large scale they behave as if they were. And they can't do
+        much better than that: Littlewood proved that the error really does swing by roughly \(\sqrt{x}\)
+        (divided by \(\ln x\)) infinitely often
+        <a class="cite" href="resources.html#src-littlewood-1914">[Littlewood 1914]</a>.</p>
+      <p>What is proved without the hypothesis is much weaker. The best known error is smaller than \(x\) only by
+        a factor that grows more slowly than any power of \(x\)
+        <a class="cite" href="resources.html#src-pnt-error">[PNT error term]</a>, so we can't even prove that the
+        error is below \(x^{0.99}\) for large \(x\). The Riemann Hypothesis would give \(x^{0.5}\) (times a
+        logarithm) in one step.</p>
+      <p>The same applies to primes in short stretches. Between \(x\) and \(2x\) there is always a prime (that is
+        Bertrand's postulate, proved by Chebyshev around 1850
+        <a class="cite" href="resources.html#src-chebyshev">[Chebyshev]</a>). But must there be a prime between \(x\) and
+        \(x + \sqrt{x}\), say? Under the Riemann Hypothesis, Harald Cramér proved in 1920 that a stretch of length
+        a constant times \(\sqrt{x}\,\ln x\) always contains a prime, once \(x\) is large enough
+        <a class="cite" href="resources.html#src-cramer-1920">[Cramér 1920]</a>. Without it, the best proved is a
+        stretch of length \(x^{0.525}\), for all sufficiently large \(x\)
+        <a class="cite" href="resources.html#src-baker-harman-pintz">[Baker, Harman &amp; Pintz 2001]</a>. Here
+        the gain from RH is honestly modest (an exponent of ½ against 0.525, and see "Go deeper"); its real
+        strength is the error term above.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Cramér's bound under RH</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: Cramér's bound under RH, and what it doesn't reach</summary>
+        <p>Write \(p_n\) for the \(n\)th prime. Cramér's theorem says that if RH holds then</p>
+        \[ p_{n+1} - p_n = O\!\left(\sqrt{p_n}\,\ln p_n\right). \]
+        <p>A weaker version falls straight out of the explicit formula. Under RH, von Koch's estimate
+          \(\psi(x) = x + O(\sqrt{x}\ln^2 x)\) gives \(\psi(x + h) - \psi(x) = h + O(\sqrt{x}\ln^2 x)\). Once \(h\)
+          is a large enough multiple of \(\sqrt{x}\ln^2 x\), the right side is positive, so the interval
+          \((x, x+h]\) contains a prime power, and (since prime powers \(p^k\) with \(k \ge 2\) are far too sparse
+          to fill it) a prime. Cramér's argument saves one factor of \(\ln x\) by averaging the explicit formula
+          against a smooth weight instead of using it at single points.</p>
+        <p>Even this is far from what is believed. Cramér also modelled the primes as a random sequence in which
+          each \(n\) is "prime" with probability \(1/\ln n\), and conjectured from it that gaps are
+          \(O\big((\ln p_n)^2\big)\), vastly smaller than \(\sqrt{p_n}\). That conjecture is unproved with or
+          without RH, and later work (Maier's theorem) shows the simple random model is not exactly right
+          <a class="cite" href="resources.html#src-cramer-1920">[prime gaps]</a>. Likewise, RH is not known to
+          imply Legendre's conjecture that there is a prime between any two consecutive squares \(n^2\) and
+          \((n+1)^2\): that interval has length about \(2\sqrt{x}\), just short of RH's \(\sqrt{x}\ln x\)
+          <a class="cite" href="resources.html#src-legendre-conjecture">[Legendre's conjecture]</a>.</p>
+        <p>Comparing exponents: \(x^{0.525}\) is smaller than \(\sqrt{x}\ln x\) when \(x^{0.025} &lt; \ln x\),
+          which holds for all \(x\) from 3 up to about \(2 \times 10^{93}\); only beyond that does the unconditional
+          bound lose. (Both results also hide constants, and the unconditional one only applies beyond some
+          large, unspecified \(x\).)</p>
       </details>
     </section>
 
     <section id="rh-without-zeta">
       <h2>RH without zeta</h2>
-      <p class="todo">TODO: Mertens function and Robin's inequality.</p>
-      <figure class="viz" data-viz="mertens">
-        <div class="viz-placeholder">Visualization: <strong>Mertens function walk</strong> — M(x) = Σ μ(n) behaves like a random walk; RH ⇔ it stays within x^(1/2+ε). Plot against ±√x. <code>visualizations/mertens.js</code></div>
+      <p>Remarkably, the Riemann Hypothesis can be restated without complex numbers, without \(\zeta\), without
+        any calculus. Here are two such statements. Each is <em>exactly</em> as strong as RH: if either one is
+        true, so is RH, and if RH is true, so are both.</p>
+
+      <h3 id="the-mertens-function">A walk through the prime factors</h3>
+      <p>Write every whole number as a product of primes and give it a sign, the
+        <a href="resources.html#mobius-function">Möbius function</a> \(\mu(n)\):</p>
+      <ul>
+        <li>\(\mu(n) = 0\) if some prime appears more than once (like \(12 = 2 \cdot 2 \cdot 3\));</li>
+        <li>otherwise \(\mu(n) = +1\) if \(n\) has an even number of prime factors (like \(6 = 2 \cdot 3\), or
+          \(1\), with none), and \(\mu(n) = -1\) if it has an odd number (like \(7\) or \(30 = 2 \cdot 3 \cdot 5\)).</li>
+      </ul>
+      <p>Now take a walk: start at 0 and go through \(n = 1, 2, 3, \ldots\), stepping up for each \(+1\), down for
+        each \(-1\), and standing still for each 0. Your position after \(x\) steps is the
+        <a href="resources.html#mertens-function">Mertens function</a> \(M(x) = \mu(1) + \mu(2) + \cdots + \mu(x)\).
+        The first ten signs are \(+1, -1, -1, 0, -1, +1, -1, 0, 0, +1\), so the walk visits
+        \(1, 0, -1, -1, -2, -1, -2, -2, -2, -1\).</p>
+      <p>Whether a number has an even or odd number of prime factors looks like a coin toss, and the walk looks
+        like a random walk. If it really were one, it would typically stray about \(\sqrt{x}\) from 0 after \(x\)
+        steps. The Riemann Hypothesis is equivalent to the statement that it does no worse than that: for every
+        \(\varepsilon &gt; 0\), \(|M(x)|\) is eventually less than \(x^{1/2 + \varepsilon}\). This was proved by
+        J. E. Littlewood in 1912 <a class="cite" href="resources.html#src-littlewood-1912">[Littlewood 1912]</a>.</p>
+      <figure class="viz" data-viz="mertens" data-options='{"xMax": 100000, "x": 1000}'>
+        <div class="viz-mount"></div>
+        <figcaption>The walk \(M(x)\) (blue) between the curves \(\pm\sqrt{x}\) (orange, dashed). Tick the box to
+          compare it with a coin-flip walk that steps at the same places but in random directions. Up to
+          \(x = 10^7\) the walk stays well inside the curves: \(M(1000) = 2\), \(M(10^6) = 212\),
+          \(M(10^7) = 1037\), where \(\sqrt{10^7} \approx 3162\).</figcaption>
       </figure>
-      <figure class="viz" data-viz="robin">
-        <div class="viz-placeholder">Visualization: <strong>Robin's inequality</strong> — σ(n)/(n ln ln n) for n up to some bound against the line e^γ; RH ⇔ the inequality holds for every n &gt; 5040. <code>visualizations/robin.js</code></div>
+      <p><strong>Not to be confused with the Mertens conjecture.</strong> Franz Mertens conjectured in 1897
+        something stronger: that \(|M(x)| &lt; \sqrt{x}\) for every \(x &gt; 1\), with the curves in the figure as a
+        hard wall <a class="cite" href="resources.html#src-mertens-1897">[Mertens conjecture]</a>. The figure shows
+        why it was believable. But it is <strong>false</strong>: in 1985 Andrew Odlyzko and Herman te Riele proved
+        that \(M(x)/\sqrt{x}\) rises above 1.06 and falls below \(-1.009\) for some (enormous) \(x\), without finding
+        a single one <a class="cite" href="resources.html#src-odlyzko-te-riele-1985">[Odlyzko &amp; te Riele 1985]</a>.
+        This does not touch the Riemann Hypothesis. RH only asks for \(x^{1/2 + \varepsilon}\), which leaves room
+        for \(M(x)\) to poke past \(\sqrt{x}\) now and then. The Mertens conjecture would have implied RH; its
+        failure leaves RH exactly where it was.</p>
+
+      <h3 id="robins-inequality">Adding up divisors</h3>
+      <p>Add up all the divisors of \(n\), including 1 and \(n\) itself, and call the result
+        <a href="resources.html#sum-of-divisors">\(\sigma(n)\)</a>. For example, the divisors of 12 are 1, 2, 3, 4,
+        6, 12, so \(\sigma(12) = 28\). Numbers with many small prime factors have unusually large \(\sigma(n)\),
+        and in 1913 Thomas Gronwall found exactly how large it can get relative to \(n\): the ratio
+        \(\sigma(n) / (n \ln\ln n)\) comes arbitrarily close to the number \(e^\gamma \approx 1.781\), and
+        never goes beyond it by more than a vanishing amount
+        <a class="cite" href="resources.html#src-gronwall-1913">[Gronwall 1913]</a>. (Here \(\gamma \approx
+        0.5772\) is <a href="resources.html#euler-mascheroni-constant">Euler's constant</a>, not the height of a
+        zero.)</p>
+      <p>In 1984 Guy Robin showed that the Riemann Hypothesis is true if and only if</p>
+      \[ \sigma(n) &lt; e^\gamma \, n \ln\ln n \quad \text{for every } n &gt; 5040 \]
+      <p><a class="cite" href="resources.html#src-robin-1984">[Robin 1984]</a>. This is
+        <a href="resources.html#robins-inequality">Robin's inequality</a>. Below 5040 it fails 26 times (for
+        \(n \ge 3\)): at 3, 4, 5, 6, 8, 9, 10, 12, 16, 18, 20, 24, 30, 36, 48, 60, 72, 84, 120, 180, 240, 360, 720,
+        840, 2520 and 5040. The last of these, \(5040 = 7! = 2^4 \cdot 3^2 \cdot 5 \cdot 7\), has
+        \(\sigma(5040) = 19{,}344\) and a ratio of about 1.7910, just above the line. The Riemann Hypothesis is the
+        claim that nothing ever crosses it again. Robin also showed that if RH is false, then infinitely many
+        numbers cross it.</p>
+      <figure class="viz" data-viz="robin" data-options='{"nMax": 100000, "n": 5040}'>
+        <div class="viz-mount"></div>
+        <figcaption>Each blue dot is one \(n\), at height \(\sigma(n)/(n \ln\ln n)\); the axis for \(n\) is
+          logarithmic. Orange dots break Robin's inequality (triangles at the top edge are off the scale: small
+          \(n\) like 12, where \(\ln\ln n\) is tiny). All 26 lie at or left of 5040. The green ring marks the
+          \(n &gt; 5040\) that comes closest: up to a million it is \(n = 10{,}080\), at about 1.7558. The highest
+          dots creep towards the line as \(n\) grows (Gronwall's theorem says they get arbitrarily close), which is
+          why no computation can settle the question.</figcaption>
       </figure>
+      <p>Both statements are easy to test for any particular number, and anyone with a computer can check them
+        for millions of cases, as the figures do. But checking finitely many cases proves nothing: the Mertens
+        conjecture also held for every case anyone could compute.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Robin and Lagarias criteria</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: Littlewood, Robin and Lagarias criteria</summary>
+        <p><strong>Mertens function.</strong> The link to \(\zeta\) is the identity
+          \(\sum_{n \ge 1} \mu(n)\, n^{-s} = 1/\zeta(s)\) for \(\operatorname{Re}(s) &gt; 1\), which follows from
+          the <a href="zeta.html#the-euler-product">Euler product</a>. A bound \(M(x) = O(x^{1/2+\varepsilon})\)
+          makes this series converge for \(\operatorname{Re}(s) &gt; \tfrac12\), so \(1/\zeta\) has no poles
+          there, i.e. \(\zeta\) has no zeros there: that is RH. Conversely, if \(\zeta\) has no zeros with
+          \(\operatorname{Re}(s) &gt; \tfrac12\), an integral formula like the one on the
+          <a href="explicit-formula.html#the-recipe">explicit-formula page</a> gives the bound
+          <a class="cite" href="resources.html#src-littlewood-1912">[Littlewood 1912]</a>. For a truly random
+          walk, the law of the iterated logarithm says the walk exceeds \(\sqrt{x}\) infinitely often, by a
+          factor of order \(\sqrt{\ln\ln x}\); so even the coin-flip picture predicted that the Mertens
+          conjecture would fail.</p>
+        <p><strong>Robin's theorem.</strong> Precisely: if RH is true, \(\sigma(n) &lt; e^\gamma n\ln\ln n\) for all
+          \(n \ge 5041\); if RH is false, the inequality fails for infinitely many \(n\). Without any hypothesis,
+          Robin proved the slightly weaker \(\sigma(n) &lt; e^\gamma n\ln\ln n + 0.6483\, n/\ln\ln n\) for
+          \(n \ge 3\) <a class="cite" href="resources.html#src-robin-1984">[Robin 1984]</a>. Gronwall's theorem is
+          the statement \(\limsup_{n\to\infty} \sigma(n)/(n\ln\ln n) = e^\gamma\).</p>
+        <p><strong>Lagarias's version.</strong> In 2002 Jeffrey Lagarias turned Robin's criterion into a
+          statement that needs no exceptions and no \(\gamma\). With the harmonic numbers
+          \(H_n = 1 + \tfrac12 + \cdots + \tfrac1n\), the Riemann Hypothesis is equivalent to</p>
+        \[ \sigma(n) \le H_n + e^{H_n} \ln H_n \quad \text{for every } n \ge 1, \]
+        <p>with equality only when \(n = 1\) <a class="cite" href="resources.html#src-lagarias-2002">[Lagarias 2002]</a>.
+          (It works because \(e^{H_n} \approx e^\gamma n\) and \(\ln H_n \approx \ln\ln n\).) This site's tests
+          check it for every \(n \le 100{,}000\), which, again, proves nothing about RH.</p>
       </details>
     </section>
 
     <section id="a-foundation-for-other-theorems">
       <h2>A foundation for other theorems</h2>
-      <p class="todo">TODO: Conditional results; GRH.</p>
+      <p>Mathematicians who couldn't wait for a proof have long done the next best thing: proved theorems of the
+        form "<em>if</em> the Riemann Hypothesis is true, then …". A large body of results in number theory is
+        conditional in this way, either on RH itself or on its natural extension, the
+        <a href="resources.html#generalized-riemann-hypothesis">Generalized Riemann Hypothesis</a> (GRH). GRH makes
+        the same claim, zeros on the line \(\operatorname{Re}(s) = \tfrac12\), for a family of related functions
+        called Dirichlet \(L\)-functions, which do for primes in arithmetic progressions (primes ending in 7, or of
+        the form \(4k + 1\)) what \(\zeta\) does for all primes. (More on them on the
+        <a href="connections.html#cousins-of-rh">connections page</a>.) A few examples:</p>
+      <ul>
+        <li><strong>Explicit prime counts.</strong> Under RH, \(|\pi(x) - \operatorname{li}(x)| &lt;
+          \sqrt{x}\ln x/(8\pi)\) for all \(x \ge 2657\), a bound you can use with actual numbers
+          <a class="cite" href="resources.html#src-schoenfeld-1976">[Schoenfeld 1976]</a> (see the
+          <a href="explicit-formula.html#rh-as-a-statement-about-primes">explicit-formula page</a>).</li>
+        <li><strong>Fast, certain primality testing.</strong> Under GRH, a quick test due to Gary Miller decides
+          with certainty whether a number is prime <a class="cite" href="resources.html#src-miller-1976">[Miller 1976]</a>
+          (details below).</li>
+        <li><strong>Primitive roots.</strong> Emil Artin conjectured in 1927 that 2 (and many other numbers)
+          generate all the nonzero remainders modulo infinitely many primes; for 2 these include 3, 5, 11, 13 and 19.
+          Christopher Hooley proved this in 1967, including how often it happens, assuming GRH. Without GRH it is
+          still unproved for any single number
+          <a class="cite" href="resources.html#src-hooley-1967">[Hooley 1967]</a>.</li>
+        <li><strong>Sums of three primes.</strong> In 1997 Deshouillers, Effinger, te Riele and Zinoviev showed
+          that GRH implies every odd number greater than 5 is a sum of three primes
+          <a class="cite" href="resources.html#src-detz-1997">[Deshouillers et al. 1997]</a>. In 2013 Harald
+          Helfgott released a proof that needs no hypothesis
+          <a class="cite" href="resources.html#src-helfgott-2013">[Helfgott 2013]</a>. That is a common pattern:
+          a conditional result shows what should be true, and an unconditional proof follows later, sometimes much
+          later.</li>
+      </ul>
+      <p>If a proof of RH is accepted, every theorem conditional on RH alone becomes a theorem, all at once.
+        Results that need GRH would need GRH too. Alpöge's note says his method also proves GRH; that claim is part
+        of what is being assessed. Conversely, if RH were false, the conditional theorems would not become false;
+        they would lose their proofs and go back to being open questions.</p>
       <details class="go-deeper">
         <summary>Go deeper: GRH and Miller's test</summary>
-        <p class="todo">TODO</p>
+        <p>Fermat's little theorem says that if \(n\) is prime then \(a^{n-1} \equiv 1 \pmod n\) for every \(a\) not
+          divisible by \(n\). The <em>strong</em> version: write \(n - 1 = 2^s d\) with \(d\) odd; if \(n\) is an odd
+          prime, then for each such \(a\), either \(a^d \equiv 1\) or \(a^{2^r d} \equiv -1 \pmod n\) for some
+          \(0 \le r &lt; s\). An \(a\) for which this fails is a <em>witness</em> that \(n\) is composite, and each
+          check takes only about \(\ln n\) multiplications.</p>
+        <p>For every odd composite \(n\), at least three quarters of the possible \(a\) are witnesses. Michael Rabin
+          turned that into a randomized test: try random \(a\), and the chance of missing a composite falls by a
+          factor of 4 with every try <a class="cite" href="resources.html#src-rabin-1980">[Rabin 1980]</a>. Miller
+          had shown earlier that under GRH a witness always exists among the <em>small</em> \(a\), at most a
+          constant times \((\ln n)^2\), so testing those decides primality with certainty. Eric Bach showed the
+          constant can be 2: under GRH every odd composite \(n\) has a witness \(a \le 2(\ln n)^2\)
+          <a class="cite" href="resources.html#src-bach-1990">[Bach 1990]</a>. For a 100-digit \(n\) that is about
+          106,000 values of \(a\).</p>
+        <p>In 2002 Agrawal, Kayal and Saxena found a primality test that is certain and runs in polynomial time with
+          no hypothesis at all <a class="cite" href="resources.html#src-aks">[AKS 2004]</a>. In practice everyone uses
+          the randomized test, which is faster. So for primality testing, a proof of GRH would settle a question of
+          principle, not change any software.</p>
       </details>
     </section>
 
     <section id="myths">
       <h2>Myths</h2>
-      <p class="todo">TODO: Cryptography and other overstatements.</p>
+      <p><strong>"A proof would break internet security."</strong> This one appears regularly in popular
+        articles, and it is wrong. The RSA system, used for much of the encryption on the internet, works like
+        this: pick two large primes \(p\) and \(q\), and publish their product \(n = pq\). Messages can be locked
+        with \(n\), but unlocking them requires knowing \(p\) and \(q\). RSA is secure because nobody knows a fast
+        way to <em>factor</em> a large \(n\) back into \(p\) and \(q\).</p>
+      <ul>
+        <li>The Riemann Hypothesis is about how primes are distributed <em>on average</em>: roughly how many there
+          are below \(x\), and how evenly they are spread. It says nothing about the factors of any particular
+          number, and no route is known from a proof of RH to a fast factoring method
+          <a class="cite" href="resources.html#src-amit-2021">[Amit 2021]</a>.</li>
+        <li>Finding the large primes RSA needs is already easy, using the randomized test above. Nothing about it
+          is waiting on RH.</li>
+        <li>A proof changes what we know, not how fast any algorithm runs. An algorithm whose correctness depends
+          on RH, like Miller's test, does exactly the same steps whether or not RH has been proved.</li>
+        <li>A <em>disproof</em> would not break RSA either.</li>
+      </ul>
+      <p>The known threat to RSA comes from elsewhere: Peter Shor showed in 1994 that a large enough quantum
+        computer could factor quickly <a class="cite" href="resources.html#src-shor">[Shor]</a>. That has nothing
+        to do with the Riemann Hypothesis.</p>
+      <p><strong>"It would solve the mystery of the primes."</strong> Many famous questions about primes are not
+        known to follow from RH: whether there are infinitely many twin primes, whether every even number above 2
+        is a sum of two primes (Goldbach's conjecture), or whether there is always a prime between two consecutive
+        squares. RH controls the primes' large-scale distribution; these questions are about finer structure.</p>
+      <p><strong>"If RH were false, number theory would collapse."</strong> As above, a disproof would remove the
+        proofs of the conditional theorems, not show them false. Some results were even proved twice, once
+        assuming RH and once assuming it false. The classic example is Gauss's question about class numbers: Hecke
+        proved the answer assuming GRH, and Deuring, Mordell and Heilbronn proved the same answer assuming GRH
+        fails, so it is true either way <a class="cite" href="resources.html#src-excluded-middle">[RH, "Excluded middle"]</a>.</p>
+      <p><strong>"The prize money is the point."</strong> The Riemann Hypothesis is one of the Clay Mathematics
+        Institute's Millennium Prize Problems, with a $1 million prize. Its importance came long before that: it was
+        on Hilbert's list of problems in 1900, a century earlier, and the reasons are the ones on this page. (For
+        the prize rules and where the announced proof stands, see
+        <a href="evidence.html#a-proof-announced">What We Know — and What We Don't</a>.)</p>
+      <p>Next: <a href="connections.html">Wider Connections</a>, why physicists, and mathematicians far from prime
+        numbers, care about these zeros.</p>
     </section>
     </article>
 

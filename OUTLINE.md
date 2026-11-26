@@ -61,10 +61,10 @@ closes it out.
 | 9 | `zeros.html` (+ `z-function`, `zeta-curve`, `critical-strip`) | 4, 8 | Done |
 | 10 | `explicit-formula.html` (+ `explicit-formula`) | 4, 9 | Done |
 | 11 | `evidence.html` (+ `verification-history`; zero-free overlay on `critical-strip`) | 9 | Done |
-| 12 | `why-it-matters.html` (+ `mertens`, `robin`) | 2, 10 | |
-| 13 | `connections.html` (+ `zero-spacing`) | 4, 9 | |
-| 14 | `history.html` (reuses `verification-history`) | 11 | |
-| 15 | `index.html` (reuses `critical-strip`) | 5–14 | |
+| 12 | `why-it-matters.html` (+ `mertens`, `robin`) | 2, 10 | Done |
+| 13 | `connections.html` (+ `zero-spacing`) | 4, 9 | Done |
+| 14 | `history.html` (reuses `verification-history`) | 11 | Done |
+| 15 | `index.html` (reuses `critical-strip`) | 5–14 | Done |
 | 16 | `resources.html` finalised + full-site review | all | |
 
 `resources.html` is also edited in every content step (5–15): each one adds its sources and
@@ -592,6 +592,50 @@ check-site all pass; `evidence.html` counts as finished.
 - The page carries the status note (Shared conventions, "Status of RH"); its "what would change if
   someone proved it" framing is consistent with "announced, under assessment".
 
+**Done 2026-11-26.** 145 Node tests (10 new in `tests/why-it-matters.test.mjs`), 246 browser checks and
+check-site all pass; `why-it-matters.html` counts as finished.
+- **Math module:** `js/math/criteria.js` exports `E_GAMMA`, `ROBIN_LAST`, `robinRatio`, `robinScan`,
+  `harmonic` and `lagariasBound`. Möbius, Mertens and σ tables were already in `primes.js`.
+- **Verify, as measured:**
+  - For 3 ≤ n ≤ 10⁶ exactly 26 numbers break Robin's inequality, the last being 5040 (ratio 1.7910).
+    No n from 5041 to 10⁶ does. The closest is n = 10,080, at 1.7558. The smallest margin to e^γ for
+    n ≤ 10⁵ is 0.0016, so floating point can't decide any case.
+  - Lagarias's inequality holds for n ≤ 10⁵, with equality only at n = 1.
+  - M(1000) = 2, M(10⁶) = 212, M(10⁷) = 1037. From x = 1000 to 10⁷, |M(x)| < √x/2.
+- **Visualizations:**
+  - `mertens`: x ranges 1,000, 100,000 and 10 million. Per pixel column it draws the walk's min–max, so
+    no step is lost. There is a look-at-x box and an optional coin-flip comparison walk (seeded, steps only
+    at squarefree n). The readout gives the up/down counts and M(x)/√x. Browser checks: the readout
+    matches `primes.js` at 1000; pixels in the envelope colour on both ±√x curves at three x; and
+    M(10⁷) = 1,037.
+  - `robin`: n ranges 10⁴, 10⁵ and 10⁶, on a log axis. Each n is binned into a pixel cell. Violations are
+    drawn as orange dots, or as triangles when they are off the scale. The closest approach above 5040 has
+    a green ring. Browser checks: for each range the summary matches `robinScan`, with nothing above
+    5040; the 5040 dot is the violation colour; and the readouts are right at 5040 and 10,080.
+- **Accuracy notes:**
+  - The cryptography paragraph is checked against Amit, "The overselling of mathematics" (Parabola 2021),
+    plus Shor for the real quantum threat.
+  - The Mertens conjecture has its own labelled paragraph: false, with the 1.06 and −1.009 from the
+    Odlyzko–te Riele abstract. RH needs only x^{1/2+ε}.
+  - γ is explicitly flagged as Euler's constant, not a zero height.
+- **Corrections made while building:**
+  - The first draft quoted "a few tens of millions" as the RH error at 10¹². With Schoenfeld's constant
+    it is about 1.1 million (one part in 30,000).
+  - The first draft compared x^0.525 with √x ln x the wrong way round. x^0.525 is actually the
+    *smaller* of the two up to about 2·10⁹³, so the page now says RH's gain for short intervals is modest.
+    The crossover is tested.
+- **Sources** under "Why It Matters":
+  - PNT error term (Wikipedia), Cramér 1920 (via Wikipedia's Prime gap), Baker–Harman–Pintz 2001 and
+    Legendre's conjecture.
+  - Littlewood 1912 (title and pages from memory; recheck in step 16), Mertens 1897 (pages from memory;
+    recheck), Gronwall 1913, Robin 1984 and Lagarias 2002.
+  - Miller 1976, Rabin 1980, Bach 1990, AKS 2004, Hooley 1967, Deshouillers et al. 1997 and Helfgott 2013.
+  - Amit 2021, Shor and Wikipedia's "Excluded middle".
+  - The Odlyzko–te Riele entry gained the abstract's bounds and the CWI preprint link.
+- **Glossary terms added:** Generalized Riemann Hypothesis, Mertens function, Möbius function,
+  Robin's inequality, sum of divisors.
+- **Also changed:** evidence.html's "next page has the details" now links to `#the-mertens-function`.
+
 ### Step 13 — `connections.html`
 
 **Verify:**
@@ -600,6 +644,49 @@ check-site all pass; `evidence.html` counts as finished.
 - If the GUE curve uses the Wigner surmise, the caption says it is an approximation.
 - Every speculative programme (Hilbert–Pólya, Berry–Keating) is labelled as speculative in the
   text.
+
+**Done 2026-11-26.** 153 Node tests (8 new in `tests/connections.test.mjs`), 250 browser checks and
+check-site all pass; `connections.html` counts as finished.
+- **Math modules:**
+  - `js/math/spacing.js`: `unfold` (θ(γ)/π + 1), `spacings`, `pairDifferences`, `densityHistogram`,
+    `wignerGUE`, `poissonSpacing`, `montgomery`, `integrate`.
+  - `js/math/curves.js`: `countPoints` for y² = x³ + ax + b mod p.
+- **Verify, as measured:**
+  - The mean normalized spacing is 1.000 for zeros 1–1,000, 1–10,000 and 5,001–10,000 (the unfolding
+    telescopes, so this is close to automatic).
+  - The Wigner surmise and Poisson both integrate to 1 (Simpson). The surmise also has mean 1.
+  - The caption calls the surmise an approximation (tested).
+- **Visualization:**
+  - `zero-spacing` has two views. "Gaps to the next zero" is a 30-bin density histogram on [0, 3],
+    against the Wigner surmise and e^{−s}. "All pairs" plots pairs per zero per unit distance against
+    Montgomery's curve and 1.
+  - Ranges: zeros 1–1,000, 1–10,000 and 5,001–10,000.
+  - The readout gives the share of gaps below 0.25 against both predictions, and the smallest gap
+    (Lehmer's pair). Test hooks: `data-map` and `data-bars`.
+  - Browser checks: the spacing readout and bar shape (near-zero bar < 0.05, histogram area ≈ 1); the
+    pair view is low near 0 and ≈ 1 far out; the range buttons work.
+- **Honest about the fit:** among the first 10,000 zeros, 0.96% of gaps are below 0.25, against 1.6%
+  (surmise) and 22.1% (Poisson). So the zeros are a little *more* regular than GUE at these heights.
+  The page says so and cites Bogomolny–Bohigas–Leboeuf–Monastra 2006 for finite-height corrections. It
+  also says Odlyzko's high-zero data is what makes the match convincing.
+- **Accuracy notes:**
+  - GUE is distinguished from the orthogonal ensemble that fits heavy nuclei.
+  - Montgomery's proved result (restricted Fourier support, assuming RH; at least ⅔ of zeros simple)
+    is separated from the conjecture.
+  - Finite-field table: y² = x³ + x + 1, computed and tested row by row. Hasse's bound is checked for
+    every p < 10⁵ (excluding 2 and 31); its tightest case is p = 14,051 at 99.97%.
+  - The status note sits in the finite-field section.
+- **Correction made while building:** the first caption said the surmise differs from the exact GUE
+  curve "by about 1–2%". I couldn't source that number, so it now says "very close".
+- **Sources** under "Wider Connections":
+  - Montgomery 1973, IAS Letter 2013, Montgomery's recollection (Watkins), Wigner 1955, Dyson 1962.
+  - Odlyzko 1987 (the height 10¹² is from memory; recheck in step 16) and Odlyzko 1989.
+  - Bogomolny et al. 2006, the Pólya–Odlyzko correspondence, Wikipedia's Hilbert–Pólya conjecture.
+  - Berry–Keating 1999, Connes 1999, Rudnick–Sarnak 1996, Wikipedia's RH generalizations
+    (Davenport–Heilbronn).
+  - Milne's survey, Deligne 1974, Katz–Sarnak 1999.
+- **Glossary terms added:** Dirichlet L-function, finite field, Hilbert–Pólya conjecture, pair
+  correlation, random matrix theory / GUE, Weil conjectures.
 
 ### Step 14 — `history.html`
 
@@ -610,6 +697,43 @@ check-site all pass; `evidence.html` counts as finished.
 - The timeline ends with the 2026 events (Alpöge–Furman, August; the Lean proof and its certification,
   20–21 November) stated as on evidence.html, plus the status note. Re-check their status on the day.
 
+**Done 2026-11-26.** 158 Node tests (5 new in `tests/history.test.mjs`), 250 browser checks and check-site
+all pass; `history.html` counts as finished (10 finished, 2 pending: index, resources).
+- **Structure:**
+  - Dated `.timeline` lists for "Before Riemann", "The twentieth century" and the 2026 events.
+  - Narrative sections for 1859, 1896 and the Clay prize.
+  - `verification-history` reused with its default options.
+  - Go-deeper boxes: four translated excerpts, and Riemann's Nachlass (with the Riemann–Siegel formula).
+- **New CSS:** `.timeline` (bulletless, left rule) and `blockquote`.
+- **Quotations:** all four excerpts and the "very probable" remark are from Wilkins's 1998 preliminary
+  translation. They were compared word for word with his LaTeX source `EZeta.tex` (downloaded
+  2026-11-26); the only normalization was LaTeX markup. The remark is identical to the one on zeros.html
+  (tested).
+- **Date cross-check** (`tests/history.test.mjs`): 17 events (Euler 1737, Hadamard 1896, Hardy 1914,
+  Siegel 1932, Hilbert 1900, Gram 1903, von Mangoldt 1895/1905, von Koch 1901, Selberg 1942,
+  Levinson 1974, Conrey 1989, Montgomery–Dyson 1972, Odlyzko–te Riele 1985, Clay 2000, Turing, Dirichlet,
+  Littlewood). For each, every year written next to it on every page must be in the allowed set. No
+  real disagreements were found; two false positives led to tighter patterns. A second test requires a
+  `.cite` in every timeline entry or paragraph on the page that contains a year.
+- **2026 status re-checked on the day** (news 21–26 Nov). Unchanged: the Lean certification stands and
+  human review is under way. The timeline states only what evidence.html states.
+- **Corrections made while building:**
+  - The draft called Dirichlet 1837 the first time analysis settled a question about primes. Wrong:
+    Euler 1737 already did. Reworded.
+  - The draft said new Academy members were "expected" to report on their research. That isn't sourced,
+    so it now says Riemann marked the honour with an account of new research.
+  - The draft said RH is "the only" Millennium problem also on Hilbert's list. Not confirmed, so removed.
+  - The brief's "eight-page paper" is not stated anywhere I could check, so the page says "short, a
+    handful of pages".
+- **Sources** under "The Story of the Problem":
+  - MacTutor Riemann biography (with Wilkins's life page).
+  - Dirichlet 1837 (page range from memory; recheck in step 16).
+  - Hilbert 1900 / Newson 1902, Booker 2006 (plus Casselman).
+  - The SUB Göttingen Nachlass description plus Dedekind–Weber 1876.
+  - Wikipedia for the housekeeper story (flagged).
+  - Clay 2000 (claymath.org plus Wikipedia).
+- **Glossary terms added:** Millennium Prize Problems, Riemann–Siegel formula.
+
 ### Step 15 — `index.html`
 
 **Verify:**
@@ -618,6 +742,34 @@ check-site all pass; `evidence.html` counts as finished.
 - After this step check-site reports **0 pending** apart from `resources.html`.
 - The hero and "open since 1859" claims carry the status note; grep every page for "open",
   "unproved", "unsolved" and "nobody" and check each hit against the status convention.
+
+**Done 2026-11-26.** 162 Node tests (4 new in `tests/index.test.mjs`), 250 browser checks and check-site
+all pass; 11 finished, 1 pending (resources).
+- **Structure:**
+  - Hero sentence (`.hero`), then a four-bullet gloss of each part of it. The trivial zeros are named
+    and said to be *off* the line; "interesting" = non-trivial.
+  - `critical-strip` with `{"tMax": 30}` (default σ range, so the trivial zeros −2, −4, −6 show).
+  - Status note right after the "160 years / Clay" paragraph.
+  - Go-deeper: the precise statement plus one bullet per ingredient, each linked to its page.
+  - `.roadmap` cards for parts 1–11. Resources is included although it is finished only in step 16.
+- **Tests:** cards are in nav order, each card's title/question equals the page's h1/lede, and its
+  "Part n" matches the page's eyebrow. Also checked: the status note matches zeros.html word for word,
+  every `resources.html#…` link resolves, and the accuracy wording below is present.
+- **Status grep** ("open", "unproved", "unsolved", "nobody" on every page). Two hits were changed:
+  - primes.html (which has no status note) called the size of π(x) − Li(x) "the open question". It
+    now says "the real question".
+  - The evidence.html zero-free caption now says "by ordinary means, nobody has proved…", matching the
+    sentence after it.
+  - The other hits are about other problems (twin primes, Artin, Hilbert–Pólya, Connes's route) or
+    the word "open" in other senses. They are fine.
+- **Corrections made while building:** the draft said s "has to be complex to have any zeros at all".
+  That's wrong, because the trivial zeros are real. It now says the sum is never 0, so zeta has to be
+  extended and s allowed to be complex.
+- **Sources:** none new. The page cites existing entries: Platt–Trudgian 2021, Riemann 1859, Hilbert 1900,
+  Clay 2000, Hadamard/de la Vallée Poussin 1896, Littlewood 1914, von Koch 1901. **Glossary terms:**
+  none new. It links trivial-zeros, non-trivial-zero, critical-strip, critical-line, pole,
+  millennium-prize-problems, prime-number-theorem, riemann-hypothesis, euler-product,
+  analytic-continuation and functional-equation.
 
 ### Step 16 — `resources.html` and full-site review
 
@@ -657,9 +809,13 @@ check-site all pass; `evidence.html` counts as finished.
   - The site keeps explaining the problem "as it has stood since 1859", but **every page that
     describes RH as open, unproved or unsolved carries the status note** below, word for word,
     linking to `evidence.html#a-proof-announced`.
-  - Built so far: zeros.html (in "The hypothesis"). The glossary entry has a one-line version.
-  - **Still to do:** index.html (hero / "open since 1859"), history.html ("A million-dollar problem",
-    current status), why-it-matters.html (lede is "What would change if someone proved it?").
+  - Built so far: zeros.html (in "The hypothesis"), why-it-matters.html (after the intro),
+    connections.html (in "A version that's been proved", where the original is contrasted with the proved
+    finite-field version), history.html (end of "A million-dollar problem", after the 2026 timeline) and
+    index.html (after the "160 years / Clay" paragraph under the hero).
+    The glossary entry has a one-line version. Unit tests in `tests/why-it-matters.test.mjs`,
+    `tests/connections.test.mjs`, `tests/history.test.mjs` and `tests/index.test.mjs` check that those
+    copies match zeros.html word for word.
   - When the date in the note changes, update every copy, the evidence page's "as of" stamp and
     `AS_OF` in `tests/evidence-page.test.mjs`.
 
@@ -689,8 +845,8 @@ check-site all pass; `evidence.html` counts as finished.
 | `visualizations/explicit-formula.js` | **Primes rebuilt from zeros** — ψ(x) (or π(x)) reconstructed from the main term plus the first N zero contributions; slider for N sharpens the staircase. | explicit-formula |
 | `visualizations/verification-history.js` | **How far we've checked** — Log-scale chart of how many zeros (or what height) were verified on the line, by year, from Riemann's own few to today. | history, evidence |
 | `visualizations/mertens.js` | **Mertens function walk** — M(x) = Σ μ(n) behaves like a random walk; RH ⇔ it stays within x^(1/2+ε). Plot against ±√x. | why-it-matters |
-| `visualizations/robin.js` | **Robin's inequality** — σ(n)/(n ln ln n) for n up to some bound against the line e^γ; RH ⇔ the inequality holds for every n > 5040. | why-it-matters |
-| `visualizations/zero-spacing.js` | **Spacing between zeros** — Histogram of normalized gaps between consecutive zeros vs. the GUE random-matrix prediction and vs. purely random (Poisson) gaps. | connections |
+| `visualizations/robin.js` | **Robin's inequality** — σ(n)/(n ln ln n) for n up to 10⁶ (log axis) against the line e^γ; RH ⇔ the inequality holds for every n > 5040. | why-it-matters |
+| `visualizations/zero-spacing.js` | **Spacing between zeros** — Histogram of normalized gaps between consecutive zeros vs. the GUE random-matrix prediction (Wigner surmise) and vs. purely random (Poisson) gaps; second view: pair correlation vs. Montgomery's 1 − (sin πu/πu)². | connections |
 
 ## Pages
 
@@ -720,8 +876,10 @@ check-site all pass; `evidence.html` counts as finished.
 - **How to read this site** — Explain the layered format: main text needs no prior math; 'go deeper' boxes contain the rigour.
 
 **Accuracy checks**
-- [ ] 'Interesting zeros' must be clearly glossed as non-trivial zeros; don't imply the trivial zeros are on the line
-- [ ] Clay prize: announced 2000, US$1 million; don't overstate what a proof would 'unlock'
+- [x] 'Interesting zeros' must be clearly glossed as non-trivial zeros; don't imply the trivial zeros are on the line
+  (the hero gloss says the trivial zeros are "not on the line"; tested)
+- [x] Clay prize: announced 2000, US$1 million; don't overstate what a proof would 'unlock' [Clay 2000]. Consequences
+  are only pointed to why-it-matters.html, including what a proof would *not* do.
 
 ### 1. The Primes — `primes.html`
 
@@ -949,9 +1107,9 @@ check-site all pass; `evidence.html` counts as finished.
 - **A million-dollar problem** — Clay Millennium Prize, 2000; current status.
 
 **Accuracy checks**
-- [ ] Every date, name and quote needs a source (see resources page); quote Riemann only from a reputable translation
-- [ ] Don't repeat apocryphal stories (e.g. dramatic claims about Riemann's papers being burned) without sourcing and flagging
-- [ ] Paper title: 'Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse'
+- [x] Every date, name and quote needs a source (see resources page); quote Riemann only from a reputable translation (every dated paragraph/entry carries a cite, enforced by `tests/history.test.mjs`; all quotes from Wilkins 1998, checked word for word against EZeta.tex)
+- [x] Don't repeat apocryphal stories (e.g. dramatic claims about Riemann's papers being burned) without sourcing and flagging (housekeeper story given once, sourced to Wikipedia, flagged as lacking a first-hand source; "lost proofs" claims explicitly rejected)
+- [x] Paper title: 'Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse' (as in Wilkins's title page; tested)
 
 ### 8. What We Know — and What We Don't — `evidence.html`
 
@@ -1020,9 +1178,9 @@ check-site all pass; `evidence.html` counts as finished.
 - **Myths** — Cryptography and other overstatements.
 
 **Accuracy checks**
-- [ ] State the cryptography point carefully: RSA's security rests on factoring being hard; no known route from an RH proof to fast factoring
-- [ ] Robin's inequality: σ(n) < e^γ n ln ln n for all n > 5040 — verify the exact statement and threshold
-- [ ] Mertens conjecture (|M(x)| < √x) is false (Odlyzko–te Riele 1985) — don't confuse it with the RH equivalent
+- [x] State the cryptography point carefully: RSA's security rests on factoring being hard; no known route from an RH proof to fast factoring (Amit 2021)
+- [x] Robin's inequality: σ(n) < e^γ n ln ln n for all n > 5040 — verify the exact statement and threshold (Robin 1984; RH ⇒ holds for n ≥ 5041, RH false ⇒ infinitely many failures; the 26 failures for 3 ≤ n ≤ 5040 computed and tested)
+- [x] Mertens conjecture (|M(x)| < √x) is false (Odlyzko–te Riele 1985) — don't confuse it with the RH equivalent (separate paragraph; Littlewood 1912 for the equivalent)
 
 ### 10. Wider Connections — `connections.html`
 
@@ -1053,9 +1211,9 @@ check-site all pass; `evidence.html` counts as finished.
 - **A version that's been proved** — RH for curves/varieties over finite fields. *Go deeper:* Weil conjectures and Deligne.
 
 **Accuracy checks**
-- [ ] The Montgomery–Dyson tea anecdote is well documented — tell it plainly, no embellishment
-- [ ] Hilbert–Pólya attribution is itself uncertain (no written source from either) — say so
-- [ ] Label speculative programmes as speculative
+- [x] The Montgomery–Dyson tea anecdote is well documented — tell it plainly, no embellishment (IAS Letter 2013; Montgomery's own account via Watkins; April 1972, Chowla's introduction. Hayes's blackboard scene left out as embellished)
+- [x] Hilbert–Pólya attribution is itself uncertain (no written source from either) — say so (Pólya's 1982 letter to Odlyzko; Hellinger→Weil second-hand; first in print Montgomery 1973)
+- [x] Label speculative programmes as speculative (bold "This is speculation."; Berry–Keating go-deeper titled speculative; Connes described as unproved by that route)
 
 ### 11. Glossary and Further Reading — `resources.html`
 

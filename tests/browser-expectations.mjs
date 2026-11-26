@@ -325,6 +325,112 @@ export const EXPECTATIONS = {
       return text().includes("the true ψ(x) = 7.832, from the prime powers 2, 3, 4, 5, 7, 8, 9.") || "readout: " + text();
     `),
   ],
+  "zero-spacing": [
+    check("spacing view: all 10,000 zeros, mean gap 1, small gaps rare (zeros repel), Lehmer's pair smallest", `
+      for (let i = 0; i < 100 && text().includes("Loading"); i++) await sleep(50);
+      button("zeros 1–10,000").click(); button("gaps to the next zero").click(); await sleep(100);
+      const t = text();
+      if (!t.includes("9,999 gaps, average 1.000") || !t.includes("0.25: 0.96% of them; GUE (surmise) predicts 1.6%, independent random points 22.1%")
+        || !t.includes("between zeros #6,709 and #6,710")) return "readout: " + t;
+      const bars = JSON.parse(host.querySelector("canvas").dataset.bars);
+      const area = bars.reduce((s, v) => s + v * 0.1, 0);
+      // near 0 the zeros' histogram is tiny (Poisson would be ≈ 0.95); near the mean it is ≈ 1
+      return (bars.length === 30 && bars[0] < 0.05 && Math.max(...bars.slice(7, 12)) > 0.85 && Math.abs(area - 1) < 0.01) || "bars: " + bars.join(",") + " area " + area;
+    `),
+    check("pair-correlation view follows Montgomery's curve, not the flat Poisson line", `
+      for (let i = 0; i < 100 && text().includes("Loading"); i++) await sleep(50);
+      button("zeros 1–10,000").click(); button("all pairs (pair correlation)").click(); await sleep(300);
+      const t = text();
+      if (!t.includes("Montgomery's curve gives 0.226") || !host.querySelector(".viz-legend").textContent.includes("1 − (sin πu/πu)²")) return "readout: " + t;
+      const bars = JSON.parse(host.querySelector("canvas").dataset.bars);
+      const near = (bars[0] + bars[1] + bars[2]) / 3, far = bars.slice(15).reduce((s, v) => s + v, 0) / 15;
+      return (near < 0.15 && far > 0.9 && far < 1.1) || "near " + near + ", far " + far;
+    `),
+    check("the range buttons change the data (1–1,000 has 999 gaps; 5,001–10,000 has 4,999)", `
+      for (let i = 0; i < 100 && text().includes("Loading"); i++) await sleep(50);
+      button("gaps to the next zero").click();
+      button("zeros 1–1,000").click(); await sleep(50);
+      if (!text().includes("zeros 1–1,000: 999 gaps")) return "1–1000: " + text();
+      button("zeros 5,001–10,000").click(); await sleep(50);
+      return text().includes("zeros 5,001–10,000: 4,999 gaps") || "5001–10000: " + text();
+    `),
+  ],
+  mertens: [
+    check("the readout at x = 1000 matches primes.js (M(1000) = 2)", `
+      const { mertens } = await import("../js/math/primes.js");
+      const look = host.querySelector('input[type="number"]');
+      await setInput(look, 1000);
+      const m = mertens(1000);
+      return (m === 2 && text().includes("M(1,000) = " + m + ":")) || "primes.js: " + m + "; readout: " + text();
+    `),
+    check("the ±√x envelope is drawn (pixels in the envelope colour on both curves)", `
+      button("x up to 100,000").click(); await sleep(400);
+      const cv = host.querySelector("canvas");
+      const m = JSON.parse(cv.dataset.map);
+      const k = cv.width / cv.clientWidth;
+      const ctx = cv.getContext("2d");
+      const want = getComputedStyle(document.documentElement).getPropertyValue("--series-2").trim();
+      const probe = document.createElement("canvas").getContext("2d");
+      probe.fillStyle = want; probe.fillRect(0, 0, 1, 1);
+      const rgb = [...probe.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      const near = (x, y) => {
+        const px = Math.round(k * (m.l + (x - m.xmin) / (m.xmax - m.xmin) * m.w));
+        const py = Math.round(k * (m.t + (m.ymax - y) / (m.ymax - m.ymin) * m.h));
+        const d = ctx.getImageData(px - 4, py - 4, 9, 9).data;
+        for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - rgb[0]) + Math.abs(d[i + 1] - rgb[1]) + Math.abs(d[i + 2] - rgb[2]) < 40) return true;
+        return false;
+      };
+      const out = [];
+      for (const x of [20000, 50000, 90000]) for (const s of [1, -1]) if (!near(x, s * Math.sqrt(x))) out.push((s > 0 ? "+" : "−") + "√x at " + x);
+      const legend = host.querySelector(".viz-legend").textContent;
+      if (!legend.includes("±√x")) out.push("legend: " + legend);
+      return out.length ? "no envelope pixels: " + out.join(", ") : true;
+    `),
+    check("at 10 million the walk stays inside ±√x, and the comparison walk can be shown", `
+      button("x up to 10 million").click(); await sleep(1500);
+      const look = host.querySelector('input[type="number"]');
+      await setInput(look, 10000000);
+      if (!text().includes("M(10,000,000) = 1,037:")) return "readout: " + text();
+      const box = host.querySelector('input[type="checkbox"]');
+      box.checked = true; box.dispatchEvent(new Event("change")); await sleep(200);
+      return text().includes("The coin-flip walk is at") && host.querySelector(".viz-legend").textContent.includes("coin-flip") || "walk: " + text();
+    `),
+  ],
+  robin: [
+    check("the violation at n = 5040 is shown, and none above 5040 in the plotted range", `
+      const { robinScan, ROBIN_LAST } = await import("../js/math/criteria.js");
+      const look = host.querySelector('input[type="number"]');
+      await setInput(look, 5040);
+      const t = text();
+      if (!t.includes("n = 5,040 = 2⁴·3²·5·7: σ(n) = 19,344") || !t.includes("1.7910 ≥ e^γ: this n breaks the inequality")) return "5040: " + t;
+      await setInput(look, 10080);
+      if (!text().includes("1.7558 < e^γ: the inequality holds")) return "10080: " + text();
+      const out = [];
+      for (const label of ["n up to 10,000", "n up to 100,000", "n up to 1 million"]) {
+        button(label).click(); await sleep(label.includes("million") ? 1500 : 400);
+        const nMax = { "n up to 10,000": 1e4, "n up to 100,000": 1e5, "n up to 1 million": 1e6 }[label];
+        const { violations } = robinScan(nMax);
+        const t2 = text();
+        if (violations.some((n) => n > ROBIN_LAST) || !t2.includes(violations.length + " numbers break the inequality, the largest being 5,040") || !t2.includes("Above 5040, none does")) out.push(label + ": " + t2);
+      }
+      return out.length ? out.join(" | ") : true;
+    `),
+    check("the 5040 dot is drawn in the violation colour, above the e^γ line", `
+      button("n up to 100,000").click(); await sleep(400);
+      await setInput(host.querySelector('input[type="number"]'), 100); // move the readout's marker line off 5040
+      const cv = host.querySelector("canvas");
+      const m = JSON.parse(cv.dataset.map);
+      const k = cv.width / cv.clientWidth;
+      const ctx = cv.getContext("2d");
+      const probe = document.createElement("canvas").getContext("2d");
+      probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--series-2").trim(); probe.fillRect(0, 0, 1, 1);
+      const rgb = [...probe.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      const at = (lx, r) => [...ctx.getImageData(Math.round(k * (m.l + (lx - m.xmin) / (m.xmax - m.xmin) * m.w)), Math.round(k * (m.t + (m.ymax - r) / (m.ymax - m.ymin) * m.h)), 1, 1).data].slice(0, 3);
+      const p = at(Math.log10(5040), 19344 / (5040 * Math.log(Math.log(5040))));
+      const ok = p.every((v, i) => Math.abs(v - rgb[i]) < 30);
+      return ok || "pixel at 5040: " + p + " want " + rgb;
+    `),
+  ],
   "prime-staircase": [
     check("readout at x = 1000 shows π(x) = 168", `
       return text().includes("x = 1,000:") && text().includes("π(x) = 168") || "readout: " + text();

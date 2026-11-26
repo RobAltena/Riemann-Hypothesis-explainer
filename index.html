@@ -39,65 +39,167 @@
       <h1>The Riemann Hypothesis</h1>
       <p class="lede">A million-dollar question about where the zeros of one function lie — and why it is really a question about prime numbers.</p>
 
-      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
-           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
-      <aside class="page-brief">
-        <h2>Page brief <span>(placeholder)</span></h2>
-        <h3>What this page explains</h3>
-        <p>The destination before the journey: a plain-language statement of the Riemann Hypothesis, a one-paragraph answer to 'why do people care?', and a roadmap of the site with a sentence and link per page.</p>
-        <h3>Why it's here</h3>
-        <p>Readers need to know where the path leads before they'll walk it. The home page sets the promise (RH is about primes), sets expectations for the layered format (intuitive first, 'go deeper' on demand), and lets returning readers jump straight to any topic.</p>
-        <dl>
-          <dt>Builds on</dt><dd>—</dd>
-          <dt>Leads to</dt><dd><a href="primes.html">The Primes</a></dd>
-        </dl>
-        <h3>Intuitive layer (main text)</h3>
-        <ul>
-          <li>One-sentence statement: 'all the interesting zeros of the zeta function lie on a single straight line'</li>
-          <li>Why it matters in one breath: it would pin down how regularly the primes are spread out</li>
-          <li>It is one of the Clay Millennium Prize Problems (2000) and has been open since 1859</li>
-        </ul>
-        <h3>Go-deeper layer</h3>
-        <ul>
-          <li>The precise statement: every non-trivial zero ρ of ζ(s) has Re(ρ) = 1/2</li>
-          <li>A pointer explaining which pages build each ingredient of that sentence</li>
-        </ul>
-        <h3>Visualizations</h3>
-        <ul>
-          <li>Map of the critical strip (visualizations/critical-strip.js)</li>
-        </ul>
-        <h3>Accuracy checks before publishing</h3>
-        <ul>
-          <li>'Interesting zeros' must be clearly glossed as non-trivial zeros; don't imply the trivial zeros are on the line</li>
-          <li>Clay prize: announced 2000, US$1 million; don't overstate what a proof would 'unlock'</li>
-        </ul>
-      </aside>
-
     <section id="the-question-in-one-sentence">
       <h2>The question in one sentence</h2>
-      <p class="todo">TODO: Hero statement plus the critical-strip picture of zeros sitting on a line.</p>
-      <figure class="viz" data-viz="critical-strip">
-        <div class="viz-placeholder">Visualization: <strong>Map of the critical strip</strong> — The s-plane with pole, trivial zeros, critical strip, critical line, and computed non-trivial zeros; optional overlay of the proven zero-free region. <code>visualizations/critical-strip.js</code></div>
+      <p class="hero">All the interesting zeros of the zeta function lie on a single straight line.</p>
+      <p>That is the Riemann Hypothesis, stated in 1859 by the German mathematician Bernhard Riemann. Each part of
+        the sentence needs a word of explanation, and the rest of this site gives it at length.</p>
+      <ul>
+        <li><strong>The zeta function</strong>, written \(\zeta(s)\), starts life as the sum
+          \(1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots\), built from all the whole numbers. Euler
+          discovered that it secretly encodes the prime numbers.</li>
+        <li><strong>Its zeros</strong> are the inputs \(s\) where \(\zeta(s) = 0\). The sum itself is never 0,
+          so to find them Riemann had to extend zeta beyond the inputs where the sum adds up, and let \(s\) be a
+          <em>complex</em> number: a point on a flat plane rather than on a number line.</li>
+        <li><strong>The interesting ones.</strong> Zeta has two kinds of zeros. The
+          <a href="resources.html#trivial-zeros">trivial zeros</a>, at \(-2, -4, -6, \ldots\), are completely
+          understood, and they are <em>not</em> on the line. Every other zero, called a
+          <a href="resources.html#non-trivial-zero">non-trivial zero</a>, lies somewhere in a vertical band
+          between 0 and 1, the <a href="resources.html#critical-strip">critical strip</a>. These are the
+          interesting ones, and no formula for them is known.</li>
+        <li><strong>The line</strong> is the centre line of that band, where the real part of \(s\) (its
+          left–right position on the plane) is exactly \(\tfrac12\): the
+          <a href="resources.html#critical-line">critical line</a>.</li>
+      </ul>
+      <p>Here is the picture. Each dot is a zero that has been computed. The orange ones on the horizontal axis
+        are the trivial zeros. The blue ones are the non-trivial zeros, and every one found so far sits on the
+        dashed line:</p>
+      <figure class="viz" data-viz="critical-strip" data-options='{"tMax": 30}'>
+        <div class="viz-mount"></div>
+        <figcaption>The plane of complex inputs \(s\). Shaded: the critical strip, between real part 0 and 1.
+          Dashed: the critical line, real part \(\tfrac12\). The cross at \(s = 1\) is the one point where
+          \(\zeta\) is infinite (its <a href="resources.html#pole">pole</a>). Orange dots: the trivial zeros at
+          \(-2, -4, -6\). Blue dots: the first non-trivial zeros, computed for this site, with their mirror images
+          below the axis. The vertical scale is squeezed so that many zeros fit. Try "all 10,000": every one sits
+          on the dashed line.</figcaption>
       </figure>
+      <p>The Riemann Hypothesis says that this goes on forever: not one of the infinitely many non-trivial zeros
+        is ever off the line, however high you go. Computers have checked more than 12 trillion of them
+        <a class="cite" href="resources.html#src-platt-trudgian-2021">[Platt &amp; Trudgian 2021]</a>, but
+        checking examples can never settle a statement about infinitely many. Riemann himself called it "very
+        probable" and left it unproved <a class="cite" href="resources.html#src-riemann-1859">[Riemann 1859]</a>.
+        In 1900 David Hilbert put it on his famous list of problems for the new century
+        <a class="cite" href="resources.html#src-hilbert-1900">[Hilbert 1900]</a>, and in 2000 the Clay Mathematics
+        Institute made it one of its seven <a href="resources.html#millennium-prize-problems">Millennium Prize
+        Problems</a>, offering US$1 million for a solution
+        <a class="cite" href="resources.html#src-clay-2000">[Clay 2000]</a>. For more than 160 years it stood as
+        one of the most famous unsolved problems in mathematics.</p>
+      <p class="status-note"><strong>Status as of 26 November 2026.</strong> On 20 November 2026 Levent Alpöge
+        released a proof of the Riemann Hypothesis in the form of a Lean formalization, and on 21 November the
+        Lean FRO and Mathlib Initiative certified the formal statement and proof as correct. There is not yet a
+        human-readable account of the proof, and the mathematical community's assessment is still under way. This
+        site explains the problem as it has stood since 1859 and will be updated as that assessment develops.
+        Details: <a href="evidence.html#a-proof-announced">What We Know — and What We Don't</a>.</p>
       <details class="go-deeper">
         <summary>Go deeper: The precise statement, with each term linked to the page that defines it</summary>
-        <p class="todo">TODO</p>
+        <p class="callout"><strong><a href="resources.html#riemann-hypothesis">The Riemann Hypothesis</a>.</strong>
+          Every non-trivial zero \(\rho\) of the Riemann zeta function \(\zeta(s)\) has real part
+          \(\operatorname{Re}(\rho) = \tfrac12\).</p>
+        <p>Each ingredient is built on its own page:</p>
+        <ul>
+          <li>\(\zeta(s) = \sum_{n \ge 1} n^{-s}\) for real \(s &gt; 1\), and its
+            <a href="resources.html#euler-product">Euler product</a> over the primes:
+            <a href="zeta.html">Euler and the Zeta Function</a>.</li>
+          <li>Complex inputs \(s = \sigma + it\), with real part \(\sigma\) and imaginary part \(t\), and why the
+            sum still converges when \(\sigma &gt; 1\): <a href="complex.html">A Detour into Complex Numbers</a>.</li>
+          <li>The sum diverges for \(\sigma \le 1\). \(\zeta(s)\) there means its
+            <a href="resources.html#analytic-continuation">analytic continuation</a>, the unique way to extend it
+            to every complex \(s \ne 1\), and the
+            <a href="resources.html#functional-equation">functional equation</a> relating \(\zeta(s)\) to
+            \(\zeta(1 - s)\): <a href="continuation.html">Extending Zeta Everywhere</a>.</li>
+          <li>The trivial zeros at \(s = -2, -4, -6, \ldots\); why every other zero \(\rho\) has
+            \(0 &lt; \operatorname{Re}(\rho) &lt; 1\); and how zeros on the line are found and counted:
+            <a href="zeros.html">The Zeros and the Critical Line</a>.</li>
+          <li>Why the real parts of the zeros control the error in counting primes, so that the hypothesis is
+            equivalent to \(\pi(x) = \operatorname{Li}(x) + O(\sqrt{x}\,\ln x)\)
+            <a class="cite" href="resources.html#src-von-koch-1901">[von Koch 1901]</a>:
+            <a href="explicit-formula.html">How the Zeros Control the Primes</a>.</li>
+        </ul>
       </details>
     </section>
 
     <section id="why-anyone-cares">
       <h2>Why anyone cares</h2>
-      <p class="todo">TODO: Primes look random up close but regular from afar; RH is the claim that they are as regular as they could possibly be.</p>
+      <p>Because the hypothesis is really about prime numbers: 2, 3, 5, 7, 11, 13, …, the whole numbers that
+        can't be split into smaller factors. Up close the primes look random. The gaps between them jump around
+        with no visible pattern: 101 and 103 are both prime, and then there's none until 107. From far away,
+        though, they thin out with striking regularity. Around a large number \(x\), roughly one number in
+        \(\ln x\) is prime (\(\ln x\), the natural logarithm, is about 2.3 times the number of digits of \(x\)),
+        and the <a href="resources.html#prime-number-theorem">Prime Number Theorem</a>, proved
+        in 1896, makes that precise <a class="cite" href="resources.html#src-pnt-1896">[Hadamard; de la Vallée
+        Poussin]</a>.</p>
+      <p>The question is how good that estimate is. Riemann found an exact formula for counting primes in
+        which every non-trivial zero of zeta contributes a wave, and the further a zero is from the critical
+        line, the bigger its wave can grow. If all the zeros are on the line, the count of primes up to \(x\)
+        is never off from its estimate by much more than \(\sqrt{x}\), and the error is known to swing nearly that
+        far anyway <a class="cite" href="resources.html#src-littlewood-1914">[Littlewood 1914]</a>, so this is about as small as it could possibly be. In that
+        sense the Riemann Hypothesis is the claim that <strong>the primes are as regular as they could possibly
+        be</strong>. A great many results in number theory have been proved on the assumption that it is true;
+        the <a href="why-it-matters.html">Why It Matters</a> page explains which, and also what a proof would
+        <em>not</em> do (it would not, for instance, break internet encryption).</p>
     </section>
 
     <section id="the-journey">
       <h2>The journey</h2>
-      <p class="todo">TODO: Roadmap cards: one per page, in reading order, each with its guiding question.</p>
+      <p>The pages are meant to be read in order, each building on the last, but each can also be read on its
+        own. Parts 1 to 6 build the mathematics, from the primes to the zeros and back. Parts 7 to 10 tell the
+        story and survey what is known. Each card gives the question its page answers.</p>
+      <ol class="roadmap">
+        <li><a href="primes.html"><span class="roadmap-part">Part 1</span> <span class="roadmap-title">The Primes</span></a>
+          <p class="roadmap-question">Is there a pattern to the prime numbers?</p>
+          <p>Primes up close and from afar; counting them; the Prime Number Theorem.</p></li>
+        <li><a href="zeta.html"><span class="roadmap-part">Part 2</span> <span class="roadmap-title">Euler and the Zeta Function</span></a>
+          <p class="roadmap-question">How can a sum over all whole numbers know anything about primes?</p>
+          <p>Infinite sums, the zeta function, and Euler's product over the primes.</p></li>
+        <li><a href="complex.html"><span class="roadmap-part">Part 3</span> <span class="roadmap-title">A Detour into Complex Numbers</span></a>
+          <p class="roadmap-question">Why did Riemann need to feed imaginary numbers into zeta?</p>
+          <p>Complex numbers as arrows and points on a plane, and how to picture a function of them.</p></li>
+        <li><a href="continuation.html"><span class="roadmap-part">Part 4</span> <span class="roadmap-title">Extending Zeta Everywhere</span></a>
+          <p class="roadmap-question">If the sum only makes sense for Re(s) &gt; 1, what does ζ(s) even mean elsewhere?</p>
+          <p>Analytic continuation, the functional equation, and the strange value \(\zeta(-1) = -\tfrac{1}{12}\).</p></li>
+        <li><a href="zeros.html"><span class="roadmap-part">Part 5</span> <span class="roadmap-title">The Zeros and the Critical Line</span></a>
+          <p class="roadmap-question">Where are the zeros of zeta, and what exactly does Riemann's hypothesis claim?</p>
+          <p>Trivial and non-trivial zeros, the critical strip, and the hypothesis itself.</p></li>
+        <li><a href="explicit-formula.html"><span class="roadmap-part">Part 6</span> <span class="roadmap-title">How the Zeros Control the Primes</span></a>
+          <p class="roadmap-question">Why would the location of some zeros tell us anything about prime numbers?</p>
+          <p>Riemann's explicit formula: rebuilding the prime count from the zeros.</p></li>
+        <li><a href="history.html"><span class="roadmap-part">Part 7</span> <span class="roadmap-title">The Story of the Problem</span></a>
+          <p class="roadmap-question">Who asked this question, and what has happened in the 165+ years since?</p>
+          <p>From Euler and Riemann to Hilbert, Turing and the Clay prize.</p></li>
+        <li><a href="evidence.html"><span class="roadmap-part">Part 8</span> <span class="roadmap-title">What We Know — and What We Don't</span></a>
+          <p class="roadmap-question">Isn't it basically true already? What has actually been proved?</p>
+          <p>The computer evidence, the partial results, and the proof announced in November 2026.</p></li>
+        <li><a href="why-it-matters.html"><span class="roadmap-part">Part 9</span> <span class="roadmap-title">Why It Matters</span></a>
+          <p class="roadmap-question">What would change if someone proved (or disproved) it?</p>
+          <p>What the hypothesis says about primes, its surprising equivalent forms, and what it would not do.</p></li>
+        <li><a href="connections.html"><span class="roadmap-part">Part 10</span> <span class="roadmap-title">Wider Connections</span></a>
+          <p class="roadmap-question">Why do physicists and other mathematicians care about these zeros?</p>
+          <p>Random matrices, quantum physics, and the versions of the hypothesis that have been proved.</p></li>
+        <li><a href="resources.html"><span class="roadmap-part">Part 11</span> <span class="roadmap-title">Glossary and Further Reading</span></a>
+          <p class="roadmap-question">Where can I look up a term, check a claim, or go further?</p>
+          <p>Every term defined, every claim sourced, and books to read next.</p></li>
+      </ol>
     </section>
 
     <section id="how-to-read-this-site">
       <h2>How to read this site</h2>
-      <p class="todo">TODO: Explain the layered format: main text needs no prior math; 'go deeper' boxes contain the rigour.</p>
+      <p>Every page is written in two layers.</p>
+      <ul>
+        <li><strong>The main text needs no mathematics beyond school arithmetic.</strong> New ideas come with
+          an analogy or a picture first, and any symbol is explained where it is introduced. You can read every
+          page top to bottom without opening anything.</li>
+        <li><strong>"Go deeper" boxes hold the rigour</strong>: precise definitions, formulas and proofs, for
+          readers who want them. They look like the box under "The question in one sentence" above; click to open
+          one. Nothing in the main text depends on them.</li>
+      </ul>
+      <p>The figures are interactive: drag the sliders, press the buttons, hover over points. Each one shows
+        a specific idea the text around it explains, and every number in them is computed live in your browser
+        or taken from a sourced table. Bracketed links like
+        <a class="cite" href="resources.html#src-riemann-1859">[Riemann 1859]</a> point to the source of a claim,
+        and terms are defined in the <a href="resources.html#glossary">glossary</a>.</p>
+      <p>Where something is uncertain (a date that sources disagree on, a story without a first-hand account),
+        the page says so rather than smoothing it over.</p>
+      <p>Start with <a href="primes.html">The Primes</a>.</p>
     </section>
     </article>
 

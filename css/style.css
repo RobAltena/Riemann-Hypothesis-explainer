@@ -153,6 +153,20 @@ h2 { margin-top: 2.5rem; }
 .number-table th { font-weight: 600; }
 .table-scroll { overflow-x: auto; }
 .callout { border-left: 3px solid var(--border); padding: 0.25rem 1rem; color: var(--muted); }
+/* Dated history entries: no bullets, a rule on the left, the date in bold at the start of each item. */
+.hero { font-size: 1.5rem; line-height: 1.35; font-weight: 600; margin: 1rem 0 1.25rem; }
+.roadmap { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.75rem; }
+.roadmap > li { border: 1px solid var(--border); border-radius: 6px; background: var(--surface); padding: 0.75rem 1rem; }
+.roadmap > li > p { margin: 0.35rem 0 0; font: 0.9rem/1.5 system-ui, sans-serif; color: var(--muted); }
+.roadmap a { text-decoration: none; }
+.roadmap a:hover .roadmap-title, .roadmap a:focus-visible .roadmap-title { text-decoration: underline; }
+.roadmap-part { display: block; font: 600 0.75rem/1.4 system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.roadmap-title { font-weight: 700; }
+.roadmap .roadmap-question { color: var(--text); font-style: italic; font-family: inherit; font-size: 1rem; }
+.timeline { list-style: none; padding-left: 0; border-left: 2px solid var(--border); }
+.timeline > li { padding-left: 1rem; margin: 0 0 1rem; }
+/* Quoted primary sources (e.g. translated excerpts from Riemann's paper). */
+blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(--accent); font-style: italic; }
 /* Dated status note about the November 2026 announcement (same wording on every page that uses it). */
 .status-note {
   margin: 1.25rem 0;

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why It Matters — The Riemann Hypothesis</title>
+  <meta name="description" content="What would change if someone proved (or disproved) it?">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">The Riemann Hypothesis</a>
+    <nav aria-label="Site">
+      <ol class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="primes.html">Primes</a></li>
+        <li><a href="zeta.html">Zeta</a></li>
+        <li><a href="complex.html">Complex numbers</a></li>
+        <li><a href="continuation.html">Continuation</a></li>
+        <li><a href="zeros.html">The zeros</a></li>
+        <li><a href="explicit-formula.html">Zeros → primes</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="evidence.html">What's known</a></li>
+        <li><a href="why-it-matters.html" aria-current="page">Why it matters</a></li>
+        <li><a href="connections.html">Connections</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <p class="eyebrow">Part 9 of 11</p>
+      <h1>Why It Matters</h1>
+      <p class="lede">What would change if someone proved (or disproved) it?</p>
+
+      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
+           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
+      <aside class="page-brief">
+        <h2>Page brief <span>(placeholder)</span></h2>
+        <h3>What this page explains</h3>
+        <p>Consequences and equivalent forms: the sharpest possible error term for counting primes and bounds on prime gaps; surprisingly elementary equivalent statements (Mertens function, Robin's inequality, Lagarias's harmonic-number criterion); the many theorems already proved 'assuming RH/GRH'; and a correction of the common myth that a proof would break internet cryptography.</p>
+        <h3>Why it's here</h3>
+        <p>Answers the reader's 'so what?' beyond prime counting and shows RH's reach across mathematics. Equivalent forms give newcomers versions of RH they can test themselves; the cryptography section corrects a widespread misconception.</p>
+        <dl>
+          <dt>Builds on</dt><dd><a href="explicit-formula.html">How the Zeros Control the Primes</a>, <a href="evidence.html">What We Know — and What We Don't</a></dd>
+          <dt>Leads to</dt><dd><a href="connections.html">Wider Connections</a></dd>
+        </dl>
+        <h3>Intuitive layer (main text)</h3>
+        <ul>
+          <li>RH would mean primes are spread as evenly as randomness allows</li>
+          <li>You can state RH using only divisors of whole numbers (Robin)</li>
+          <li>Hundreds of results are 'conditional on RH'</li>
+          <li>No, it wouldn't break RSA</li>
+        </ul>
+        <h3>Go-deeper layer</h3>
+        <ul>
+          <li>Mertens function and RH ⇔ M(x) = O(x^{1/2+ε})</li>
+          <li>Robin (1984) and Lagarias (2002) criteria</li>
+          <li>The Generalized Riemann Hypothesis and a conditional theorem (e.g. Miller's primality test)</li>
+          <li>Prime gaps under RH: Cramér's O(√p ln p) bound</li>
+        </ul>
+        <h3>Visualizations</h3>
+        <ul>
+          <li>Mertens function walk (visualizations/mertens.js)</li>
+          <li>Robin's inequality (visualizations/robin.js)</li>
+        </ul>
+        <h3>Accuracy checks before publishing</h3>
+        <ul>
+          <li>State the cryptography point carefully: RSA's security rests on factoring being hard; no known route from an RH proof to fast factoring</li>
+          <li>Robin's inequality: σ(n) &lt; e^γ n ln ln n for all n &gt; 5040 — verify the exact statement and threshold</li>
+          <li>Mertens conjecture (|M(x)| &lt; √x) is false (Odlyzko–te Riele 1985) — don't confuse it with the RH equivalent</li>
+        </ul>
+      </aside>
+
+    <section id="primes-as-regular-as-possible">
+      <h2>Primes as regular as possible</h2>
+      <p class="todo">TODO: Error term, primes in short intervals.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Cramér's bound under RH</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="rh-without-zeta">
+      <h2>RH without zeta</h2>
+      <p class="todo">TODO: Mertens function and Robin's inequality.</p>
+      <figure class="viz" data-viz="mertens">
+        <div class="viz-placeholder">Visualization: <strong>Mertens function walk</strong> — M(x) = Σ μ(n) behaves like a random walk; RH ⇔ it stays within x^(1/2+ε). Plot against ±√x. <code>visualizations/mertens.js</code></div>
+      </figure>
+      <figure class="viz" data-viz="robin">
+        <div class="viz-placeholder">Visualization: <strong>Robin's inequality</strong> — σ(n)/(n ln ln n) for n up to some bound against the line e^γ; RH ⇔ the inequality holds for every n &gt; 5040. <code>visualizations/robin.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: Robin and Lagarias criteria</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="a-foundation-for-other-theorems">
+      <h2>A foundation for other theorems</h2>
+      <p class="todo">TODO: Conditional results; GRH.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: GRH and Miller's test</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="myths">
+      <h2>Myths</h2>
+      <p class="todo">TODO: Cryptography and other overstatements.</p>
+    </section>
+    </article>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="evidence.html">← What We Know — and What We Don't</a>
+      <a class="next" href="connections.html">Wider Connections →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>An explainer of the Riemann Hypothesis. <a href="resources.html">Sources and further reading</a>.</p>
+  </footer>
+</body>
+</html>

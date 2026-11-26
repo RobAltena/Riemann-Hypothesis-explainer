@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What We Know — and What We Don't — The Riemann Hypothesis</title>
+  <meta name="description" content="Isn't it basically true already? What has actually been proved?">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">The Riemann Hypothesis</a>
+    <nav aria-label="Site">
+      <ol class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="primes.html">Primes</a></li>
+        <li><a href="zeta.html">Zeta</a></li>
+        <li><a href="complex.html">Complex numbers</a></li>
+        <li><a href="continuation.html">Continuation</a></li>
+        <li><a href="zeros.html">The zeros</a></li>
+        <li><a href="explicit-formula.html">Zeros → primes</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="evidence.html" aria-current="page">What's known</a></li>
+        <li><a href="why-it-matters.html">Why it matters</a></li>
+        <li><a href="connections.html">Connections</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <p class="eyebrow">Part 8 of 11</p>
+      <h1>What We Know — and What We Don't</h1>
+      <p class="lede">Isn't it basically true already? What has actually been proved?</p>
+
+      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
+           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
+      <aside class="page-brief">
+        <h2>Page brief <span>(placeholder)</span></h2>
+        <h3>What this page explains</h3>
+        <p>The honest state of the art: trillions of zeros verified on the line; a positive proportion (over 40%) proved to be on the line; zero-free regions near Re(s) = 1; density estimates showing most zeros are near the line; recent progress (e.g. Guth–Maynard 2024); and the striking gap — we cannot even rule out zeros arbitrarily close to Re(s) = 1. Also why numerical evidence, however vast, isn't a proof here.</p>
+        <h3>Why it's here</h3>
+        <p>Readers naturally ask whether RH is 'basically settled'. Separating evidence from proof, and stating precisely what is known, is central to the accuracy bar and protects against the common overstatements found online.</p>
+        <dl>
+          <dt>Builds on</dt><dd><a href="zeros.html">The Zeros and the Critical Line</a>, <a href="history.html">The Story of the Problem</a></dd>
+          <dt>Leads to</dt><dd><a href="why-it-matters.html">Why It Matters</a></dd>
+        </dl>
+        <h3>Intuitive layer (main text)</h3>
+        <ul>
+          <li>Computers have checked trillions of zeros — all on the line</li>
+          <li>Mathematicians have proved a big fraction lie on the line, but not all</li>
+          <li>Proved: no zeros on the edge Re(s) = 1 (that's the PNT); not proved: a zero-free band of any fixed width</li>
+          <li>Why big numbers can fool us: Skewes-type phenomena</li>
+        </ul>
+        <h3>Go-deeper layer</h3>
+        <ul>
+          <li>Classical and Vinogradov–Korobov zero-free regions</li>
+          <li>Proportion results: Selberg, Levinson (1/3), Conrey (2/5), later improvements</li>
+          <li>Zero-density estimates, the density hypothesis, and Guth–Maynard's improvement of Ingham's bound</li>
+          <li>Rigorous verification (e.g. Platt–Trudgian 2021) vs. large non-rigorous computations</li>
+        </ul>
+        <h3>Visualizations</h3>
+        <ul>
+          <li>How far we've checked (visualizations/verification-history.js)</li>
+          <li>Map of the critical strip (visualizations/critical-strip.js)</li>
+        </ul>
+        <h3>Accuracy checks before publishing</h3>
+        <ul>
+          <li>Date-stamp the page ('as of …') — records change</li>
+          <li>Cite every record (verification height, proportion, density exponent) to a paper</li>
+          <li>Don't name or rate specific individuals' claimed proofs</li>
+        </ul>
+      </aside>
+
+    <section id="numerical-evidence">
+      <h2>Numerical evidence</h2>
+      <p class="todo">TODO: How many zeros have been checked and how.</p>
+      <figure class="viz" data-viz="verification-history">
+        <div class="viz-placeholder">Visualization: <strong>How far we've checked</strong> — Log-scale chart of how many zeros (or what height) were verified on the line, by year, from Riemann's own few to today. <code>visualizations/verification-history.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: Rigorous vs. non-rigorous computations</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="proven-many-zeros-on-the-line">
+      <h2>Proven: many zeros on the line</h2>
+      <p class="todo">TODO: Positive-proportion results.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Mollifier method; proportion records</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="proven-regions-with-no-zeros">
+      <h2>Proven: regions with no zeros</h2>
+      <p class="todo">TODO: Zero-free region near Re(s) = 1.</p>
+      <figure class="viz" data-viz="critical-strip">
+        <div class="viz-placeholder">Visualization: <strong>Map of the critical strip</strong> — The s-plane with pole, trivial zeros, critical strip, critical line, and computed non-trivial zeros; optional overlay of the proven zero-free region. <code>visualizations/critical-strip.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: Vinogradov–Korobov</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="proven-most-zeros-are-near-the-line">
+      <h2>Proven: most zeros are near the line</h2>
+      <p class="todo">TODO: Density estimates; recent progress.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Density hypothesis; Guth–Maynard</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="why-evidence-isn-t-proof">
+      <h2>Why evidence isn't proof</h2>
+      <p class="todo">TODO: Skewes-type examples; slowly growing quantities.</p>
+    </section>
+
+    <section id="claimed-proofs">
+      <h2>Claimed proofs</h2>
+      <p class="todo">TODO: Brief, neutral note that many proofs have been claimed, none accepted.</p>
+    </section>
+    </article>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="history.html">← The Story of the Problem</a>
+      <a class="next" href="why-it-matters.html">Why It Matters →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>An explainer of the Riemann Hypothesis. <a href="resources.html">Sources and further reading</a>.</p>
+  </footer>
+</body>
+</html>

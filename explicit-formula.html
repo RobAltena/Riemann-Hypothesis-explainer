@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the Zeros Control the Primes — The Riemann Hypothesis</title>
+  <meta name="description" content="Why would the location of some zeros tell us anything about prime numbers?">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">The Riemann Hypothesis</a>
+    <nav aria-label="Site">
+      <ol class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="primes.html">Primes</a></li>
+        <li><a href="zeta.html">Zeta</a></li>
+        <li><a href="complex.html">Complex numbers</a></li>
+        <li><a href="continuation.html">Continuation</a></li>
+        <li><a href="zeros.html">The zeros</a></li>
+        <li><a href="explicit-formula.html" aria-current="page">Zeros → primes</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="evidence.html">What's known</a></li>
+        <li><a href="why-it-matters.html">Why it matters</a></li>
+        <li><a href="connections.html">Connections</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <p class="eyebrow">Part 6 of 11</p>
+      <h1>How the Zeros Control the Primes</h1>
+      <p class="lede">Why would the location of some zeros tell us anything about prime numbers?</p>
+
+      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
+           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
+      <aside class="page-brief">
+        <h2>Page brief <span>(placeholder)</span></h2>
+        <h3>What this page explains</h3>
+        <p>Riemann's explicit formula: the prime-counting staircase equals a smooth main term minus a sum of oscillating corrections, one per zero. Each zero contributes a wave whose size is set by its real part; if every real part is 1/2, the error in the Prime Number Theorem is as small as it can be (about √x · ln x).</p>
+        <h3>Why it's here</h3>
+        <p>This answers the 'so what?' that every reader carries from the Primes page: it shows concretely, with a reconstruction they can watch, that the zeros are the primes in disguise. It turns RH from a curiosity about a function into a statement about primes.</p>
+        <dl>
+          <dt>Builds on</dt><dd><a href="primes.html">The Primes</a>, <a href="zeros.html">The Zeros and the Critical Line</a></dd>
+          <dt>Leads to</dt><dd><a href="history.html">The Story of the Problem</a></dd>
+        </dl>
+        <h3>Intuitive layer (main text)</h3>
+        <ul>
+          <li>Start with the smooth curve, add the waves from zeros one by one, watch the staircase appear</li>
+          <li>Each zero is a 'harmonic' of the primes (flag this as analogy, not mechanism)</li>
+          <li>A zero off the line would create a wave that grows too fast — a bigger error</li>
+        </ul>
+        <h3>Go-deeper layer</h3>
+        <ul>
+          <li>von Mangoldt's explicit formula for ψ(x) = x − Σ x^ρ/ρ − ln 2π − ½ ln(1 − x^{−2})</li>
+          <li>Riemann's R(x) and its relation to π(x)</li>
+          <li>von Koch (1901): RH ⇔ π(x) = Li(x) + O(√x ln x)</li>
+          <li>Why Re(ρ) controls the size of x^ρ</li>
+        </ul>
+        <h3>Visualizations</h3>
+        <ul>
+          <li>Primes rebuilt from zeros (visualizations/explicit-formula.js)</li>
+          <li>Prime-counting staircase (visualizations/prime-staircase.js)</li>
+        </ul>
+        <h3>Accuracy checks before publishing</h3>
+        <ul>
+          <li>Riemann sketched the formula in 1859; von Mangoldt proved it rigorously in 1895</li>
+          <li>The 'music of the primes' framing is a metaphor — label it</li>
+          <li>Be precise about which function (π, Π, ψ) each formula refers to</li>
+        </ul>
+      </aside>
+
+    <section id="the-recipe">
+      <h2>The recipe</h2>
+      <p class="todo">TODO: Main term plus one correction per zero, stated in words.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: von Mangoldt's formula for ψ(x)</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="watching-it-work">
+      <h2>Watching it work</h2>
+      <p class="todo">TODO: Reconstruction with N zeros.</p>
+      <figure class="viz" data-viz="explicit-formula">
+        <div class="viz-placeholder">Visualization: <strong>Primes rebuilt from zeros</strong> — ψ(x) (or π(x)) reconstructed from the main term plus the first N zero contributions; slider for N sharpens the staircase. <code>visualizations/explicit-formula.js</code></div>
+      </figure>
+      <figure class="viz" data-viz="prime-staircase">
+        <div class="viz-placeholder">Visualization: <strong>Prime-counting staircase</strong> — π(x) against x/ln x and Li(x), zoomable from x≈100 to x≈10^7: jagged up close, smooth from afar; Li(x) is the better fit. <code>visualizations/prime-staircase.js</code></div>
+      </figure>
+    </section>
+
+    <section id="why-the-real-part-matters">
+      <h2>Why the real part matters</h2>
+      <p class="todo">TODO: |x^ρ| = x^{Re ρ}: zeros on the line give the smallest possible waves.</p>
+    </section>
+
+    <section id="rh-as-a-statement-about-primes">
+      <h2>RH as a statement about primes</h2>
+      <p class="todo">TODO: The error-term equivalence.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: von Koch's theorem; Riemann's R(x)</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+    </article>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="zeros.html">← The Zeros and the Critical Line</a>
+      <a class="next" href="history.html">The Story of the Problem →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>An explainer of the Riemann Hypothesis. <a href="resources.html">Sources and further reading</a>.</p>
+  </footer>
+</body>
+</html>

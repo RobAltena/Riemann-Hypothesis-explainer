@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extending Zeta Everywhere — The Riemann Hypothesis</title>
+  <meta name="description" content="If the sum only makes sense for Re(s) &gt; 1, what does ζ(s) even mean elsewhere?">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">The Riemann Hypothesis</a>
+    <nav aria-label="Site">
+      <ol class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="primes.html">Primes</a></li>
+        <li><a href="zeta.html">Zeta</a></li>
+        <li><a href="complex.html">Complex numbers</a></li>
+        <li><a href="continuation.html" aria-current="page">Continuation</a></li>
+        <li><a href="zeros.html">The zeros</a></li>
+        <li><a href="explicit-formula.html">Zeros → primes</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="evidence.html">What's known</a></li>
+        <li><a href="why-it-matters.html">Why it matters</a></li>
+        <li><a href="connections.html">Connections</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <p class="eyebrow">Part 4 of 11</p>
+      <h1>Extending Zeta Everywhere</h1>
+      <p class="lede">If the sum only makes sense for Re(s) &gt; 1, what does ζ(s) even mean elsewhere?</p>
+
+      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
+           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
+      <aside class="page-brief">
+        <h2>Page brief <span>(placeholder)</span></h2>
+        <h3>What this page explains</h3>
+        <p>Analytic continuation: the defining series only converges for Re(s) &gt; 1, but there is exactly one smooth (holomorphic) way to extend ζ to the whole plane except s = 1. Covers the geometric-series analogy, the pole at s = 1, Riemann's functional equation (symmetry between s and 1 − s), the trivial zeros at −2, −4, −6, …, and an honest treatment of 'ζ(−1) = −1/12'.</p>
+        <h3>Why it's here</h3>
+        <p>The zeros RH is about live where the original series diverges. Readers must believe the extended ζ is a genuine, uniquely determined function, not a trick — otherwise the hypothesis sounds like a statement about a meaningless sum. The functional equation also explains why the line Re(s) = 1/2 is special.</p>
+        <dl>
+          <dt>Builds on</dt><dd><a href="complex.html">A Detour into Complex Numbers</a></dd>
+          <dt>Leads to</dt><dd><a href="zeros.html">The Zeros and the Critical Line</a></dd>
+        </dl>
+        <h3>Intuitive layer (main text)</h3>
+        <ul>
+          <li>1 + x + x² + … only works for |x| &lt; 1, but 1/(1−x) works almost everywhere and agrees with it — that's continuation</li>
+          <li>There's only one way to continue smoothly</li>
+          <li>A mirror: ζ's values at s and 1 − s are tied together, with the mirror at Re(s) = 1/2</li>
+          <li>The 'easy' zeros at negative even integers</li>
+        </ul>
+        <h3>Go-deeper layer</h3>
+        <ul>
+          <li>The alternating (eta) series: ζ(s) = η(s)/(1 − 2^{1−s}) extends ζ to Re(s) &gt; 0</li>
+          <li>The identity theorem (why continuation is unique)</li>
+          <li>Full functional equation and the completed function ξ(s)</li>
+          <li>Why the trivial zeros come from the Gamma/sine factor</li>
+        </ul>
+        <h3>Visualizations</h3>
+        <ul>
+          <li>Continuing 1 + x + x² + … (visualizations/geometric-continuation.js)</li>
+          <li>Domain-coloring explorer (visualizations/domain-coloring.js)</li>
+        </ul>
+        <h3>Accuracy checks before publishing</h3>
+        <ul>
+          <li>Never write 1 + 2 + 3 + … = −1/12 as a literal equality</li>
+          <li>Riemann (1859) proved the continuation and functional equation; attribute the functional equation's earlier glimpses to Euler carefully</li>
+          <li>Continuation is to ℂ \ {1}; s = 1 is a simple pole</li>
+        </ul>
+      </aside>
+
+    <section id="where-the-sum-breaks-down">
+      <h2>Where the sum breaks down</h2>
+      <p class="todo">TODO: Convergence only for Re(s) &gt; 1.</p>
+    </section>
+
+    <section id="a-simpler-example">
+      <h2>A simpler example</h2>
+      <p class="todo">TODO: Geometric series vs. 1/(1−x).</p>
+      <figure class="viz" data-viz="geometric-continuation">
+        <div class="viz-placeholder">Visualization: <strong>Continuing 1 + x + x² + …</strong> — Partial sums agree with 1/(1−x) inside |x| &lt; 1 and blow up outside, while 1/(1−x) carries on: the model case of analytic continuation. <code>visualizations/geometric-continuation.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: The identity theorem</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="continuing">
+      <h2>Continuing ζ</h2>
+      <p class="todo">TODO: First to Re(s) &gt; 0 via the alternating series, then everywhere; the pole at s = 1.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Eta function formula</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="the-mirror-functional-equation">
+      <h2>The mirror: functional equation</h2>
+      <p class="todo">TODO: Symmetry about Re(s) = 1/2.</p>
+      <figure class="viz" data-viz="domain-coloring">
+        <div class="viz-placeholder">Visualization: <strong>Domain-coloring explorer</strong> — Colour = angle, brightness = size. Teaches how to read zeros and poles on simple functions (complex page), then shows ζ itself (continuation page). <code>visualizations/domain-coloring.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: Full functional equation; ξ(s)</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="trivial-zeros">
+      <h2>Trivial zeros</h2>
+      <p class="todo">TODO: Zeros at −2, −4, −6, … and why they're 'trivial'.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Gamma/sine factor</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="about-1-12">
+      <h2>About −1/12</h2>
+      <p class="todo">TODO: What ζ(−1) = −1/12 does and does not mean.</p>
+    </section>
+    </article>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="complex.html">← A Detour into Complex Numbers</a>
+      <a class="next" href="zeros.html">The Zeros and the Critical Line →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>An explainer of the Riemann Hypothesis. <a href="resources.html">Sources and further reading</a>.</p>
+  </footer>
+</body>
+</html>

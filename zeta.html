@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Euler and the Zeta Function — The Riemann Hypothesis</title>
+  <meta name="description" content="How can a sum over all whole numbers know anything about primes?">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">The Riemann Hypothesis</a>
+    <nav aria-label="Site">
+      <ol class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="primes.html">Primes</a></li>
+        <li><a href="zeta.html" aria-current="page">Zeta</a></li>
+        <li><a href="complex.html">Complex numbers</a></li>
+        <li><a href="continuation.html">Continuation</a></li>
+        <li><a href="zeros.html">The zeros</a></li>
+        <li><a href="explicit-formula.html">Zeros → primes</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="evidence.html">What's known</a></li>
+        <li><a href="why-it-matters.html">Why it matters</a></li>
+        <li><a href="connections.html">Connections</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <p class="eyebrow">Part 2 of 11</p>
+      <h1>Euler and the Zeta Function</h1>
+      <p class="lede">How can a sum over all whole numbers know anything about primes?</p>
+
+      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
+           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
+      <aside class="page-brief">
+        <h2>Page brief <span>(placeholder)</span></h2>
+        <h3>What this page explains</h3>
+        <p>Infinite sums that converge or diverge (harmonic series vs. Σ 1/n²); Euler's solution of the Basel problem (π²/6); the zeta function ζ(s) = Σ 1/n^s for real s &gt; 1; and Euler's product formula, which rewrites that sum as a product over primes.</p>
+        <h3>Why it's here</h3>
+        <p>The Euler product is the bridge of the whole subject: it is the reason a function defined by a sum over all integers encodes the primes. Without this page, 'zeros of zeta' and 'distribution of primes' look unrelated.</p>
+        <dl>
+          <dt>Builds on</dt><dd><a href="primes.html">The Primes</a></dd>
+          <dt>Leads to</dt><dd><a href="complex.html">A Detour into Complex Numbers</a></dd>
+        </dl>
+        <h3>Intuitive layer (main text)</h3>
+        <ul>
+          <li>Adding ever-smaller pieces can stay finite or not</li>
+          <li>1 + 1/4 + 1/9 + … = π²/6 — a surprise link between primes-free arithmetic and circles</li>
+          <li>The product over primes 'unpacks' into the sum because of unique factorisation</li>
+        </ul>
+        <h3>Go-deeper layer</h3>
+        <ul>
+          <li>Proof that the harmonic series diverges</li>
+          <li>Derivation of the Euler product from unique factorisation</li>
+          <li>Euler's proof that Σ 1/p diverges (a stronger 'infinitely many primes')</li>
+          <li>ζ(2k) via Bernoulli numbers</li>
+        </ul>
+        <h3>Visualizations</h3>
+        <ul>
+          <li>Partial sums of Σ 1/n^s (visualizations/partial-sums.js)</li>
+          <li>Sum vs. Euler product (visualizations/euler-product.js)</li>
+        </ul>
+        <h3>Accuracy checks before publishing</h3>
+        <ul>
+          <li>Basel: Euler announced 1734/35, rigorous follow-ups later — date carefully</li>
+          <li>Euler product usually dated 1737 (published 1744) — check which date to quote</li>
+          <li>Euler worked with real s only; complex s is Riemann's step — don't blur this</li>
+        </ul>
+      </aside>
+
+    <section id="sums-that-settle-sums-that-don-t">
+      <h2>Sums that settle, sums that don't</h2>
+      <p class="todo">TODO: Harmonic series vs. squares.</p>
+      <figure class="viz" data-viz="partial-sums">
+        <div class="viz-placeholder">Visualization: <strong>Partial sums of Σ 1/n^s</strong> — Slider for real s: the sum diverges at s = 1 and converges for s &gt; 1 (e.g. to π²/6 at s = 2). <code>visualizations/partial-sums.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: Harmonic series divergence proof</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="the-basel-problem">
+      <h2>The Basel problem</h2>
+      <p class="todo">TODO: Euler's 1734/35 result π²/6.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: ζ(2k) and Bernoulli numbers</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="meet-s">
+      <h2>Meet ζ(s)</h2>
+      <p class="todo">TODO: Definition for real s &gt; 1; behaviour as s → 1.</p>
+    </section>
+
+    <section id="the-euler-product">
+      <h2>The Euler product</h2>
+      <p class="todo">TODO: Sum over integers = product over primes.</p>
+      <figure class="viz" data-viz="euler-product">
+        <div class="viz-placeholder">Visualization: <strong>Sum vs. Euler product</strong> — Partial sums over integers and partial products over primes converging to the same ζ(s). <code>visualizations/euler-product.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: Derivation from unique factorisation; Σ 1/p diverges</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+    </article>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="primes.html">← The Primes</a>
+      <a class="next" href="complex.html">A Detour into Complex Numbers →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>An explainer of the Riemann Hypothesis. <a href="resources.html">Sources and further reading</a>.</p>
+  </footer>
+</body>
+</html>

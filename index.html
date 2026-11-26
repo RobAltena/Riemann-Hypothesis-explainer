@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Riemann Hypothesis — an explainer</title>
+  <meta name="description" content="A million-dollar question about where the zeros of one function lie — and why it is really a question about prime numbers.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">The Riemann Hypothesis</a>
+    <nav aria-label="Site">
+      <ol class="site-nav">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="primes.html">Primes</a></li>
+        <li><a href="zeta.html">Zeta</a></li>
+        <li><a href="complex.html">Complex numbers</a></li>
+        <li><a href="continuation.html">Continuation</a></li>
+        <li><a href="zeros.html">The zeros</a></li>
+        <li><a href="explicit-formula.html">Zeros → primes</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="evidence.html">What's known</a></li>
+        <li><a href="why-it-matters.html">Why it matters</a></li>
+        <li><a href="connections.html">Connections</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <p class="eyebrow">Start here</p>
+      <h1>The Riemann Hypothesis</h1>
+      <p class="lede">A million-dollar question about where the zeros of one function lie — and why it is really a question about prime numbers.</p>
+
+      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
+           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
+      <aside class="page-brief">
+        <h2>Page brief <span>(placeholder)</span></h2>
+        <h3>What this page explains</h3>
+        <p>The destination before the journey: a plain-language statement of the Riemann Hypothesis, a one-paragraph answer to 'why do people care?', and a roadmap of the site with a sentence and link per page.</p>
+        <h3>Why it's here</h3>
+        <p>Readers need to know where the path leads before they'll walk it. The home page sets the promise (RH is about primes), sets expectations for the layered format (intuitive first, 'go deeper' on demand), and lets returning readers jump straight to any topic.</p>
+        <dl>
+          <dt>Builds on</dt><dd>—</dd>
+          <dt>Leads to</dt><dd><a href="primes.html">The Primes</a></dd>
+        </dl>
+        <h3>Intuitive layer (main text)</h3>
+        <ul>
+          <li>One-sentence statement: 'all the interesting zeros of the zeta function lie on a single straight line'</li>
+          <li>Why it matters in one breath: it would pin down how regularly the primes are spread out</li>
+          <li>It is one of the Clay Millennium Prize Problems (2000) and has been open since 1859</li>
+        </ul>
+        <h3>Go-deeper layer</h3>
+        <ul>
+          <li>The precise statement: every non-trivial zero ρ of ζ(s) has Re(ρ) = 1/2</li>
+          <li>A pointer explaining which pages build each ingredient of that sentence</li>
+        </ul>
+        <h3>Visualizations</h3>
+        <ul>
+          <li>Map of the critical strip (visualizations/critical-strip.js)</li>
+        </ul>
+        <h3>Accuracy checks before publishing</h3>
+        <ul>
+          <li>'Interesting zeros' must be clearly glossed as non-trivial zeros; don't imply the trivial zeros are on the line</li>
+          <li>Clay prize: announced 2000, US$1 million; don't overstate what a proof would 'unlock'</li>
+        </ul>
+      </aside>
+
+    <section id="the-question-in-one-sentence">
+      <h2>The question in one sentence</h2>
+      <p class="todo">TODO: Hero statement plus the critical-strip picture of zeros sitting on a line.</p>
+      <figure class="viz" data-viz="critical-strip">
+        <div class="viz-placeholder">Visualization: <strong>Map of the critical strip</strong> — The s-plane with pole, trivial zeros, critical strip, critical line, and computed non-trivial zeros; optional overlay of the proven zero-free region. <code>visualizations/critical-strip.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: The precise statement, with each term linked to the page that defines it</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="why-anyone-cares">
+      <h2>Why anyone cares</h2>
+      <p class="todo">TODO: Primes look random up close but regular from afar; RH is the claim that they are as regular as they could possibly be.</p>
+    </section>
+
+    <section id="the-journey">
+      <h2>The journey</h2>
+      <p class="todo">TODO: Roadmap cards: one per page, in reading order, each with its guiding question.</p>
+    </section>
+
+    <section id="how-to-read-this-site">
+      <h2>How to read this site</h2>
+      <p class="todo">TODO: Explain the layered format: main text needs no prior math; 'go deeper' boxes contain the rigour.</p>
+    </section>
+    </article>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <span></span>
+      <a class="next" href="primes.html">The Primes →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>An explainer of the Riemann Hypothesis. <a href="resources.html">Sources and further reading</a>.</p>
+  </footer>
+</body>
+</html>

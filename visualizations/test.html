@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualization harness</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../js/site.js"></script>
+  <style>
+    main.harness { max-width: 64rem; }
+    .harness form, .harness .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; margin: 0.75rem 0; font: 0.9rem system-ui, sans-serif; }
+    .harness label { display: flex; flex-direction: column; gap: 0.2rem; }
+    .harness select, .harness input, .harness button { font: inherit; padding: 0.3rem 0.5rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
+    .harness input { min-width: 16rem; font-family: ui-monospace, monospace; }
+    .harness button { cursor: pointer; }
+    .harness .group { display: flex; gap: 0.25rem; align-items: center; margin-right: 1rem; }
+    .frame { resize: horizontal; overflow: auto; max-width: 100%; border: 1px dashed var(--border); padding: 0.5rem; min-height: 4rem; }
+    .frame .viz { margin: 0; }
+    #status { font: 600 0.95rem system-ui, sans-serif; margin: 0.75rem 0; }
+    #log { font: 0.85rem/1.5 ui-monospace, monospace; padding-left: 1.25rem; }
+    .ok { color: #2e8b57; } .warn { color: #b8860b; } .err { color: #d0342c; }
+    #registry { font: 0.9rem system-ui, sans-serif; columns: 2 16rem; }
+  </style>
+</head>
+<body>
+  <main class="harness">
+    <p class="eyebrow">Dev tool — not part of the site</p>
+    <h1>Visualization harness</h1>
+    <p>Mounts one visualization on its own through <code>mount(container, options)</code> and checks that
+      <code>destroy()</code> cleans up. KaTeX check: \(\zeta(s) = \sum_{n \ge 1} n^{-s}\)</p>
+
+    <form id="pick">
+      <label>Visualization <select id="viz-select"><option value="">— choose —</option></select></label>
+      <label>Options (JSON) <input id="opts" value="{}" spellcheck="false"></label>
+      <button type="submit">Load</button>
+    </form>
+
+    <div class="toolbar">
+      <span class="group">Width
+        <button data-width="375">375</button><button data-width="600">600</button>
+        <button data-width="900">900</button><button data-width="">Full</button>
+      </span>
+      <span class="group">Theme
+        <button data-theme-set="">Auto</button><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button>
+      </span>
+      <span class="group">
+        <button id="destroy">Destroy</button><button id="remount">Remount</button><button id="clear-log">Clear log</button>
+      </span>
+    </div>
+
+    <div id="status" role="status"></div>
+    <div class="frame" id="frame"><figure class="viz" id="host"></figure></div>
+
+    <h2>Diagnostics</h2>
+    <ul id="log"></ul>
+
+    <h2>Registry</h2>
+    <ul id="registry"></ul>
+  </main>
+
+  <script type="module">
+    // ---------------------------------------------------------------- instrumentation
+    // Installed before any visualization loads, so global side effects can be counted.
+    const GLOBAL_TARGETS = new Set([window, document, document.documentElement, document.body]);
+    const listeners = [];
+    const capOf = (o) => (typeof o === "boolean" ? o : !!o?.capture);
+    const origAdd = EventTarget.prototype.addEventListener;
+    const origRemove = EventTarget.prototype.removeEventListener;
+    EventTarget.prototype.addEventListener = function (type, fn, opts) {
+      if (GLOBAL_TARGETS.has(this) && fn && !opts?.once &&
+          !listeners.some((l) => l.t === this && l.type === type && l.fn === fn && l.cap === capOf(opts))) {
+        const entry = { t: this, type, fn, cap: capOf(opts) };
+        listeners.push(entry);
+        opts?.signal?.addEventListener("abort", () => listeners.splice(listeners.indexOf(entry) >>> 0, 1));
+      }
+      return origAdd.call(this, type, fn, opts);
+    };
+    EventTarget.prototype.removeEventListener = function (type, fn, opts) {
+      const i = listeners.findIndex((l) => l.t === this && l.type === type && l.fn === fn && l.cap === capOf(opts));
+      if (i >= 0) listeners.splice(i, 1);
+      return origRemove.call(this, type, fn, opts);
+    };
+
+    const observed = new Map(); // ResizeObserver instance → number of observed targets
+    const OrigRO = window.ResizeObserver;
+    window.ResizeObserver = class extends OrigRO {
+      observe(...a) { observed.set(this, (observed.get(this) ?? 0) + 1); return super.observe(...a); }
+      unobserve(...a) { observed.set(this, Math.max(0, (observed.get(this) ?? 1) - 1)); return super.unobserve(...a); }
+      disconnect() { observed.delete(this); return super.disconnect(); }
+    };
+    const roCount = () => [...observed.values()].reduce((a, b) => a + b, 0);
+
+    const intervals = new Set();
+    const origSetInterval = window.setInterval.bind(window);
+    const origClearInterval = window.clearInterval.bind(window);
+    window.setInterval = (...a) => { const id = origSetInterval(...a); intervals.add(id); return id; };
+    window.clearInterval = (id) => { intervals.delete(id); return origClearInterval(id); };
+
+    let rafCalls = 0;
+    const origRaf = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (cb) => { rafCalls++; return origRaf(cb); };
+
+    // ---------------------------------------------------------------- UI helpers
+    const $ = (s) => document.querySelector(s);
+    const host = $("#host");
+    const logEl = $("#log");
+    function log(level, msg) {
+      const li = document.createElement("li");
+      li.className = level;
+      li.textContent = `${{ ok: "✓", warn: "!", err: "✗" }[level]} ${msg}`;
+      logEl.append(li);
+    }
+    function status(level, msg) {
+      $("#status").className = level;
+      $("#status").textContent = msg;
+    }
+
+    const origConsoleError = console.error.bind(console);
+    console.error = (...a) => { log("err", `console.error: ${a.map(String).join(" ")}`); origConsoleError(...a); };
+    window.addEventListener("error", (e) => log("err", `uncaught: ${e.message}`));
+    window.addEventListener("unhandledrejection", (e) => log("err", `unhandled rejection: ${e.reason?.message ?? e.reason}`));
+
+    // ---------------------------------------------------------------- registry
+    const SELFTEST = { _selftest: "../tests/fixtures/selftest-viz.js" };
+
+    async function loadRegistry() {
+      try {
+        const r = await fetch("../OUTLINE.md");
+        if (!r.ok) throw new Error(r.status);
+        const text = await r.text();
+        const map = new Map();
+        for (const m of text.matchAll(/^\|\s*`visualizations\/([a-z0-9-]+)\.js`\s*\|\s*\*\*(.+?)\*\*/gm)) map.set(m[1], m[2]);
+        return map;
+      } catch (e) {
+        log("warn", `couldn't read the registry from OUTLINE.md (${e.message}), so ids aren't validated`);
+        return null;
+      }
+    }
+
+    const exists = async (url) => (await fetch(url, { method: "HEAD" })).ok;
+
+    // Lists the registry without probing each file: probing unbuilt files would log 404s to the
+    // console and drown out real errors. Only the selected visualization is checked.
+    function renderRegistry(registry) {
+      const select = $("#viz-select");
+      const ul = $("#registry");
+      const entries = [...(registry ?? new Map())].concat([["_selftest", "Harness self-test fixture"]]);
+      for (const [id, name] of entries) {
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = id;
+        select.append(opt);
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = `?viz=${encodeURIComponent(id)}`;
+        a.textContent = id;
+        li.append(a, ` — ${name}`);
+        ul.append(li);
+      }
+    }
+
+    class HarnessError extends Error {}
+
+    async function resolveModule(id, registry) {
+      if (id in SELFTEST) return SELFTEST[id];
+      if (!/^[a-z0-9-]+$/.test(id)) {
+        throw new HarnessError(`"${id}" is not a valid visualization id (use lowercase letters, digits and hyphens).`);
+      }
+      if (registry && !registry.has(id)) {
+        throw new HarnessError(`Unknown visualization "${id}": it isn't in the OUTLINE.md visualization registry.`);
+      }
+      if (!(await exists(`./${id}.js`))) {
+        throw new HarnessError(`"${id}" is in the registry, but visualizations/${id}.js hasn't been built yet.`);
+      }
+      return `./${id}.js`;
+    }
+
+    // ---------------------------------------------------------------- mount / destroy
+    let mod = null, instance = null, opts = {}, baseline = null, vizId = "";
+    const snapshot = () => ({ listeners: listeners.length, ro: roCount(), intervals: intervals.size });
+
+    function mountViz() {
+      if (!mod) return;
+      if (instance) { log("warn", "already mounted; use Remount"); return; }
+      baseline = snapshot();
+      host.dataset.viz = vizId;
+      const t0 = performance.now();
+      try {
+        instance = mod.mount(host, opts);
+      } catch (e) {
+        instance = null;
+        log("err", `mount() threw: ${e.message}`);
+        status("err", `mount() threw: ${e.message}`);
+        return;
+      }
+      log("ok", `mounted in ${(performance.now() - t0).toFixed(1)} ms`);
+      if (!instance || typeof instance.destroy !== "function") log("err", "mount() must return an object with a destroy() method");
+      if (!host.childNodes.length) log("warn", "mount() added nothing to the container");
+      status("ok", `Mounted ${vizId}`);
+    }
+
+    async function destroyViz() {
+      if (!instance) { log("warn", "nothing mounted"); return; }
+      try { instance.destroy?.(); } catch (e) { log("err", `destroy() threw: ${e.message}`); }
+      instance = null;
+      status("", `Destroyed ${vizId}; checking cleanup…`);
+
+      const left = host.childNodes.length;
+      if (left) log("err", `destroy() left ${left} node(s) in the container`);
+      const now = snapshot();
+      const dl = now.listeners - baseline.listeners, dr = now.ro - baseline.ro, di = now.intervals - baseline.intervals;
+      if (dl > 0) log("err", `${dl} window/document event listener(s) still attached after destroy()`);
+      if (dr > 0) log("err", `${dr} ResizeObserver target(s) still observed after destroy()`);
+      if (di > 0) log("err", `${di} setInterval timer(s) still running after destroy()`);
+      const before = rafCalls;
+      await new Promise((r) => setTimeout(r, 500));
+      const raf = rafCalls - before;
+      if (raf > 0) log("err", `requestAnimationFrame called ${raf} time(s) in the 500 ms after destroy(): an animation loop is still running`);
+      if (!left && dl <= 0 && dr <= 0 && di <= 0 && raf === 0) {
+        log("ok", "destroy() cleaned up: container empty, no listeners, observers, timers or animation frames left");
+        status("ok", `Destroyed ${vizId} cleanly`);
+      } else {
+        status("err", `Destroyed ${vizId}, but cleanup problems were found (see diagnostics)`);
+        host.replaceChildren(); // reset so a remount starts clean
+      }
+    }
+
+    // ---------------------------------------------------------------- wiring
+    $("#pick").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const p = new URLSearchParams();
+      p.set("viz", $("#viz-select").value);
+      if ($("#opts").value.trim() && $("#opts").value.trim() !== "{}") p.set("opts", $("#opts").value.trim());
+      location.search = p.toString();
+    });
+    for (const b of document.querySelectorAll("[data-width]")) {
+      b.addEventListener("click", () => { $("#frame").style.width = b.dataset.width ? `${b.dataset.width}px` : ""; });
+    }
+    for (const b of document.querySelectorAll("[data-theme-set]")) {
+      b.addEventListener("click", () => {
+        if (b.dataset.themeSet) document.documentElement.dataset.theme = b.dataset.themeSet;
+        else delete document.documentElement.dataset.theme;
+        log("ok", `theme: ${b.dataset.themeSet || "auto"} (Remount if the viz only reads colours on mount)`);
+      });
+    }
+    $("#destroy").addEventListener("click", destroyViz);
+    $("#remount").addEventListener("click", async () => { if (instance) await destroyViz(); mountViz(); });
+    $("#clear-log").addEventListener("click", () => logEl.replaceChildren());
+
+    // ---------------------------------------------------------------- start
+    const params = new URLSearchParams(location.search);
+    vizId = params.get("viz") ?? "";
+    const optsText = params.get("opts") ?? "{}";
+    $("#opts").value = optsText;
+
+    const registry = await loadRegistry();
+    renderRegistry(registry);
+    $("#viz-select").value = vizId;
+
+    if (!vizId) {
+      status("", "Choose a visualization above, or open one from the registry list.");
+    } else {
+      try {
+        try { opts = JSON.parse(optsText); } catch (e) { throw new HarnessError(`Options aren't valid JSON: ${e.message}`); }
+        const url = await resolveModule(vizId, registry);
+        try { mod = await import(url); } catch (e) { throw new HarnessError(`Failed to load ${url}: ${e.message}`); }
+        if (typeof mod.mount !== "function") throw new HarnessError(`${url} does not export a mount() function.`);
+        mountViz();
+      } catch (e) {
+        if (!(e instanceof HarnessError)) throw e;
+        status("err", e.message);
+        log("err", e.message);
+      }
+    }
+  </script>
+</body>
+</html>

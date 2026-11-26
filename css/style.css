@@ -1,0 +1,146 @@
+/* Shared styles for every page. */
+
+:root {
+  --bg: #fdfcf9;
+  --surface: #f3f1ea;
+  --text: #1d1d1f;
+  --muted: #5f5f66;
+  --accent: #2f5fb3;
+  --border: #dcd8cc;
+  --todo-bg: #fff6d6;
+  --todo-border: #e3c565;
+  --measure: 42rem;
+  color-scheme: light dark;
+}
+
+/* Dark theme: follows the OS unless forced with <html data-theme="light|dark">
+   (the visualization harness uses data-theme to test both). Keep the two blocks identical. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15161a;
+    --surface: #1f2127;
+    --text: #e8e6e1;
+    --muted: #a3a3ab;
+    --accent: #8fb1ff;
+    --border: #34363e;
+    --todo-bg: #2e2914;
+    --todo-border: #7a6a2a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15161a;
+  --surface: #1f2127;
+  --text: #e8e6e1;
+  --muted: #a3a3ab;
+  --accent: #8fb1ff;
+  --border: #34363e;
+  --todo-bg: #2e2914;
+  --todo-border: #7a6a2a;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.65 Georgia, "Times New Roman", serif;
+}
+
+a { color: var(--accent); }
+
+/* ---------- header / nav ---------- */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+.site-title { font-weight: 700; text-decoration: none; color: var(--text); }
+.site-nav {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+.site-nav a { text-decoration: none; color: var(--muted); }
+.site-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+
+/* ---------- main column ---------- */
+main { max-width: var(--measure); margin: 0 auto; padding: 2rem 1rem 3rem; }
+h1 { font-size: 2.2rem; line-height: 1.2; margin: 0.25rem 0 0.5rem; }
+h2 { margin-top: 2.5rem; }
+.eyebrow {
+  margin: 0;
+  font: 600 0.8rem/1 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lede { font-size: 1.25rem; color: var(--muted); margin-top: 0; }
+
+/* ---------- layered depth ---------- */
+.go-deeper {
+  margin: 1.25rem 0;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+  border-radius: 0 6px 6px 0;
+}
+.go-deeper summary {
+  cursor: pointer;
+  font: 600 0.95rem/1.4 system-ui, sans-serif;
+  color: var(--accent);
+}
+
+/* ---------- visualizations ---------- */
+.viz { margin: 1.5rem 0; }
+.viz canvas, .viz svg { display: block; max-width: 100%; }
+
+/* ---------- placeholders (remove usage as pages are built) ---------- */
+.page-brief {
+  margin: 2rem 0;
+  padding: 1rem 1.25rem;
+  border: 2px dashed var(--todo-border);
+  background: var(--todo-bg);
+  border-radius: 8px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+.page-brief h2 { margin-top: 0; font-size: 1.1rem; }
+.page-brief h2 span { font-weight: 400; color: var(--muted); }
+.page-brief h3 { font-size: 0.95rem; margin: 1rem 0 0.25rem; }
+.page-brief dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+.page-brief dt { font-weight: 600; }
+.page-brief dd { margin: 0; }
+.todo { color: var(--muted); font-style: italic; }
+.viz-placeholder {
+  padding: 1.5rem 1rem;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font: 0.9rem/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+
+/* ---------- pager / footer ---------- */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-family: system-ui, sans-serif;
+}
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+  font: 0.85rem system-ui, sans-serif;
+}

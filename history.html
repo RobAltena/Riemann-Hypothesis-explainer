@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Story of the Problem — The Riemann Hypothesis</title>
+  <meta name="description" content="Who asked this question, and what has happened in the 165+ years since?">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">The Riemann Hypothesis</a>
+    <nav aria-label="Site">
+      <ol class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="primes.html">Primes</a></li>
+        <li><a href="zeta.html">Zeta</a></li>
+        <li><a href="complex.html">Complex numbers</a></li>
+        <li><a href="continuation.html">Continuation</a></li>
+        <li><a href="zeros.html">The zeros</a></li>
+        <li><a href="explicit-formula.html">Zeros → primes</a></li>
+        <li><a href="history.html" aria-current="page">History</a></li>
+        <li><a href="evidence.html">What's known</a></li>
+        <li><a href="why-it-matters.html">Why it matters</a></li>
+        <li><a href="connections.html">Connections</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <p class="eyebrow">Part 7 of 11</p>
+      <h1>The Story of the Problem</h1>
+      <p class="lede">Who asked this question, and what has happened in the 165+ years since?</p>
+
+      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
+           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
+      <aside class="page-brief">
+        <h2>Page brief <span>(placeholder)</span></h2>
+        <h3>What this page explains</h3>
+        <p>A narrative timeline: Euler; Gauss and Legendre; Dirichlet and Chebyshev; Riemann's 1859 eight-page paper and its 'very probably' remark; Hadamard and de la Vallée Poussin (1896); Hilbert's 8th problem (1900); Hardy (1914); Siegel's discovery of Riemann's unpublished computations (1932); Turing's computer checks; Selberg, Levinson, Conrey; Montgomery and Dyson (1972); the Clay Millennium Prize (2000).</p>
+        <h3>Why it's here</h3>
+        <p>The problem's age and the slow, hard-won progress are part of why it matters. History also provides the human context newcomers use to anchor the abstract material, and it gives credit accurately.</p>
+        <dl>
+          <dt>Builds on</dt><dd><a href="explicit-formula.html">How the Zeros Control the Primes</a></dd>
+          <dt>Leads to</dt><dd><a href="evidence.html">What We Know — and What We Don't</a></dd>
+        </dl>
+        <h3>Intuitive layer (main text)</h3>
+        <ul>
+          <li>Riemann wrote one paper on number theory, and it set the agenda for 160+ years</li>
+          <li>The hypothesis was a side remark</li>
+          <li>Progress has come in small, hard steps</li>
+        </ul>
+        <h3>Go-deeper layer</h3>
+        <ul>
+          <li>Riemann's Nachlass and the Riemann–Siegel formula</li>
+          <li>Excerpts (in translation) from the 1859 paper</li>
+        </ul>
+        <h3>Visualizations</h3>
+        <ul>
+          <li>How far we've checked (visualizations/verification-history.js)</li>
+        </ul>
+        <h3>Accuracy checks before publishing</h3>
+        <ul>
+          <li>Every date, name and quote needs a source (see resources page); quote Riemann only from a reputable translation</li>
+          <li>Don't repeat apocryphal stories (e.g. dramatic claims about Riemann's papers being burned) without sourcing and flagging</li>
+          <li>Paper title: 'Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse'</li>
+        </ul>
+      </aside>
+
+    <section id="before-riemann">
+      <h2>Before Riemann</h2>
+      <p class="todo">TODO: Euler, Gauss, Legendre, Dirichlet, Chebyshev.</p>
+    </section>
+
+    <section id="1859-riemann-s-paper">
+      <h2>1859: Riemann's paper</h2>
+      <p class="todo">TODO: Context (Berlin Academy membership), contents, the famous remark.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Translated excerpts</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="proving-the-prime-number-theorem-1896">
+      <h2>Proving the Prime Number Theorem (1896)</h2>
+      <p class="todo">TODO: Hadamard and de la Vallée Poussin.</p>
+    </section>
+
+    <section id="the-twentieth-century">
+      <h2>The twentieth century</h2>
+      <p class="todo">TODO: Hilbert 1900, Hardy 1914, Siegel 1932, Selberg, Turing, Levinson, Conrey, Montgomery–Dyson.</p>
+      <figure class="viz" data-viz="verification-history">
+        <div class="viz-placeholder">Visualization: <strong>How far we've checked</strong> — Log-scale chart of how many zeros (or what height) were verified on the line, by year, from Riemann's own few to today. <code>visualizations/verification-history.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: Riemann's Nachlass</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="a-million-dollar-problem">
+      <h2>A million-dollar problem</h2>
+      <p class="todo">TODO: Clay Millennium Prize, 2000; current status.</p>
+    </section>
+    </article>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="explicit-formula.html">← How the Zeros Control the Primes</a>
+      <a class="next" href="evidence.html">What We Know — and What We Don't →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>An explainer of the Riemann Hypothesis. <a href="resources.html">Sources and further reading</a>.</p>
+  </footer>
+</body>
+</html>

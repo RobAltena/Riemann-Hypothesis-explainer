@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wider Connections — The Riemann Hypothesis</title>
+  <meta name="description" content="Why do physicists and other mathematicians care about these zeros?">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">The Riemann Hypothesis</a>
+    <nav aria-label="Site">
+      <ol class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="primes.html">Primes</a></li>
+        <li><a href="zeta.html">Zeta</a></li>
+        <li><a href="complex.html">Complex numbers</a></li>
+        <li><a href="continuation.html">Continuation</a></li>
+        <li><a href="zeros.html">The zeros</a></li>
+        <li><a href="explicit-formula.html">Zeros → primes</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="evidence.html">What's known</a></li>
+        <li><a href="why-it-matters.html">Why it matters</a></li>
+        <li><a href="connections.html" aria-current="page">Connections</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <p class="eyebrow">Part 10 of 11</p>
+      <h1>Wider Connections</h1>
+      <p class="lede">Why do physicists and other mathematicians care about these zeros?</p>
+
+      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
+           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
+      <aside class="page-brief">
+        <h2>Page brief <span>(placeholder)</span></h2>
+        <h3>What this page explains</h3>
+        <p>Montgomery's pair-correlation work and the 1972 tea-time conversation with Freeman Dyson; Odlyzko's computations matching random-matrix (GUE) statistics; the Hilbert–Pólya idea that zeros might be energy levels of a quantum system; generalizations (Dirichlet L-functions, GRH); and the analogue for curves over finite fields, which has been proved (Weil; Deligne).</p>
+        <h3>Why it's here</h3>
+        <p>Shows RH is a hub of modern mathematics and physics, and that an analogue has actually been proved — a source of hope and of proof strategies. Must clearly separate established results from speculative programmes.</p>
+        <dl>
+          <dt>Builds on</dt><dd><a href="zeros.html">The Zeros and the Critical Line</a></dd>
+          <dt>Leads to</dt><dd><a href="resources.html">Glossary and Further Reading</a></dd>
+        </dl>
+        <h3>Intuitive layer (main text)</h3>
+        <ul>
+          <li>Gaps between zeros look like gaps between energy levels of heavy atoms</li>
+          <li>Maybe the zeros are the 'spectrum' of something — nobody knows what</li>
+          <li>A cousin of RH, in a world with finitely many numbers, has been proved</li>
+        </ul>
+        <h3>Go-deeper layer</h3>
+        <ul>
+          <li>Montgomery's pair-correlation function 1 − (sin πu / πu)²</li>
+          <li>Hilbert–Pólya conjecture; Berry–Keating proposals (speculative)</li>
+          <li>Dirichlet L-functions and GRH</li>
+          <li>Weil conjectures: RH for curves (Weil, 1940s) and varieties (Deligne, 1974)</li>
+        </ul>
+        <h3>Visualizations</h3>
+        <ul>
+          <li>Spacing between zeros (visualizations/zero-spacing.js)</li>
+        </ul>
+        <h3>Accuracy checks before publishing</h3>
+        <ul>
+          <li>The Montgomery–Dyson tea anecdote is well documented — tell it plainly, no embellishment</li>
+          <li>Hilbert–Pólya attribution is itself uncertain (no written source from either) — say so</li>
+          <li>Label speculative programmes as speculative</li>
+        </ul>
+      </aside>
+
+    <section id="a-chance-meeting">
+      <h2>A chance meeting</h2>
+      <p class="todo">TODO: Montgomery, Dyson, and random matrices.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Pair-correlation function</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="odlyzko-s-experiments">
+      <h2>Odlyzko's experiments</h2>
+      <p class="todo">TODO: Spacing statistics at great heights.</p>
+      <figure class="viz" data-viz="zero-spacing">
+        <div class="viz-placeholder">Visualization: <strong>Spacing between zeros</strong> — Histogram of normalized gaps between consecutive zeros vs. the GUE random-matrix prediction and vs. purely random (Poisson) gaps. <code>visualizations/zero-spacing.js</code></div>
+      </figure>
+    </section>
+
+    <section id="zeros-as-a-spectrum">
+      <h2>Zeros as a spectrum?</h2>
+      <p class="todo">TODO: Hilbert–Pólya and physics-inspired approaches.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Berry–Keating (speculative)</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="cousins-of-rh">
+      <h2>Cousins of RH</h2>
+      <p class="todo">TODO: GRH and L-functions.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Dirichlet L-functions</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="a-version-that-s-been-proved">
+      <h2>A version that's been proved</h2>
+      <p class="todo">TODO: RH for curves/varieties over finite fields.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Weil conjectures and Deligne</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+    </article>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="why-it-matters.html">← Why It Matters</a>
+      <a class="next" href="resources.html">Glossary and Further Reading →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>An explainer of the Riemann Hypothesis. <a href="resources.html">Sources and further reading</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Detour into Complex Numbers — The Riemann Hypothesis</title>
+  <meta name="description" content="Why did Riemann need to feed imaginary numbers into zeta?">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">The Riemann Hypothesis</a>
+    <nav aria-label="Site">
+      <ol class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="primes.html">Primes</a></li>
+        <li><a href="zeta.html">Zeta</a></li>
+        <li><a href="complex.html" aria-current="page">Complex numbers</a></li>
+        <li><a href="continuation.html">Continuation</a></li>
+        <li><a href="zeros.html">The zeros</a></li>
+        <li><a href="explicit-formula.html">Zeros → primes</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="evidence.html">What's known</a></li>
+        <li><a href="why-it-matters.html">Why it matters</a></li>
+        <li><a href="connections.html">Connections</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <p class="eyebrow">Part 3 of 11</p>
+      <h1>A Detour into Complex Numbers</h1>
+      <p class="lede">Why did Riemann need to feed imaginary numbers into zeta?</p>
+
+      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
+           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
+      <aside class="page-brief">
+        <h2>Page brief <span>(placeholder)</span></h2>
+        <h3>What this page explains</h3>
+        <p>Just enough complex numbers to follow the rest: the complex plane, multiplication as rotate-and-scale, what n^(−s) means when s is complex (shrink by n^(−σ), rotate by t·ln n), and how to picture a complex function using domain colouring, including how zeros and poles look.</p>
+        <h3>Why it's here</h3>
+        <p>The critical line, critical strip, and 'zeros of zeta' are all statements about the complex plane. Newcomers can't follow the hypothesis without a working picture of complex inputs and outputs; this page supplies that picture and nothing more.</p>
+        <dl>
+          <dt>Builds on</dt><dd><a href="zeta.html">Euler and the Zeta Function</a></dd>
+          <dt>Leads to</dt><dd><a href="continuation.html">Extending Zeta Everywhere</a></dd>
+        </dl>
+        <h3>Intuitive layer (main text)</h3>
+        <ul>
+          <li>Complex numbers as points/arrows in a plane</li>
+          <li>Multiplying = rotating and stretching</li>
+          <li>n^(−s) for complex s is a spinning, shrinking arrow; ζ(s) is the tip of the chain</li>
+          <li>Colour pictures of functions: zeros are where all colours meet</li>
+        </ul>
+        <h3>Go-deeper layer</h3>
+        <ul>
+          <li>Euler's formula e^{iθ} = cos θ + i sin θ and why n^{−it} = e^{−it ln n}</li>
+          <li>Holomorphic (complex-differentiable) functions and their rigidity — the setup for analytic continuation</li>
+        </ul>
+        <h3>Visualizations</h3>
+        <ul>
+          <li>Arrows in the complex plane (visualizations/complex-spiral.js)</li>
+          <li>Domain-coloring explorer (visualizations/domain-coloring.js)</li>
+        </ul>
+        <h3>Accuracy checks before publishing</h3>
+        <ul>
+          <li>Keep notation consistent with later pages: s = σ + it</li>
+          <li>Domain-colouring convention (hue = argument) must be stated and used identically on every page</li>
+        </ul>
+      </aside>
+
+    <section id="numbers-in-a-plane">
+      <h2>Numbers in a plane</h2>
+      <p class="todo">TODO: Real and imaginary parts, the complex plane.</p>
+    </section>
+
+    <section id="multiplication-as-rotation">
+      <h2>Multiplication as rotation</h2>
+      <p class="todo">TODO: Geometric meaning; powers of i.</p>
+      <details class="go-deeper">
+        <summary>Go deeper: Euler's formula</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="raising-n-to-a-complex-power">
+      <h2>Raising n to a complex power</h2>
+      <p class="todo">TODO: Real part shrinks, imaginary part spins.</p>
+      <figure class="viz" data-viz="complex-spiral">
+        <div class="viz-placeholder">Visualization: <strong>Arrows in the complex plane</strong> — Each term n^(−s) drawn as a rotated, shrunk arrow; their head-to-tail chain spirals toward ζ(s) when Re(s) &gt; 1. <code>visualizations/complex-spiral.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: Why n^{−it} = e^{−it ln n}</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+
+    <section id="seeing-a-complex-function">
+      <h2>Seeing a complex function</h2>
+      <p class="todo">TODO: Domain colouring; reading zeros and poles on simple examples.</p>
+      <figure class="viz" data-viz="domain-coloring">
+        <div class="viz-placeholder">Visualization: <strong>Domain-coloring explorer</strong> — Colour = angle, brightness = size. Teaches how to read zeros and poles on simple functions (complex page), then shows ζ itself (continuation page). <code>visualizations/domain-coloring.js</code></div>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: Holomorphic functions and why they are so rigid</summary>
+        <p class="todo">TODO</p>
+      </details>
+    </section>
+    </article>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="zeta.html">← Euler and the Zeta Function</a>
+      <a class="next" href="continuation.html">Extending Zeta Everywhere →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>An explainer of the Riemann Hypothesis. <a href="resources.html">Sources and further reading</a>.</p>
+  </footer>
+</body>
+</html>

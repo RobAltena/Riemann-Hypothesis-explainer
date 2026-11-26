@@ -2,7 +2,8 @@
 // Screenshot a page (or one element) in headless Chrome/Edge, for looking at layout without a
 // connected browser. Dev-only, zero dependencies.
 //
-// Usage: node tools/screenshot.mjs <page.html[?query]> <out.png> [--width 375] [--dark] [--selector "css"] [--wait ms]
+// Usage: node tools/screenshot.mjs <page.html[?query]> <out.png> [--width 375] [--dark] [--selector "css"] [--wait ms] [--open]
+//   --open opens every go-deeper section before the capture.
 //   e.g. node tools/screenshot.mjs primes.html shot.png --width 375 --selector 'figure[data-viz="sieve"]'
 
 import { writeFileSync } from "node:fs";
@@ -17,9 +18,10 @@ const flag = (name, fallback) => {
   const i = args.indexOf(`--${name}`);
   return i < 0 ? fallback : args[i + 1];
 };
-const [page, out] = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--") && args[i - 1] !== "--dark"));
+const BOOLEAN_FLAGS = ["--dark", "--open"];
+const [page, out] = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--") && !BOOLEAN_FLAGS.includes(args[i - 1])));
 if (!page || !out) {
-  console.error("Usage: node tools/screenshot.mjs <page.html> <out.png> [--width 375] [--dark] [--selector css] [--wait ms]");
+  console.error("Usage: node tools/screenshot.mjs <page.html> <out.png> [--width 375] [--dark] [--selector css] [--wait ms] [--open]");
   process.exit(2);
 }
 
@@ -32,6 +34,10 @@ try {
     dark: args.includes("--dark"),
   });
   await sleep(Number(flag("wait", 800)));
+  if (args.includes("--open")) {
+    await tab.evaluate(`document.querySelectorAll("details.go-deeper").forEach((d) => (d.open = true))`);
+    await sleep(200);
+  }
   writeFileSync(out, await tab.screenshot(flag("selector")));
   if (tab.problems.length) console.warn("Page reported problems:\n  " + tab.problems.join("\n  "));
   console.log(`Wrote ${out}`);

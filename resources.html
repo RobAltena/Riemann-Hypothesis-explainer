@@ -39,41 +39,15 @@
       <h1>Glossary and Further Reading</h1>
       <p class="lede">Where can I look up a term, check a claim, or go further?</p>
 
-      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
-           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
-      <aside class="page-brief">
-        <h2>Page brief <span>(placeholder)</span></h2>
-        <h3>What this page explains</h3>
-        <p>A glossary of every technical term used on the site (with stable anchors other pages link to), a notation reference, a curated reading list at several levels, primary sources (Riemann's paper in translation, the Clay problem description), and data sources for zeros.</p>
-        <h3>Why it's here</h3>
-        <p>Supports both audiences: newcomers can look up any term without leaving the flow, and enthusiasts can verify claims and go further. It is also where the site's accuracy bar becomes visible — every page's claims trace back to sources listed here.</p>
-        <dl>
-          <dt>Builds on</dt><dd>—</dd>
-          <dt>Leads to</dt><dd>—</dd>
-        </dl>
-        <h3>Intuitive layer (main text)</h3>
-        <ul>
-          <li>Short glossary definitions in plain language</li>
-        </ul>
-        <h3>Go-deeper layer</h3>
-        <ul>
-          <li>Formal definitions next to each glossary entry</li>
-          <li>Notation table (s = σ + it, ρ, π(x), ψ(x), Li(x), N(T), …)</li>
-        </ul>
-        <h3>Visualizations</h3>
-        <ul>
-          <li>None planned</li>
-        </ul>
-        <h3>Accuracy checks before publishing</h3>
-        <ul>
-          <li>Check every bibliographic detail (authors, editions, years)</li>
-          <li>Link to stable URLs; note licences for any zero data reused in visualizations</li>
-        </ul>
-      </aside>
+      <p>This page backs up the rest of the site. Look up a term in the <a href="#glossary">glossary</a>
+        or a symbol in the <a href="#notation">notation table</a>, find a book at the right level in the
+        <a href="#reading-list">reading list</a>, or check a claim: every statement on the site that isn't
+        proved where it is made links to an entry under <a href="#sources">Sources, by page</a>.</p>
 
     <section id="glossary">
       <h2>Glossary</h2>
-      <p class="todo">TODO: Glossary grows as pages are built; entries so far come from The Primes, Euler and the Zeta Function, A Detour into Complex Numbers, Extending Zeta Everywhere, The Zeros and the Critical Line, How the Zeros Control the Primes, The Story of the Problem, What We Know — and What We Don't, Why It Matters, and Wider Connections.</p>
+      <p>Every technical term used on the site, in plain language, with a link to the page that explains it.
+        Precise definitions of the main terms are in the "go deeper" section after the list.</p>
       <dl class="glossary">
         <dt id="analytic-continuation">Analytic continuation</dt>
         <dd>Extending a function given by a formula that only works in part of the plane (like \(1 + x + x^2 + \cdots\), which needs \(|x| &lt; 1\)) to a larger region, as a holomorphic function that agrees with the original where both are defined (here \(1/(1-x)\)). When it exists, it is unique. It does not make the divergent series add up. See <a href="continuation.html#a-simpler-example">Extending Zeta Everywhere</a>.</dd>
@@ -184,18 +158,148 @@
       </dl>
       <details class="go-deeper">
         <summary>Go deeper: Formal definitions</summary>
-        <p class="todo">TODO</p>
+        <p>Standard definitions, as in <a href="#src-edwards">Edwards</a> and <a href="#read-titchmarsh">Titchmarsh</a>.
+          Throughout, \(s = \sigma + it\) with \(\sigma, t\) real.</p>
+        <dl class="glossary">
+          <dt>Holomorphic function</dt>
+          <dd>\(f\), defined on an open set \(U \subseteq \mathbb{C}\), is holomorphic if
+            \(f'(z) = \lim_{h \to 0} \big(f(z+h) - f(z)\big)/h\) exists at every \(z \in U\), with \(h\) ranging over
+            complex numbers. Then \(f\) has a convergent power series around every point of \(U\).</dd>
+          <dt>Zero and pole of order \(m\)</dt>
+          <dd>\(f\) has a zero of order \(m \ge 1\) at \(z_0\) if \(f(z) = (z - z_0)^m g(z)\) near \(z_0\) with \(g\)
+            holomorphic and \(g(z_0) \ne 0\); a pole of order \(m\) if \(f(z) = g(z)/(z - z_0)^m\) with the same
+            conditions on \(g\). A zero of order 1 is <em>simple</em>.</dd>
+          <dt>Analytic continuation</dt>
+          <dd>If \(f\) is holomorphic on an open set \(U\), \(V \supseteq U\) is open and connected, and \(F\) is holomorphic on \(V\)
+            with \(F = f\) on \(U\), then \(F\) is the analytic continuation of \(f\) to \(V\). It is unique, by the identity
+            theorem: two holomorphic functions on a connected open set that agree on a non-empty open subset agree everywhere.</dd>
+          <dt>Zeta function</dt>
+          <dd>\(\zeta(s) = \sum_{n \ge 1} n^{-s}\) for \(\sigma &gt; 1\), where the series converges absolutely; the analytic
+            continuation of this function to \(\mathbb{C} \setminus \{1\}\). At \(s = 1\) it has a simple pole with residue 1.</dd>
+          <dt>Euler product</dt>
+          <dd>\(\zeta(s) = \prod_p (1 - p^{-s})^{-1}\) for \(\sigma &gt; 1\), the product over all primes converging absolutely.
+            Since a convergent product of non-zero factors is non-zero, \(\zeta(s) \ne 0\) for \(\sigma &gt; 1\).</dd>
+          <dt>Gamma function</dt>
+          <dd>\(\Gamma(s) = \int_0^\infty x^{s-1} e^{-x}\,dx\) for \(\sigma &gt; 0\), continued to \(\mathbb{C}\) by
+            \(\Gamma(s+1) = s\,\Gamma(s)\). It has simple poles at \(0, -1, -2, \ldots\) and no zeros.</dd>
+          <dt>Functional equation and \(\xi\)</dt>
+          <dd>With \(\xi(s) = \tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\), the function \(\xi\) is entire and
+            \(\xi(s) = \xi(1-s)\). Equivalently \(\zeta(s) = 2^s\pi^{s-1}\sin(\pi s/2)\,\Gamma(1-s)\,\zeta(1-s)\).</dd>
+          <dt>Trivial and non-trivial zeros; critical strip and line</dt>
+          <dd>The trivial zeros are \(s = -2, -4, -6, \ldots\) (all simple). Every other zero \(\rho = \beta + i\gamma\) of \(\zeta\)
+            satisfies \(0 &lt; \beta &lt; 1\) (the open critical strip; \(\zeta\) has no zeros with \(\beta = 0\) or \(\beta = 1\)).
+            The zeros of \(\xi\) are exactly these non-trivial zeros. The critical line is \(\sigma = \tfrac12\).</dd>
+          <dt>Riemann Hypothesis</dt>
+          <dd>If \(\zeta(\rho) = 0\) and \(0 &lt; \operatorname{Re}(\rho) &lt; 1\), then \(\operatorname{Re}(\rho) = \tfrac12\).
+            Equivalently: every zero of \(\xi\) has real part \(\tfrac12\).</dd>
+          <dt>Generalized Riemann Hypothesis (for Dirichlet \(L\)-functions)</dt>
+          <dd>For every Dirichlet character \(\chi\), every zero of \(L(s,\chi) = \sum_{n\ge1} \chi(n) n^{-s}\) (continued
+            analytically) with \(0 &lt; \sigma &lt; 1\) has \(\sigma = \tfrac12\).</dd>
+          <dt>Prime-counting functions</dt>
+          <dd>\(\pi(x) = \#\{p \le x\}\); \(\psi(x) = \sum_{p^k \le x} \ln p\); \(\Pi(x) = \sum_{p^k \le x} 1/k\). The subscript 0, as in
+            \(\psi_0(x)\), means the value at a jump is replaced by the average of the limits from the left and right.</dd>
+          <dt>Logarithmic integrals</dt>
+          <dd>\(\operatorname{Li}(x) = \int_2^x dt/\ln t\) and
+            \(\operatorname{li}(x) = \lim_{\varepsilon \to 0^+}\big(\int_0^{1-\varepsilon} + \int_{1+\varepsilon}^x\big)\,dt/\ln t\) for \(x &gt; 1\).</dd>
+          <dt>Möbius and Mertens functions</dt>
+          <dd>\(\mu(n) = (-1)^k\) if \(n\) is a product of \(k\) distinct primes (\(\mu(1) = 1\)), and \(\mu(n) = 0\) if \(p^2 \mid n\) for some prime \(p\).
+            \(M(x) = \sum_{n \le x} \mu(n)\). For \(\sigma &gt; 1\), \(\sum_n \mu(n) n^{-s} = 1/\zeta(s)\).</dd>
+          <dt>Counting zeros: \(N(T)\), \(S(T)\), \(N(\sigma, T)\)</dt>
+          <dd>\(N(T)\) is the number of zeros \(\rho\) with \(0 &lt; \operatorname{Im}\rho \le T\), counted with multiplicity. The
+            Riemann–von Mangoldt formula: \(N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi} - \frac{T}{2\pi} + \frac78 + S(T) + O(1/T)\), where
+            \(S(T) = \frac1\pi \arg\zeta(\tfrac12 + iT)\) (continued along the straight lines from 2 to \(2 + iT\) to \(\tfrac12 + iT\)) and \(S(T) = O(\ln T)\).
+            \(N(\sigma, T)\) counts only the zeros with \(\operatorname{Re}\rho \ge \sigma\).</dd>
+          <dt>Hardy's \(Z\), Riemann–Siegel \(\theta\), Gram points</dt>
+          <dd>\(\theta(t) = \arg\Gamma(\tfrac14 + \tfrac{it}{2}) - \tfrac{t}{2}\ln\pi\), the branch that is continuous in \(t\) with \(\theta(0) = 0\);
+            \(Z(t) = e^{i\theta(t)}\zeta(\tfrac12 + it)\), which is real for real \(t\). The Gram point \(g_n\) is the solution of
+            \(\theta(g_n) = n\pi\) with \(g_n \ge 7\) (for \(n \ge -1\)).</dd>
+          <dt>Pair correlation (Montgomery's conjecture)</dt>
+          <dd>For fixed \(0 &lt; \alpha &lt; \beta\), the number of pairs of zeros \(\tfrac12 + i\gamma, \tfrac12 + i\gamma'\) with
+            \(0 &lt; \gamma, \gamma' \le T\) and \(\alpha \le (\gamma - \gamma')\frac{\ln T}{2\pi} \le \beta\) is asymptotic to
+            \(N(T)\int_\alpha^\beta \big(1 - (\frac{\sin \pi u}{\pi u})^2\big)\,du\) as \(T \to \infty\).</dd>
+          <dt>Riemann Hypothesis for curves over finite fields</dt>
+          <dd>For a smooth projective curve of genus \(g\) over the field \(\mathbb{F}_q\) with \(q\) elements, the number \(N_m\) of its points over
+            \(\mathbb{F}_{q^m}\) satisfies \(|N_m - (q^m + 1)| \le 2g\,q^{m/2}\) (Weil). For an elliptic curve (\(g = 1\)) over \(\mathbb{F}_p\) this is
+            Hasse's bound \(|N_p - (p + 1)| \le 2\sqrt{p}\).</dd>
+        </dl>
       </details>
     </section>
 
     <section id="notation">
       <h2>Notation</h2>
-      <p class="todo">TODO: Symbols used across the site.</p>
+      <p>The symbols used across the site, always with the same meaning.</p>
+      <div class="table-scroll">
+        <table class="number-table text-table">
+          <caption>Symbols, in roughly the order they appear in the reading order</caption>
+          <thead>
+            <tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Defined on</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>\(p\)</td><td>a prime number</td><td><a href="primes.html">The Primes</a></td></tr>
+            <tr><td>\(\pi(x)\)</td><td>the number of primes \(\le x\) (not the circle constant \(\pi \approx 3.14159\))</td><td><a href="#prime-counting-function">glossary</a></td></tr>
+            <tr><td>\(\ln x\)</td><td>natural logarithm</td><td><a href="#natural-logarithm">glossary</a></td></tr>
+            <tr><td>\(\operatorname{Li}(x)\), \(\operatorname{li}(x)\)</td><td>logarithmic integral from 2, and from 0</td><td><a href="#logarithmic-integral">glossary</a></td></tr>
+            <tr><td>\(\zeta(s)\)</td><td>the Riemann zeta function</td><td><a href="#zeta-function">glossary</a></td></tr>
+            <tr><td>\(\textstyle\sum\), \(\textstyle\prod_p\)</td><td>sum; product over all primes \(p\)</td><td><a href="zeta.html">Euler and the Zeta Function</a></td></tr>
+            <tr><td>\(i\)</td><td>the imaginary unit, \(i^2 = -1\)</td><td><a href="#imaginary-unit">glossary</a></td></tr>
+            <tr><td>\(s = \sigma + it\)</td><td>the input of \(\zeta\): real part \(\sigma = \operatorname{Re}(s)\), imaginary part \(t = \operatorname{Im}(s)\)</td><td><a href="complex.html">A Detour into Complex Numbers</a></td></tr>
+            <tr><td>\(|z|\), \(\arg z\)</td><td>size (modulus) and angle (argument) of a complex number</td><td><a href="#modulus-and-argument">glossary</a></td></tr>
+            <tr><td>\(e^{i\theta}\)</td><td>\(\cos\theta + i\sin\theta\)</td><td><a href="#eulers-formula">glossary</a></td></tr>
+            <tr><td>\(\eta(s)\)</td><td>Dirichlet eta function</td><td><a href="#dirichlet-eta-function">glossary</a></td></tr>
+            <tr><td>\(\Gamma(s)\)</td><td>gamma function</td><td><a href="#gamma-function">glossary</a></td></tr>
+            <tr><td>\(\xi(s)\)</td><td>Riemann xi function</td><td><a href="#riemann-xi-function">glossary</a></td></tr>
+            <tr><td>\(\rho = \beta + i\gamma\)</td><td>a non-trivial zero of \(\zeta\); RH says \(\beta = \tfrac12\), so \(\rho = \tfrac12 + i\gamma\)</td><td><a href="#non-trivial-zero">glossary</a></td></tr>
+            <tr><td>\(Z(t)\), \(\theta(t)\)</td><td>Hardy's Z-function and the Riemann–Siegel theta function</td><td><a href="#hardy-z-function">glossary</a></td></tr>
+            <tr><td>\(g_n\)</td><td>the \(n\)th Gram point</td><td><a href="#gram-point">glossary</a></td></tr>
+            <tr><td>\(N(T)\)</td><td>number of non-trivial zeros with \(0 &lt; t \le T\)</td><td><a href="zeros.html#counting-and-checking">The Zeros and the Critical Line</a></td></tr>
+            <tr><td>\(S(T)\)</td><td>the fluctuating part of \(N(T)\)</td><td><a href="zeros.html#counting-and-checking">The Zeros and the Critical Line</a></td></tr>
+            <tr><td>\(N(\sigma, T)\)</td><td>number of zeros up to height \(T\) with real part \(\ge \sigma\)</td><td><a href="#zero-density-estimate">glossary</a></td></tr>
+            <tr><td>\(\psi(x)\), \(\psi_0(x)\)</td><td>Chebyshev's weighted prime count; \(\psi_0\) takes the midpoint at each jump</td><td><a href="#chebyshev-psi">glossary</a></td></tr>
+            <tr><td>\(\Pi(x)\)</td><td>Riemann's prime-power count: each \(p^k \le x\) counts \(1/k\)</td><td><a href="explicit-formula.html">How the Zeros Control the Primes</a></td></tr>
+            <tr><td>\(R(x)\)</td><td>Riemann's smooth approximation to \(\pi(x)\)</td><td><a href="#riemann-r-function">glossary</a></td></tr>
+            <tr><td>\(\mu(n)\), \(M(x)\)</td><td>Möbius function and its running total, the Mertens function</td><td><a href="#mertens-function">glossary</a></td></tr>
+            <tr><td>\(\sigma(n)\)</td><td>sum of the divisors of \(n\) (not the real part of \(s\); context tells them apart)</td><td><a href="#sum-of-divisors">glossary</a></td></tr>
+            <tr><td>\(\gamma \approx 0.5772\)</td><td>Euler's constant (in \(e^\gamma\)); elsewhere \(\gamma\) is the height of a zero</td><td><a href="#euler-mascheroni-constant">glossary</a></td></tr>
+            <tr><td>\(\chi\), \(L(s, \chi)\)</td><td>a Dirichlet character and its \(L\)-function</td><td><a href="#dirichlet-l-function">glossary</a></td></tr>
+            <tr><td>\(\mathbb{F}_q\)</td><td>the finite field with \(q\) elements</td><td><a href="#finite-field">glossary</a></td></tr>
+            <tr><td>\(O(g(x))\)</td><td>at most a fixed multiple of \(g(x)\) in size, for all large \(x\)</td><td><a href="explicit-formula.html#rh-as-a-statement-about-primes">How the Zeros Control the Primes</a></td></tr>
+            <tr><td>\(o(1)\)</td><td>a quantity that tends to 0</td><td>—</td></tr>
+            <tr><td>\(\varepsilon\)</td><td>an arbitrarily small positive number, as in \(x^{1/2 + \varepsilon}\)</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="reading-list">
       <h2>Reading list</h2>
-      <p class="todo">TODO: Popular (Derbyshire, du Sautoy, Sabbagh), intermediate (Mazur &amp; Stein), technical (Edwards, Titchmarsh).</p>
+      <p>A few books and articles at three levels. The popular books were all written around 2003; they describe the problem
+        as it stood then.</p>
+      <h3>For anyone</h3>
+      <ul class="sources">
+        <li id="read-derbyshire">J. Derbyshire, <cite>Prime Obsession: Bernhard Riemann and the Greatest Unsolved Problem in Mathematics</cite>,
+          Joseph Henry Press, Washington DC, 2003. Alternates chapters of history with chapters of mathematics, and goes further into the
+          mathematics than the other two.</li>
+        <li id="read-du-sautoy">M. du Sautoy, <cite>The Music of the Primes</cite>, Fourth Estate, London, 2003 (US edition, HarperCollins, 2003, with the subtitle
+          <cite>Searching to Solve the Greatest Mystery in Mathematics</cite>). A history of the problem and the people who worked on it.</li>
+        <li id="read-sabbagh">K. Sabbagh, <cite>Dr Riemann's Zeros</cite>, Atlantic Books, London, 2002; US edition <cite>The Riemann Hypothesis: The Greatest
+          Unsolved Problem in Mathematics</cite>, Farrar, Straus and Giroux, New York, 2003. Built around interviews with mathematicians.</li>
+      </ul>
+      <h3>With some mathematics</h3>
+      <ul class="sources">
+        <li id="read-mazur-stein">B. Mazur and W. Stein, <cite>Prime Numbers and the Riemann Hypothesis</cite>, Cambridge University Press, 2016.
+          A short book, with many pictures, that starts from counting primes and reaches the explicit formula; the closest in spirit to this site.</li>
+        <li id="read-conrey">J. B. Conrey, "The Riemann Hypothesis", <cite>Notices Amer. Math. Soc.</cite> 50, no. 3 (2003), 341–353. A survey of the
+          approaches and the evidence, written for mathematicians but not specialists.</li>
+        <li id="read-bombieri">E. Bombieri, "The Riemann Hypothesis", the Clay Mathematics Institute's official problem description; see
+          <a href="#primary-sources-and-data">Primary sources</a> below.</li>
+      </ul>
+      <h3>Technical</h3>
+      <ul class="sources">
+        <li id="read-edwards">H. M. Edwards, <cite>Riemann's Zeta Function</cite>, Academic Press, 1974; Dover reprint, 2001. Works through
+          Riemann's paper line by line, then the 19th- and 20th-century work that made it rigorous. Also cited <a href="#src-edwards">above</a>.</li>
+        <li id="read-titchmarsh">E. C. Titchmarsh, <cite>The Theory of the Riemann Zeta-Function</cite>, Clarendon Press, Oxford, 1951; 2nd edition, revised by
+          D. R. Heath-Brown, 1986. The standard reference for the analytic theory: zero-free regions, zeros on the line, mean values.</li>
+      </ul>
     </section>
 
     <section id="sources">
@@ -215,7 +319,7 @@
           Secondary sources: G. A. Hiary and J. Paasche, "The Legendre approximation and arithmetic bias", <a href="https://arxiv.org/abs/2208.02623">arXiv:2208.02623</a>;
           the history section of Wikipedia's <a href="https://en.wikipedia.org/wiki/Prime_number_theorem">Prime number theorem</a> (for the 1797/98 date).</li>
         <li id="src-pnt-1896">J. Hadamard, "Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques", <cite>Bull. Soc. Math. France</cite> 24 (1896), 199–220;
-          C.-J. de la Vallée Poussin, "Recherches analytiques sur la théorie des nombres premiers", <cite>Ann. Soc. Sci. Bruxelles</cite> 20 (1896).</li>
+          C.-J. de la Vallée Poussin, "Recherches analytiques sur la théorie des nombres premiers", <cite>Ann. Soc. Sci. Bruxelles</cite> 20 (1896), 183–256.</li>
         <li id="src-littlewood-1914">J. E. Littlewood, "Sur la distribution des nombres premiers", <cite>Comptes Rendus Acad. Sci. Paris</cite> 158 (1914), 1869–1872
           (\(\pi(x) - \operatorname{li}(x)\) changes sign infinitely often, with oscillations of size \(\sqrt{x}\,\ln\ln\ln x/\ln x\)).</li>
         <li id="src-bays-hudson-2000">C. Bays and R. H. Hudson, "A new bound for the smallest \(x\) with \(\pi(x) &gt; \operatorname{li}(x)\)", <cite>Math. Comp.</cite> 69, no. 231 (2000):
@@ -281,7 +385,7 @@
         <li id="src-gram-point">Gram points and the first failure of "Gram's law" at the 126th Gram point; the name is J. I. Hutchinson's ("On the roots of the Riemann zeta function", <cite>Trans. Amer. Math. Soc.</cite> 27 (1925), 49–60).
           Overview: Wikipedia, <a href="https://en.wikipedia.org/wiki/Gram_point">Gram point</a>. The first failure at index 126, and the 824 exceptions among the first 10,001 Gram points, were also found by this site's own computation (<code>tools/compute-zeros.mjs</code>).</li>
         <li id="src-turing-1953">A. M. Turing, "Some calculations of the Riemann zeta-function", <cite>Proc. London Math. Soc.</cite> (3) 3 (1953), 99–117.</li>
-        <li id="src-lehmer-1956">D. H. Lehmer, "On the roots of the Riemann zeta-function", <cite>Acta Math.</cite> 95 (1956), 291–298. The close pair is zeros no. 6709 and 6710 (\(t \approx 7005.0629\) and \(7005.1006\)); overview: Wikipedia, <a href="https://en.wikipedia.org/wiki/Lehmer_pair">Lehmer pair</a>.</li>
+        <li id="src-lehmer-1956">D. H. Lehmer, "On the roots of the Riemann zeta-function", <cite>Acta Math.</cite> 95 (1956), 291–298, and "Extended computation of the Riemann zeta-function", <cite>Mathematika</cite> 3 (1956), 102–108. The close pair is zeros no. 6709 and 6710 (\(t \approx 7005.0629\) and \(7005.1006\)); overview: Wikipedia, <a href="https://en.wikipedia.org/wiki/Lehmer_pair">Lehmer pair</a>.</li>
         <li id="src-platt-trudgian-2021">D. Platt and T. Trudgian, "The Riemann hypothesis is true up to \(3 \cdot 10^{12}\)", <cite>Bull. London Math. Soc.</cite> 53 (2021), 792–797; preprint <a href="https://arxiv.org/abs/2004.09765">arXiv:2004.09765</a>
           (rigorous, with interval arithmetic: the first 12,363,153,437,138 zeros, all simple and on the critical line).</li>
         <li id="src-lmfdb">The LMFDB Collaboration, <cite>The L-functions and Modular Forms Database</cite>, zeros of \(\zeta(s)\):
@@ -301,7 +405,8 @@
         <li id="src-mactutor-riemann">J. J. O'Connor and E. F. Robertson, "Georg Friedrich Bernhard Riemann", MacTutor History of Mathematics:
           <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Riemann/">mathshistory.st-andrews.ac.uk/Biographies/Riemann</a> (read 2026-11-26). Dates of birth and death (1826–1866), doctorate under Gauss (1851), appointment to Dirichlet's chair and election as a corresponding member of the Berlin Academy (both 1859), death from tuberculosis at Selasca on Lake Maggiore.
           D. R. Wilkins's page <a href="https://www.maths.tcd.ie/pub/HistMath/People/Riemann/">maths.tcd.ie/pub/HistMath/People/Riemann</a> has a short life and links to the translation.</li>
-        <li id="src-dirichlet-1837">P. G. L. Dirichlet, "Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält", <cite>Abhandlungen der Königlich Preussischen Akademie der Wissenschaften</cite> (1837), 45–81 (page range from memory; recheck in step 16).</li>
+        <li id="src-dirichlet-1837">P. G. L. Dirichlet, "Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält", <cite>Abhandlungen der Königlich Preussischen Akademie der Wissenschaften</cite> (1837), 45–81 (read to the Academy 27 July 1837); reprinted in Dirichlet's <cite>Werke</cite>, vol. 1, 313–342.
+          English translation by R. Stephan: <a href="https://arxiv.org/abs/0808.1408">arXiv:0808.1408</a>.</li>
         <li id="src-hilbert-1900">D. Hilbert, "Mathematische Probleme", lecture at the International Congress of Mathematicians, Paris, 1900; English translation by M. W. Newson, "Mathematical problems", <cite>Bull. Amer. Math. Soc.</cite> 8 (1902), 437–479. Problem 8, "Problems of prime numbers", includes the Riemann Hypothesis and Goldbach's conjecture.</li>
         <li id="src-booker-2006">A. R. Booker, "Turing and the Riemann hypothesis", <cite>Notices Amer. Math. Soc.</cite> 53, no. 10 (2006), 1208–1211 (the 1939 machine and Royal Society grant, the 1950 Manchester computation, Turing's method). See also B. Casselman, "Blueprint for a Turing machine", same issue, 1186–1189.</li>
         <li id="src-riemann-nachlass">Niedersächsische Staats- und Universitätsbibliothek Göttingen, description of Riemann's Nachlass:
@@ -319,10 +424,10 @@
         <li id="src-clay-rules">Clay Mathematics Institute, rules for the Millennium Prize Problems (publication in a qualifying outlet, at least two years since publication, and general acceptance):
           <a href="https://www.claymath.org/millennium-problems/rules/">claymath.org/millennium-problems/rules</a> (read 2026-11-26).</li>
         <li id="src-verification-table">Table of numerical verifications: Wikipedia, <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis#Numerical_calculations">Riemann hypothesis, Numerical calculations</a> (read 2026-11-26), with the original papers for Gram 1903, Hutchinson 1925, Turing 1953, Lehmer 1956 and Platt–Trudgian 2021 listed under The Zeros and the Critical Line. The chart's data, with a source for every entry, is in <code>data/verification-history.json</code>.</li>
-        <li id="src-proportion">Proportion of zeros on the critical line: A. Selberg, "On the zeros of Riemann's zeta-function", <cite>Skr. Norske Vid.-Akad. Oslo</cite> (1942);
-          N. Levinson, "More than one third of zeros of Riemann's zeta-function are on σ = 1/2", <cite>Adv. Math.</cite> 13 (1974);
-          J. B. Conrey, "More than two fifths of the zeros of the Riemann zeta function are on the critical line", <cite>J. reine angew. Math.</cite> 399 (1989);
-          K. Pratt, N. Robles, A. Zaharescu and D. Zeindler, "More than five-twelfths of the zeros of ζ are on the critical line", <cite>Res. Math. Sci.</cite> 7 (2020).
+        <li id="src-proportion">Proportion of zeros on the critical line: A. Selberg, "On the zeros of Riemann's zeta-function", <cite>Skr. Norske Vid.-Akad. Oslo I</cite>, no. 10 (1942), 59 pp.;
+          N. Levinson, "More than one third of zeros of Riemann's zeta-function are on σ = 1/2", <cite>Adv. Math.</cite> 13 (1974), 383–436;
+          J. B. Conrey, "More than two fifths of the zeros of the Riemann zeta function are on the critical line", <cite>J. reine angew. Math.</cite> 399 (1989), 1–26;
+          K. Pratt, N. Robles, A. Zaharescu and D. Zeindler, "More than five-twelfths of the zeros of ζ are on the critical line", <cite>Res. Math. Sci.</cite> 7 (2020), article 2.
           Overview of the sequence: Wikipedia, <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Riemann hypothesis</a>, "Zeros on the critical line".</li>
         <li id="src-alpoge-furman-2026">L. Alpöge and R. Furman, "More than two thirds of the zeta zeros are simple and on the critical line", preprint, <a href="https://arxiv.org/abs/2608.13637">arXiv:2608.13637</a> (v1 13 August 2026, v2 19 August 2026), with a Lean 4 formalization; 0.6725 with the Montgomery–Taylor refinement.</li>
         <li id="src-zero-free-mty">M. J. Mossinghoff, T. S. Trudgian and A. Yang, "Explicit zero-free regions for the Riemann zeta-function", <cite>Research in Number Theory</cite>, <a href="https://doi.org/10.1007/s40993-023-00498-y">doi:10.1007/s40993-023-00498-y</a>; <a href="https://arxiv.org/abs/2212.06867">arXiv:2212.06867</a>
@@ -339,8 +444,8 @@
         <li id="src-cramer-1920">H. Cramér, "Some theorems concerning prime numbers", <cite>Arkiv för Mat., Astr. och Fys.</cite> 15 (1920), no. 5 (under RH, \(p_{n+1} - p_n = O(\sqrt{p_n}\ln p_n)\)). Citation and context (Cramér's 1936 random model, his conjecture, Maier's theorem) from Wikipedia, <a href="https://en.wikipedia.org/wiki/Prime_gap">Prime gap</a> and <a href="https://en.wikipedia.org/wiki/Cram%C3%A9r%27s_conjecture">Cramér's conjecture</a> (read 2026-11-26); the volume details are not checked against the original.</li>
         <li id="src-baker-harman-pintz">R. C. Baker, G. Harman and J. Pintz, "The difference between consecutive primes, II", <cite>Proc. London Math. Soc.</cite> (3) 83 (2001), 532–562 (a prime in \([x, x + x^{0.525}]\) for all large \(x\)).</li>
         <li id="src-legendre-conjecture">Legendre's conjecture, and why RH's gap bound falls just short of it: Wikipedia, <a href="https://en.wikipedia.org/wiki/Legendre%27s_conjecture">Legendre's conjecture</a>.</li>
-        <li id="src-littlewood-1912">J. E. Littlewood, "Quelques conséquences de l'hypothèse que la fonction ζ(s) n'a pas de zéros dans le demi-plan Re(s) &gt; 1/2", <cite>Comptes Rendus Acad. Sci. Paris</cite> 154 (1912), 263–266: RH ⇔ \(M(x) = O(x^{1/2+\varepsilon})\) (title and pages from memory; recheck in step 16). Overview: Wikipedia, <a href="https://en.wikipedia.org/wiki/Mertens_function">Mertens function</a> (read 2026-11-26).</li>
-        <li id="src-mertens-1897">F. Mertens, "Über eine zahlentheoretische Function", <cite>Sitzungsberichte Akad. Wiss. Wien</cite> IIa 106 (1897), 761–830 (pages from memory; recheck in step 16). Overview and later history: Wikipedia, <a href="https://en.wikipedia.org/wiki/Mertens_conjecture">Mertens conjecture</a>. The disproof is listed under What We Know — and What We Don't (Odlyzko and te Riele 1985). The values of \(M(x)\) on the page were computed by this site (<code>js/math/primes.js</code>, tested).</li>
+        <li id="src-littlewood-1912">J. E. Littlewood, "Quelques conséquences de l'hypothèse que la fonction ζ(s) n'a pas de zéros dans le demi-plan Re(s) &gt; 1/2", <cite>Comptes Rendus Acad. Sci. Paris</cite> 154 (1912), 263–266: RH ⇔ \(M(x) = O(x^{1/2+\varepsilon})\) (note of 29 January 1912). Overview: Wikipedia, <a href="https://en.wikipedia.org/wiki/Mertens_function">Mertens function</a> (read 2026-11-26).</li>
+        <li id="src-mertens-1897">F. Mertens, "Über eine zahlentheoretische Function", <cite>Sitzungsberichte Akad. Wiss. Wien</cite> IIa 106 (1897), 761–830 (presented 11 November 1897; Mertens checked \(|M(x)| &lt; \sqrt{x}\) up to 10,000). Overview and later history: Wikipedia, <a href="https://en.wikipedia.org/wiki/Mertens_conjecture">Mertens conjecture</a>. The disproof is listed under What We Know — and What We Don't (Odlyzko and te Riele 1985). The values of \(M(x)\) on the page were computed by this site (<code>js/math/primes.js</code>, tested).</li>
         <li id="src-gronwall-1913">T. H. Gronwall, "Some asymptotic expressions in the theory of numbers", <cite>Trans. Amer. Math. Soc.</cite> 14 (1913), 113–122 (\(\limsup \sigma(n)/(n\ln\ln n) = e^\gamma\)).</li>
         <li id="src-robin-1984">G. Robin, "Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann", <cite>J. Math. Pures Appl.</cite> (9) 63 (1984), 187–213 (RH ⇔ \(\sigma(n) &lt; e^\gamma n\ln\ln n\) for all \(n &gt; 5040\); infinitely many failures if RH is false; the unconditional bound with 0.6483). The list of the 26 failures from 3 to 5040, and the closest approach above 5040 up to \(10^6\), were computed by this site and are checked in <code>tests/why-it-matters.test.mjs</code>.</li>
         <li id="src-lagarias-2002">J. C. Lagarias, "An elementary problem equivalent to the Riemann hypothesis", <cite>Amer. Math. Monthly</cite> 109 (2002), 534–543; <a href="https://arxiv.org/abs/math/0008177">arXiv:math/0008177</a>.</li>
@@ -364,7 +469,8 @@
           <a href="https://empslocal.ex.ac.uk/people/staff/mrwatkin/zeta/dyson.htm">empslocal.ex.ac.uk/people/staff/mrwatkin/zeta/dyson.htm</a> (read 2026-11-26).</li>
         <li id="src-wigner-1955">E. P. Wigner, "Characteristic vectors of bordered matrices with infinite dimensions", <cite>Annals of Math.</cite> 62 (1955), 548–564 (random matrices as models of nuclear energy levels).</li>
         <li id="src-dyson-1962">F. J. Dyson, "Statistical theory of the energy levels of complex systems. I", <cite>J. Math. Phys.</cite> 3 (1962), 140–156 (the orthogonal, unitary and symplectic ensembles).</li>
-        <li id="src-odlyzko-1987">A. M. Odlyzko, "On the distribution of spacings between zeros of the zeta function", <cite>Math. Comp.</cite> 48 (1987), 273–308: the first \(10^5\) zeros and zeros near the \(10^{12}\)th; agreement with GUE that improves with height. (The height \(10^{12}\) is from memory; recheck against the paper in step 16.)</li>
+        <li id="src-odlyzko-1987">A. M. Odlyzko, "On the distribution of spacings between zeros of the zeta function", <cite>Math. Comp.</cite> 48 (1987), 273–308: the first \(10^5\) zeros and zeros number \(10^{12} + 1\) to \(10^{12} + 10^5\); agreement with GUE that improves with height.
+          <a href="https://www.ams.org/journals/mcom/1987-48-177/S0025-5718-1987-0866115-0">ams.org/journals/mcom/1987-48-177/S0025-5718-1987-0866115-0</a>.</li>
         <li id="src-odlyzko-1989">A. M. Odlyzko, "The \(10^{20}\)-th zero of the Riemann zeta function and 70 million of its neighbors", AT&amp;T Bell Laboratories preprint, 1989. Odlyzko's papers: <a href="https://www-users.cse.umn.edu/~odlyzko/">www-users.cse.umn.edu/~odlyzko</a>.</li>
         <li id="src-bblm-2006">E. Bogomolny, O. Bohigas, P. Leboeuf and A. G. Monastra, "On the spacing distribution of the Riemann zeros: corrections to the asymptotic result", <cite>J. Phys. A</cite> 39 (2006), 10743–10754; <a href="https://arxiv.org/abs/math/0602270">arXiv:math/0602270</a> (deviations at finite height match random matrices of a small effective size).
           The statistics quoted on the page (0.96% of gaps below 0.25 among the first 10,000 zeros, etc.) were computed by this site from <code>data/zeros.json</code> and are checked in <code>tests/connections.test.mjs</code>.</li>
@@ -384,13 +490,44 @@
 
     <section id="primary-sources-and-data">
       <h2>Primary sources and data</h2>
-      <p class="todo">TODO: Riemann 1859 translation; Clay/Bombieri problem statement; LMFDB and Odlyzko zero tables.</p>
+      <h3>The problem itself</h3>
+      <ul class="sources">
+        <li id="primary-riemann-1859">B. Riemann, "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse" (1859): the short paper in which the
+          hypothesis appears. D. R. Wilkins's edition has the German text and an English translation:
+          <a href="https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Zeta/">maths.tcd.ie/pub/HistMath/People/Riemann/Zeta</a>.
+          A reading of it, section by section: <a href="#read-edwards">Edwards</a>, ch. 1.</li>
+        <li id="primary-hilbert-1900">D. Hilbert's 1900 problems, number 8: see <a href="#src-hilbert-1900">[Hilbert 1900]</a>.</li>
+        <li id="primary-clay">E. Bombieri, "The Riemann Hypothesis", the official problem description for the Clay Millennium Prize:
+          <a href="https://www.claymath.org/millennium/riemann-hypothesis/">claymath.org/millennium/riemann-hypothesis</a>. It is also a chapter of
+          J. Carlson, A. Jaffe and A. Wiles (eds.), <cite>The Millennium Prize Problems</cite>, Clay Mathematics Institute and American Mathematical Society, 2006,
+          free from Clay: <a href="https://www.claymath.org/library/monographs/MPPc.pdf">claymath.org/library/monographs/MPPc.pdf</a>.
+          The prize rules: <a href="#src-clay-rules">[Clay rules]</a>.</li>
+      </ul>
+      <h3>Tables of zeros</h3>
+      <ul class="sources">
+        <li id="data-lmfdb">The LMFDB holds about \(10^{11}\) zeros of \(\zeta\), computed by D. Platt with rigorous error bounds:
+          <a href="https://www.lmfdb.org/zeros/zeta/">lmfdb.org/zeros/zeta</a>. Its auxiliary datasets, which include a table of the first \(10^{11}\)
+          zeros from the ZetaGrid project, are licensed CC BY-SA (<a href="https://www.lmfdb.org/datasets/">lmfdb.org/datasets</a>, read 2026-11-26).</li>
+        <li id="data-odlyzko">A. M. Odlyzko's tables: the first 100,000 and the first 2,001,052 zeros, and blocks of zeros near the \(10^{12}\)th, \(10^{21}\)st and \(10^{22}\)nd:
+          <a href="https://www-users.cse.umn.edu/~odlyzko/zeta_tables/">www-users.cse.umn.edu/~odlyzko/zeta_tables</a>.</li>
+      </ul>
+      <h3>This site's own data</h3>
+      <p>The site does not copy anyone else's zero data, so no outside licence applies to it.</p>
+      <ul class="sources">
+        <li id="data-zeros-json"><a href="data/zeros.json"><code>data/zeros.json</code></a>: the first 10,000 non-trivial zeros, computed by this site's
+          own code (<code>tools/compute-zeros.mjs</code>, using Gram points and Rosser's rule, in double precision) and compared with the LMFDB
+          (<a href="#src-lmfdb">[LMFDB]</a>). It is a computation, not a rigorous verification. Every figure that shows individual zeros uses it.</li>
+        <li id="data-verification-history"><a href="data/verification-history.json"><code>data/verification-history.json</code></a>: the dates and counts in the
+          "How far we've checked" chart, each entry with its source (<a href="#src-verification-table">[verification table]</a>).</li>
+        <li id="data-computed">All other numbers that the pages compute (prime counts, \(M(x)\), Robin's ratio, point counts on curves, spacing statistics) come from
+          the tested code in <code>js/math/</code>; the source entries above say which test checks each one.</li>
+      </ul>
     </section>
     </article>
 
     <nav class="pager" aria-label="Previous and next page">
       <a class="prev" href="connections.html">← Wider Connections</a>
-      <span></span>
+      <a class="next" href="index.html">Back to the start: The Riemann Hypothesis →</a>
     </nav>
   </main>
 

@@ -168,6 +168,29 @@ test("a tab character in page text is reported", () => {
   assert.ok(hasError(r, PAGE, "tab character"), r.errors.join("\n"));
 });
 
+test("a pager link out of reading order is reported", () => {
+  const r = checkMutated((d) => edit(d, "zeta.html", (h) => h.replace('class="next" href="complex.html"', 'class="next" href="zeros.html"')));
+  assert.ok(hasError(r, "zeta.html", 'pager "next" is zeros.html, expected complex.html'), r.errors.join("\n"));
+});
+
+test("a glossary term that no other page links to is reported", () => {
+  const r = checkMutated((d) =>
+    edit(d, "resources.html", (h) => h.replace('<dl class="glossary">', '<dl class="glossary">\n<dt id="unused-term">Unused</dt><dd>x</dd>')),
+  );
+  assert.ok(hasError(r, "resources.html", 'glossary term "unused-term" is not linked'), r.errors.join("\n"));
+});
+
+test("a link to a glossary term that doesn't exist is reported", () => {
+  const r = checkMutated((d) => edit(d, PAGE, append('<a href="resources.html#no-such-term">x</a>')));
+  assert.ok(hasError(r, PAGE, "unknown glossary term: resources.html#no-such-term"), r.errors.join("\n"));
+});
+
+test("terms in the formal-definitions list (no ids) aren't treated as glossary anchors", async () => {
+  const { glossaryTerms } = await import("../tools/check-site.mjs");
+  const html = '<dl class="glossary"><dt id="a">A</dt><dt id="b">B</dt></dl><details><dl class="glossary"><dt>Formal</dt></dl></details>';
+  assert.deepEqual(glossaryTerms(html), ["a", "b"]);
+});
+
 test("correct LaTeX and ordinary prose are not flagged", () => {
   const ok = String.raw`<p>\(\operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t} \to \infty\), an approximation; infinitely many.</p>`;
   const r = checkMutated((d) => edit(d, PAGE, append(ok)));

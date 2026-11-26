@@ -60,6 +60,18 @@ async function checkPage(cdp, base, page) {
       d.open = false;
       return !!ok;
     })`);
+    // Overflow again with every go-deeper open: closed <details> content isn't laid out, so long
+    // formulas inside one would otherwise never be measured.
+    const overflowOpen = await tab.evaluate(`(() => {
+      const ds = [...document.querySelectorAll("details.go-deeper")];
+      ds.forEach((d) => (d.open = true));
+      const o = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      const wide = [...document.querySelectorAll("details.go-deeper *")]
+        .filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && !el.closest(".table-scroll, .katex-display"))
+        .slice(0, 3).map((el) => (el.textContent || el.tagName).trim().slice(0, 60));
+      ds.forEach((d) => (d.open = false));
+      return { o, wide };
+    })()`);
     await sleep(200);
 
     record(`${label}: no console errors / failed loads`, tab.problems.length === 0, tab.problems.join("; "));
@@ -67,6 +79,8 @@ async function checkPage(cdp, base, page) {
     record(`${label}: no KaTeX errors in page`, katexErrors === 0, `${katexErrors} .katex-error element(s)`);
     record(`${label}: all page math rendered (no raw \\( \\[ left)`, rawMath.length === 0, `unrendered: ${rawMath.join(" | ")}`);
     record(`${label}: no horizontal scroll`, overflow <= 0, `page is ${overflow}px wider than the viewport`);
+    record(`${label}: no horizontal scroll with every go-deeper open`, overflowOpen.o <= 0,
+      `page is ${overflowOpen.o}px wider than the viewport; wide: ${overflowOpen.wide.join(" | ")}`);
     if (width === 1280) {
       record(`${page}: every go-deeper opens (${details.length})`, details.every(Boolean), `${details.filter((d) => !d).length} failed`);
     }

@@ -69,6 +69,14 @@ function existsExactCase(root, target) {
   return true;
 }
 
+const GLOSSARY_PAGE = "resources.html";
+
+/** Ids of the glossary terms: <dt id="…"> inside the first <dl class="glossary"> (the formal-definitions list has no ids). */
+export function glossaryTerms(html) {
+  const dl = html.match(/<dl\b[^>]*class\s*=\s*["'][^"']*\bglossary\b[^"']*["'][^>]*>([\s\S]*?)<\/dl>/i);
+  return dl ? [...dl[1].matchAll(/<dt\b[^>]*\bid\s*=\s*(["'])([\s\S]*?)\1/gi)].map((m) => m[2]) : [];
+}
+
 export function readRegistry(root) {
   const p = join(root, "OUTLINE.md");
   if (!existsSync(p)) return null;
@@ -223,6 +231,47 @@ export function checkSite(rootArg) {
 
   for (const { file } of pages) {
     if (refNav !== null && !navHrefs.includes(file)) err(file, "page is not linked from the site nav");
+  }
+
+  // ---------- pager: prev/next follow the nav order, so the site reads straight through ----------
+  // The first page has no "prev"; the last page's "next" goes back to the first.
+  for (const { file } of pages) {
+    const i = navHrefs.indexOf(file);
+    if (i < 0) continue;
+    const pager = load(join(root, file)).match(/<nav\b[^>]*class\s*=\s*["']pager["'][^>]*>[\s\S]*?<\/nav>/i);
+    if (!pager) {
+      err(file, 'missing pager (<nav class="pager">)');
+      continue;
+    }
+    const hrefOf = (cls) => {
+      const a = [...pager[0].matchAll(/<a\b[^>]*>/gi)].map((m) => parseAttrs(m[0])).find((x) => (x.class ?? "").split(/\s+/).includes(cls));
+      return a?.href ?? null;
+    };
+    const wantPrev = i > 0 ? navHrefs[i - 1] : null;
+    const wantNext = navHrefs[(i + 1) % navHrefs.length];
+    if (hrefOf("prev") !== wantPrev) err(file, `pager "prev" is ${hrefOf("prev") ?? "missing"}, expected ${wantPrev ?? "none"}`);
+    if (hrefOf("next") !== wantNext) err(file, `pager "next" is ${hrefOf("next") ?? "missing"}, expected ${wantNext}`);
+  }
+
+  // ---------- glossary: every term is used, every link into it resolves ----------
+  const glossaryFile = join(root, GLOSSARY_PAGE);
+  if (existsSync(glossaryFile)) {
+    const terms = glossaryTerms(load(glossaryFile));
+    if (!terms.length) err(GLOSSARY_PAGE, '<dl class="glossary"> with <dt id="…"> terms not found');
+    const allIds = new Set(idsIn(load(glossaryFile)));
+    const linked = new Set();
+    for (const abs of pageFiles) {
+      const file = rel(abs);
+      if (file === GLOSSARY_PAGE) continue;
+      for (const { attrs } of refTags(load(abs))) {
+        const m = (attrs.href ?? "").match(/^resources\.html#(.+)$/);
+        if (!m) continue;
+        const id = decodeURIComponent(m[1]);
+        if (terms.includes(id)) linked.add(id);
+        else if (!allIds.has(id)) err(file, `link to unknown glossary term: resources.html#${id}`);
+      }
+    }
+    for (const id of terms) if (!linked.has(id)) err(GLOSSARY_PAGE, `glossary term "${id}" is not linked from any other page`);
   }
 
   return { errors, pages };

@@ -65,7 +65,7 @@ closes it out.
 | 13 | `connections.html` (+ `zero-spacing`) | 4, 9 | Done |
 | 14 | `history.html` (reuses `verification-history`) | 11 | Done |
 | 15 | `index.html` (reuses `critical-strip`) | 5–14 | Done |
-| 16 | `resources.html` finalised + full-site review | all | |
+| 16 | `resources.html` finalised + full-site review | all | Done locally; deploy check open |
 
 `resources.html` is also edited in every content step (5–15): each one adds its sources and
 glossary terms there.
@@ -782,6 +782,49 @@ all pass; 11 finished, 1 pending (resources).
 - Deploy to a static host (e.g. GitHub Pages) and repeat the console check there, to catch any
   path or case-sensitivity issues that the local server on Windows hides.
 
+**Done locally 2026-11-26; the deploy check is still open.** Results: 166 Node tests, 274 browser checks and
+check-site all pass, with 12 finished and 0 pending.
+- **resources.html:**
+  - Brief removed and a short intro added.
+  - Glossary go-deeper: formal definitions (holomorphic, zero/pole order, continuation, ζ, Euler product,
+    Γ, ξ and the functional equation, the zeros, RH, GRH, π/ψ/Π, li/Li, μ/M, N(T)/S(T)/N(σ,T) with
+    Riemann–von Mangoldt, θ/Z/Gram points, pair correlation, and RH for curves).
+  - Notation table (`.number-table.text-table`, left-aligned). The asymptotic "∼" was left out because
+    no page uses it in that sense; evidence.html's \(n \sim N\) means a dyadic range.
+  - Reading list at three levels.
+  - Primary sources and data: Riemann 1859 (Wilkins), Hilbert, the Clay/Bombieri description and the
+    2006 book PDF, LMFDB, Odlyzko's tables, and the site's own data files.
+- **Rechecked the citations that steps 13–14 marked "from memory":**
+  - Dirichlet 1837: pp. 45–81, confirmed (MathWorld, the Werke contents, arXiv:0808.1408).
+    Wikisource says 45–71, which is the odd one out.
+  - Littlewood, CR 154 (1912), 263–266: confirmed, note of 29 Jan 1912.
+  - Mertens, Sitzungsber. Wien IIa 106 (1897), 761–830: confirmed.
+  - Odlyzko 1987: zeros \(10^{12}+1\) to \(10^{12}+10^5\), confirmed from the AMS abstract.
+- **Rechecked the citations that steps 5–11 marked "from memory"** (2026-11-26, Crossref metadata,
+  with Wikipedia's RH reference list where Crossref has no record):
+  - Confirmed as printed: Hadamard 1896, von Koch 1901, Ayoub 1974, Hardy 1914, Siegel 1932,
+    von Mangoldt 1895 and 1905, Gram 1903, Hutchinson 1925, Turing 1953, Lehmer 1956 (Acta 95).
+  - Filled in: de la Vallée Poussin pp. 183–256, Selberg no. 10 (59 pp.), Levinson 383–436, Conrey 1–26,
+    PRZZ article 2, and Lehmer's sequel (Mathematika 3 (1956), 102–108; also in `data/verification-history.json`).
+  - **Still not checked against the original papers:** the zero counts in the verification table
+    (Lehmer, Meller, Lehman, Rosser–Yohe–Schoenfeld, Brent, van de Lune et al.). The AMS/Wiley/Springer
+    abstract pages couldn't be fetched. The page and the data file already credit these counts to
+    Wikipedia's table, so nothing claims more than that.
+- **Licences:** the site redistributes no outside zero data. `data/zeros.json` is self-computed and only
+  compared with LMFDB. LMFDB auxiliary datasets are CC BY-SA; the page says so.
+- **check-site, new checks (with tests):**
+  - Every glossary term (`<dt id>` in the first `dl.glossary`) is linked from some other page.
+  - Every `resources.html#…` link names an existing id.
+  - Each pager's prev/next follows the nav order, and the last page's "next" goes back to index.html.
+    This is the click-through check, done statically. resources.html got "Back to the start →".
+- **browser-check:** the 375 px and 1280 px overflow is now also measured with every go-deeper open.
+  Before this, content inside closed `<details>` was never measured. All pages pass.
+- **screenshot.mjs:** new `--open` flag.
+- **Looked at:** the new resources sections at 375 px, light and dark. Every other page passes the
+  automated 375 px, dark-mode and console checks, and each was looked at in its own step.
+- **Open: deploy check.** The repo has no remote and no `gh` CLI. To finish, push to a static host,
+  then run the console check against the deployed URL.
+
 ## Shared conventions
 
 - **Math rendering:** KaTeX 0.16.11 via jsDelivr with auto-render; inline `\( … \)`, display `\[ … \]`.
@@ -1240,5 +1283,10 @@ all pass; 11 finished, 1 pending (resources).
 - **Primary sources and data** — Riemann 1859 translation; Clay/Bombieri problem statement; LMFDB and Odlyzko zero tables.
 
 **Accuracy checks**
-- [ ] Check every bibliographic detail (authors, editions, years)
-- [ ] Link to stable URLs; note licences for any zero data reused in visualizations
+- [x] Check every bibliographic detail (authors, editions, years). Each page's entries were checked in
+  its own step. Step 16 checked the reading list and every citation flagged "from memory" (zero counts in the
+  verification table excepted; they are credited to Wikipedia). Two entries
+  still say on the page that they weren't checked against the original: Cramér's volume details, and
+  the E352 text (via Ayoub).
+- [x] Link to stable URLs; note licences for any zero data reused in visualizations. No outside zero data
+  is reused, and LMFDB's CC BY-SA is noted.

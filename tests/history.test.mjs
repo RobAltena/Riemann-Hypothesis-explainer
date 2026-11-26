@@ -29,7 +29,8 @@ const EVENTS = [
   ["Conrey", /Conrey[^.\d]{0,40}?\b(19\d\d)\b|(19\d\d) Conrey/g, ["1989"]],
   ["Montgomery–Dyson", /(19\d\d)\b[^.]{0,20}Montgomery and Dyson|In April (19\d\d) Montgomery/g, ["1972"]],
   ["Mertens conjecture disproof", /disproved in (19\d\d)|in (19\d\d) Andrew Odlyzko/g, ["1985"]],
-  ["Clay prize", /Clay[^.]{0,80}?\b(20\d\d)\b|Millennium Prize Problems \((20\d\d)\)/g, ["2000", "2010"]],
+  // 2006: publication year of the Clay/AMS book of official problem descriptions (resources.html).
+  ["Clay prize", /Clay[^.]{0,80}?\b(20\d\d)\b|Millennium Prize Problems \((20\d\d)\)/g, ["2000", "2006", "2010"]],
   ["Dirichlet's theorem", /Dirichlet[^.]{0,80}?\b(18\d\d)\b/g, ["1837", "1855", "1859"]],
 ];
 

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/katex-init.js"></script>
   <script type="module" src="js/site.js"></script>
 </head>
 <body>
@@ -38,80 +39,179 @@
       <h1>Euler and the Zeta Function</h1>
       <p class="lede">How can a sum over all whole numbers know anything about primes?</p>
 
-      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
-           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
-      <aside class="page-brief">
-        <h2>Page brief <span>(placeholder)</span></h2>
-        <h3>What this page explains</h3>
-        <p>Infinite sums that converge or diverge (harmonic series vs. Σ 1/n²); Euler's solution of the Basel problem (π²/6); the zeta function ζ(s) = Σ 1/n^s for real s &gt; 1; and Euler's product formula, which rewrites that sum as a product over primes.</p>
-        <h3>Why it's here</h3>
-        <p>The Euler product is the bridge of the whole subject: it is the reason a function defined by a sum over all integers encodes the primes. Without this page, 'zeros of zeta' and 'distribution of primes' look unrelated.</p>
-        <dl>
-          <dt>Builds on</dt><dd><a href="primes.html">The Primes</a></dd>
-          <dt>Leads to</dt><dd><a href="complex.html">A Detour into Complex Numbers</a></dd>
-        </dl>
-        <h3>Intuitive layer (main text)</h3>
-        <ul>
-          <li>Adding ever-smaller pieces can stay finite or not</li>
-          <li>1 + 1/4 + 1/9 + … = π²/6 — a surprise link between primes-free arithmetic and circles</li>
-          <li>The product over primes 'unpacks' into the sum because of unique factorisation</li>
-        </ul>
-        <h3>Go-deeper layer</h3>
-        <ul>
-          <li>Proof that the harmonic series diverges</li>
-          <li>Derivation of the Euler product from unique factorisation</li>
-          <li>Euler's proof that Σ 1/p diverges (a stronger 'infinitely many primes')</li>
-          <li>ζ(2k) via Bernoulli numbers</li>
-        </ul>
-        <h3>Visualizations</h3>
-        <ul>
-          <li>Partial sums of Σ 1/n^s (visualizations/partial-sums.js)</li>
-          <li>Sum vs. Euler product (visualizations/euler-product.js)</li>
-        </ul>
-        <h3>Accuracy checks before publishing</h3>
-        <ul>
-          <li>Basel: Euler announced 1734/35, rigorous follow-ups later — date carefully</li>
-          <li>Euler product usually dated 1737 (published 1744) — check which date to quote</li>
-          <li>Euler worked with real s only; complex s is Riemann's step — don't blur this</li>
-        </ul>
-      </aside>
+      <p>On <a href="primes.html">the previous page</a> the primes looked irregular up close and smooth from
+        far away. To get a grip on them, mathematicians use a tool that at first seems to have nothing to do
+        with primes: an infinite sum over <em>all</em> the whole numbers. This page builds that sum, the
+        zeta function, and then shows Leonhard Euler's discovery that it secretly encodes every prime.</p>
 
     <section id="sums-that-settle-sums-that-don-t">
       <h2>Sums that settle, sums that don't</h2>
-      <p class="todo">TODO: Harmonic series vs. squares.</p>
-      <figure class="viz" data-viz="partial-sums">
-        <div class="viz-placeholder">Visualization: <strong>Partial sums of Σ 1/n^s</strong> — Slider for real s: the sum diverges at s = 1 and converges for s &gt; 1 (e.g. to π²/6 at s = 2). <code>visualizations/partial-sums.js</code></div>
+      <p>Add up \(1 + \tfrac12 + \tfrac14 + \tfrac18 + \cdots\), each term half the one before. The running
+        total gets closer and closer to 2 without ever passing it: after 20 terms it is 1.999998. An
+        infinite sum whose running totals settle on a definite number like this is said to
+        <a href="resources.html#convergent-series">converge</a>.</p>
+      <p>Shrinking terms are not enough, though. The
+        <a href="resources.html#harmonic-series">harmonic series</a></p>
+      \[ 1 + \frac12 + \frac13 + \frac14 + \frac15 + \cdots \]
+      <p>has terms that shrink towards zero, yet its running total grows without limit. It grows very slowly:
+        2.93 after 10 terms, 7.49 after 1,000, and only 14.39 after a million. But it never stops growing. It
+        <em>diverges</em>. Square the denominators, and the sum</p>
+      \[ 1 + \frac14 + \frac19 + \frac1{16} + \frac1{25} + \cdots \]
+      <p>converges, to a number a little under 1.645. Play with the exponent below. Every exponent bigger
+        than 1 gives a sum that settles; exponent 1 and anything below it gives one that grows forever.</p>
+      <figure class="viz" data-viz="partial-sums" data-options='{"s": 2}'>
+        <div class="viz-mount"></div>
+        <figcaption>Running totals of \(1 + 1/2^s + 1/3^s + \cdots + 1/N^s\) for up to a million terms. The
+          horizontal axis is logarithmic: each step to the right is ten times more terms; the vertical axis
+          starts at 1, where every running total starts. At \(s = 1\) the
+          total climbs in an almost straight line on this axis, tracking \(\ln N + \gamma\), where
+          \(\gamma \approx 0.5772\) is <a href="resources.html#euler-mascheroni-constant">Euler's constant</a>.
+          Try \(s = 1.1\): the sum does converge, to about 10.58, but so slowly that a million terms only
+          reach 8.07.</figcaption>
       </figure>
       <details class="go-deeper">
-        <summary>Go deeper: Harmonic series divergence proof</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: why the harmonic series diverges but the squares converge</summary>
+        <p>The classic argument is due to Nicole Oresme, around 1350
+          <a class="cite" href="resources.html#src-harmonic-history">[harmonic series history]</a>. Group the
+          terms in blocks that double in length:</p>
+        \[ 1 + \tfrac12 + \left(\tfrac13 + \tfrac14\right) + \left(\tfrac15 + \tfrac16 + \tfrac17 + \tfrac18\right) + \cdots \]
+        <p>Each block is at least \(\tfrac12\): for example \(\tfrac13 + \tfrac14 &gt; \tfrac14 + \tfrac14 = \tfrac12\),
+          and each of the four terms in the next block is at least \(\tfrac18\). So the first \(2^k\) terms add up
+          to more than \(1 + k/2\), which grows without limit.</p>
+        <p>For the squares, compare each term with a sum that telescopes. For \(n \ge 2\),</p>
+        \[ \frac1{n^2} &lt; \frac1{n(n-1)} = \frac1{n-1} - \frac1n, \]
+        <p>so \(\tfrac14 + \tfrac19 + \cdots + \tfrac1{N^2} &lt; \left(1 - \tfrac12\right) + \left(\tfrac12 - \tfrac13\right) + \cdots + \left(\tfrac1{N-1} - \tfrac1N\right) = 1 - \tfrac1N\).
+          The running totals are increasing and never reach 2, so they converge. The same comparison works for
+          any exponent \(s &gt; 1\).</p>
       </details>
     </section>
 
     <section id="the-basel-problem">
       <h2>The Basel problem</h2>
-      <p class="todo">TODO: Euler's 1734/35 result π²/6.</p>
+      <p>Knowing that \(1 + \tfrac14 + \tfrac19 + \cdots\) converges is one thing. Finding its exact value is
+        another. The question was posed in the mid-1600s by Pietro Mengoli, and it defeated the leading
+        mathematicians of the day, including members of the Bernoulli family of Basel, the city that gave the problem its name.</p>
+      <p>Leonhard Euler, a young mathematician also from Basel, solved it. His paper was read to the
+        St Petersburg Academy of Sciences on 5 December 1735 and published in 1740
+        <a class="cite" href="resources.html#src-euler-e41">[Euler, E41]</a>:</p>
+      \[ 1 + \frac14 + \frac19 + \frac1{16} + \cdots = \frac{\pi^2}{6} = 1.6449340668\ldots \]
+      <p>The circle constant \(\pi\) turning up in a sum built from nothing but whole numbers was a genuine
+        surprise, and a first hint that sums like this are worth studying. Euler's original argument relied on
+        steps that couldn't be justified at the time (a correct proof of them came a century later); he gave
+        an accepted proof of the result in 1741 <a class="cite" href="resources.html#src-basel">[Basel problem]</a>.</p>
       <details class="go-deeper">
-        <summary>Go deeper: ζ(2k) and Bernoulli numbers</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: Euler's idea, and the other even powers</summary>
+        <p>A polynomial is determined, up to a constant, by its roots. Euler boldly treated \(\sin x / x\) the
+          same way. Its roots are \(x = \pm\pi, \pm 2\pi, \pm 3\pi, \dots\), and its value at 0 is 1, which
+          suggests</p>
+        \[ \frac{\sin x}{x} = \left(1 - \frac{x^2}{\pi^2}\right)\left(1 - \frac{x^2}{4\pi^2}\right)\left(1 - \frac{x^2}{9\pi^2}\right)\cdots \]
+        <p>On the other hand, the power series for sine gives \(\sin x / x = 1 - x^2/6 + \cdots\). Multiplying
+          out the product, the coefficient of \(x^2\) is \(-\frac{1}{\pi^2}\left(1 + \frac14 + \frac19 + \cdots\right)\).
+          Setting the two equal gives \(\pi^2/6\). The step that needed justifying is the infinite product for
+          sine; it holds, but proving it takes 19th-century tools (the Weierstrass factorization theorem).</p>
+        <p>The same idea gives the sum for every even power:</p>
+        \[ \sum_{n\ge1} \frac1{n^4} = \frac{\pi^4}{90}, \qquad \sum_{n\ge1} \frac1{n^6} = \frac{\pi^6}{945}, \qquad
+           \sum_{n\ge1} \frac1{n^{2k}} = \frac{(-1)^{k+1} B_{2k}\,(2\pi)^{2k}}{2\,(2k)!}, \]
+        <p>where \(B_2 = \tfrac16, B_4 = -\tfrac1{30}, B_6 = \tfrac1{42}, \dots\) are the Bernoulli numbers. Odd
+          powers are a different story. \(\sum 1/n^3 = 1.2020569\ldots\) has no known formula of this kind; it
+          wasn't even known to be irrational until Roger Apéry proved it in 1978
+          <a class="cite" href="resources.html#src-apery">[Apéry]</a>.</p>
       </details>
     </section>
 
     <section id="meet-s">
       <h2>Meet ζ(s)</h2>
-      <p class="todo">TODO: Definition for real s &gt; 1; behaviour as s → 1.</p>
+      <p>Now let the exponent vary. For each number \(s\) bigger than 1, define</p>
+      \[ \zeta(s) = 1 + \frac1{2^s} + \frac1{3^s} + \frac1{4^s} + \cdots = \sum_{n=1}^{\infty} \frac1{n^s}. \]
+      <p>This is the <a href="resources.html#zeta-function">zeta function</a>. The name and the letters
+        \(\zeta\) (the Greek letter zeta) and \(s\) come from Bernhard Riemann's 1859 paper
+        <a class="cite" href="resources.html#src-riemann-1859">[Riemann 1859]</a>, but the function itself was
+        Euler's subject a century earlier. A few values:</p>
+      <div class="table-scroll">
+        <table class="number-table">
+          <caption>As \(s\) grows the terms after the first die away fast and \(\zeta(s)\) approaches 1; as \(s\) comes down towards 1 it blows up.</caption>
+          <thead><tr><th scope="col">\(s\)</th><th scope="col">\(\zeta(s)\)</th></tr></thead>
+          <tbody>
+            <tr><td>1.1</td><td>10.5844…</td></tr>
+            <tr><td>1.5</td><td>2.6124…</td></tr>
+            <tr><td>2</td><td>1.6449… (\(= \pi^2/6\))</td></tr>
+            <tr><td>3</td><td>1.2021…</td></tr>
+            <tr><td>4</td><td>1.0823… (\(= \pi^4/90\))</td></tr>
+            <tr><td>6</td><td>1.0173… (\(= \pi^6/945\))</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>At \(s = 1\) the sum is the harmonic series, which diverges, so \(\zeta(1)\) is not a number. Just
+        above 1, \(\zeta(s)\) is very large: close to \(1/(s-1)\), plus Euler's constant \(\gamma \approx 0.5772\).
+        For example \(\zeta(1.001) \approx 1000.577\). For \(s\) below 1 the sum diverges too, so, for now, the
+        zeta function simply isn't defined there.</p>
+      <p>Euler only ever plugged real numbers into this function (mostly whole numbers). Riemann's great step,
+        a century later, was to let \(s\) be a <em>complex</em> number. That turns out to be the key to
+        everything that follows, and the next two pages explain what it means and how it lets us make sense
+        of \(\zeta(s)\) even where the sum diverges.</p>
     </section>
 
     <section id="the-euler-product">
       <h2>The Euler product</h2>
-      <p class="todo">TODO: Sum over integers = product over primes.</p>
-      <figure class="viz" data-viz="euler-product">
-        <div class="viz-placeholder">Visualization: <strong>Sum vs. Euler product</strong> — Partial sums over integers and partial products over primes converging to the same ζ(s). <code>visualizations/euler-product.js</code></div>
+      <p>Here is the discovery that ties the zeta function to the primes. In a paper written in 1737 and
+        published in 1744 <a class="cite" href="resources.html#src-euler-e72">[Euler, E72]</a>, Euler showed that
+        for \(s &gt; 1\),</p>
+      \[ \sum_{n=1}^{\infty} \frac1{n^s} \;=\; \prod_{p \text{ prime}} \frac{1}{1 - p^{-s}}
+         \;=\; \frac{1}{1-2^{-s}} \cdot \frac{1}{1-3^{-s}} \cdot \frac{1}{1-5^{-s}} \cdot \frac{1}{1-7^{-s}} \cdots \]
+      <p>The left side is a sum over every whole number. The right side is a product over the primes alone.
+        To see why they agree, take \(s = 2\) and expand each factor as a geometric series:</p>
+      \[ \frac{1}{1 - \frac14} = 1 + \frac1{2^2} + \frac1{4^2} + \frac1{8^2} + \cdots, \qquad
+         \frac{1}{1 - \frac19} = 1 + \frac1{3^2} + \frac1{9^2} + \frac1{27^2} + \cdots, \qquad \ldots \]
+      <p>Multiplying all these brackets out means choosing one term from each bracket in every possible way.
+        Choosing \(1/2^2\), \(1/3^2\) and 1 from all the others gives \(1/6^2\). Choosing \(1/4^2\) and \(1/5^2\)
+        gives \(1/20^2\). Every whole number \(n\) turns up exactly once, as \(1/n^2\), because \(n\) can be
+        written as a product of primes in exactly one way. That is the
+        <a href="primes.html#atoms-of-arithmetic">fundamental theorem of arithmetic</a> from the previous page,
+        hiding inside an equation.</p>
+      <figure class="viz" data-viz="euler-product" data-options='{"s": 2, "n": 1000}'>
+        <div class="viz-mount"></div>
+        <figcaption>The sum over whole numbers up to \(N\) and the product over primes up to \(N\), both
+          approaching \(\zeta(s)\) (the vertical axis starts at 1, where both start). At \(s = 2\) and \(N = 1000\), the product over just the 168 primes below 1,000
+          is within 0.0003 of \(\pi^2/6\), closer than the sum of the first 1,000 terms (0.001 away). The product
+          sits above the sum because it already includes every number built from those primes, many of them
+          bigger than \(N\).</figcaption>
       </figure>
+      <p>Because of this identity, anything we learn about \(\zeta(s)\) is information about the primes.
+        Three quick consequences:</p>
+      <ul>
+        <li><strong>There are infinitely many primes</strong>, again. As \(s\) comes down to 1 the sum on the
+          left blows up (it becomes the harmonic series). If there were only finitely many primes, the product
+          on the right would be a finite product of ordinary numbers, and couldn't blow up.</li>
+        <li><strong>The primes are not too thin.</strong> The same argument, pushed a little further, shows
+          that \(\tfrac12 + \tfrac13 + \tfrac15 + \tfrac17 + \tfrac1{11} + \cdots\), the reciprocals of the
+          primes alone, also diverges. Euler saw that the sum up to \(x\) grows like \(\ln \ln x\), which was
+          later proved rigorously by Franz Mertens in 1874
+          <a class="cite" href="resources.html#src-mertens-1874">[Mertens 1874]</a>. It grows unbelievably
+          slowly: over all the primes below a million it is still only about 2.89. Compare the squares, whose
+          reciprocals add up to less than 2: there are far more primes than squares.</li>
+        <li><strong>\(\zeta(s)\) is never zero for \(s &gt; 1\).</strong> None of the factors in the product is
+          zero, and the product converges. So whatever "zeros of the zeta function" the Riemann Hypothesis is
+          talking about, they can't be here. They live in territory the sum and the product can't reach, which
+          is where the next pages are heading.</li>
+      </ul>
       <details class="go-deeper">
-        <summary>Go deeper: Derivation from unique factorisation; Σ 1/p diverges</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: the derivation done carefully, and why the reciprocals of primes diverge</summary>
+        <p>Fix \(s &gt; 1\) and a bound \(P\). Each factor is a convergent geometric series,
+          \(1/(1-p^{-s}) = \sum_{k\ge0} p^{-ks}\), and a finite product of absolutely convergent series can be
+          multiplied out term by term:</p>
+        \[ \prod_{p \le P} \frac{1}{1-p^{-s}} = \sum_{\substack{n \ge 1 \\ \text{all prime factors of } n \text{ are} \le P}} \frac1{n^s}. \]
+        <p>Unique factorisation is exactly what makes each \(n\) appear once. The right side includes every
+          \(n \le P\), so it differs from \(\zeta(s)\) by at most \(\sum_{n &gt; P} n^{-s}\), the tail of a convergent
+          series, which tends to 0 as \(P \to \infty\). That proves the identity.</p>
+        <p>For the reciprocals of primes, take logarithms of the product. Using
+          \(-\ln(1-x) = x + x^2/2 + x^3/3 + \cdots\),</p>
+        \[ \ln \zeta(s) = \sum_p -\ln\left(1 - p^{-s}\right) = \sum_p \frac1{p^s} + \sum_p \left( \frac1{2p^{2s}} + \frac1{3p^{3s}} + \cdots \right). \]
+        <p>The second sum stays bounded as \(s \to 1\): for each prime it is at most
+          \(\sum_{k\ge2} p^{-k} = \frac{1}{p(p-1)}\), and \(\sum_{n\ge2} \frac{1}{n(n-1)} = 1\). The left side tends to
+          infinity, because \(\zeta(s) \to \infty\). So \(\sum_p p^{-s}\) must tend to infinity as \(s \to 1\),
+          which is impossible unless \(\sum_p 1/p\) diverges.</p>
       </details>
+      <p>Next: <a href="complex.html">A Detour into Complex Numbers</a>, the ingredient Riemann added.</p>
     </section>
     </article>
 

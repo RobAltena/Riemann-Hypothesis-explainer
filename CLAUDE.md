@@ -60,8 +60,11 @@ delete the brief once the page is written.
 
 ## Dev commands (Node only, no dependencies, not part of the deployed site)
 
-- `node tools/serve.mjs` — preview at http://localhost:8000 (ES modules don't work from `file://`)
+- `node tools/serve.mjs` — preview at http://localhost:8000. Opening a page from disk (`file://`) renders
+  text and math, but the interactive figures need HTTP (browsers block ES modules on `file://`)
 - `node --test "tests/*.test.mjs"` — unit tests
 - `node tools/check-site.mjs` — links, anchors, nav consistency, placeholders on finished pages
 - `node tools/browser-check.mjs` — headless Chrome/Edge: console errors, KaTeX, 375px overflow,
-  dark mode, visualization mount/destroy cleanup
+  dark mode, visualization mount/destroy cleanup, and per-viz behaviour checks from
+  `tests/browser-expectations.mjs`
+- `node tools/screenshot.mjs <page> <out.png> [--width 375] [--dark] [--selector css]` — look at a layout

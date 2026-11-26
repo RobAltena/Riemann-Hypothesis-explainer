@@ -51,13 +51,13 @@ closes it out.
 |------|-------------|------------|--------|
 | 0 | Scaffold: page skeletons, `css/style.css`, `js/site.js`, this outline | — | Done |
 | 1 | Verification tooling: `tools/serve.mjs`, `tools/check-site.mjs`, `tools/browser-check.mjs`, `visualizations/test.html`, `tests/` | 0 | Done |
-| 2 | Math core: `js/math/complex.js`, `js/math/primes.js` + tests | 1 | |
-| 3 | Zeta: `js/math/zeta.js` + tests | 2 | |
-| 4 | Zeros data: `tools/compute-zeros.mjs` → `data/zeros.json` + tests | 3 | |
-| 5 | `primes.html` (+ `sieve`, `prime-staircase`) | 2 | |
-| 6 | `zeta.html` (+ `partial-sums`, `euler-product`) | 2, 5 | |
-| 7 | `complex.html` (+ `complex-spiral`, `domain-coloring`) | 3, 6 | |
-| 8 | `continuation.html` (+ `geometric-continuation`; `domain-coloring` on ζ) | 7 | |
+| 2 | Math core: `js/math/complex.js`, `js/math/primes.js` + tests | 1 | Done |
+| 3 | Zeta: `js/math/zeta.js` + tests | 2 | Done |
+| 4 | Zeros data: `tools/compute-zeros.mjs` → `data/zeros.json` + tests | 3 | Done |
+| 5 | `primes.html` (+ `sieve`, `prime-staircase`) | 2 | Done |
+| 6 | `zeta.html` (+ `partial-sums`, `euler-product`) | 2, 5 | Done |
+| 7 | `complex.html` (+ `complex-spiral`, `domain-coloring`) | 3, 6 | Done |
+| 8 | `continuation.html` (+ `geometric-continuation`; `domain-coloring` on ζ) | 7 | Done |
 | 9 | `zeros.html` (+ `z-function`, `zeta-curve`, `critical-strip`) | 4, 8 | |
 | 10 | `explicit-formula.html` (+ `explicit-formula`) | 4, 9 | |
 | 11 | `evidence.html` (+ `verification-history`; zero-free overlay on `critical-strip`) | 9 | |
@@ -86,7 +86,10 @@ Each of these must pass, on top of the step's own **Verify** list:
    go-deeper, and mount/destroy/remount for every built visualization.
 2. **Each visualization on its own:** opened in `visualizations/test.html?viz=<id>` (via
    `node tools/serve.mjs`), it shows the expected behaviour listed in the step. That part needs a
-   human or Claude in Chrome to look at it; the cleanup diagnostics are automatic.
+   human or Claude in Chrome to look at it; the cleanup diagnostics are automatic. Encode the step's
+   expected behaviour in `tests/browser-expectations.mjs` so browser-check verifies it from then on.
+   Without the extension, use `node tools/screenshot.mjs <page> <out.png> --width 375 [--dark]
+   [--selector css]` and look at the image.
 3. **In the page:** served with `node tools/serve.mjs` (not opened as `file://`, because ES modules
    need HTTP). Look at it at 375 px and in dark mode: browser-check proves nothing overflows and the
    theme switches, but not that it *reads* well.
@@ -155,6 +158,22 @@ each covered by a test that edits a temp copy of the site. That replaces the man
 - σ(12) = 28; σ(p) = p + 1 for primes p.
 - ψ(x) checked against a brute-force sum of ln p over prime powers, for x ≤ 1000.
 
+**Done 2026-11-26.** 50/50 Node tests pass (28 of them new in this step). Decisions that later steps
+rely on:
+- **Two logarithmic integrals are exported:** `li(x)` = ∫₀ˣ dt/ln t (for the explicit formula and
+  R(x)), and `Li(x)` = li(x) − li(2) (Gauss's guess). Every page and readout must say which one it
+  uses.
+- **Branch cuts:** arg ∈ (−π, π], with −0 on the negative axis treated as +0. sqrt and pow follow
+  the same convention.
+- **Reference values were fetched from OEIS on 2026-11-26:** M(10ⁿ) = 1, −1, 1, 2, −23 for
+  n = 0…4 (A002321), and π(10ⁿ) up to 10⁷ (A006880).
+- li(10⁶) is checked two ways: against the literature value 78627.549159, and against an
+  independent Simpson integration.
+- The tests prove li(x) > π(x) for **every** integer 2 ≤ x ≤ 10⁶, not just in steps of 1000.
+- **Sieve limit:** `MAX_SIEVE` = 10⁸. The single-value functions `primePi` and `mertens` cache and
+  grow their tables. Pages should prefer the table functions (`primePiTable`, `mertensTable`,
+  `sigmaTable`) when plotting.
+
 ### Step 3 — Zeta (`zeta.js`)
 
 ζ(s) for any complex s ≠ 1, plus Hardy's Z(t) and θ(t). The method is the session's choice, e.g. an
@@ -173,6 +192,31 @@ and Riemann–Siegel for large t. Document the accuracy and the valid range in t
 - Performance: one ζ evaluation at |t| ≤ 100 takes under ~1 ms in Node, so a domain-colouring
   frame stays interactive. Record the measured time in the file header.
 
+**Done 2026-11-26.** 66/66 Node tests pass (16 new in this step). What later steps should know:
+- **API:**
+  - `zeta(s)` for any s.
+  - `zetaCritical(t)` = ζ(1/2 + it).
+  - `hardyZ(t)`, `theta(t)`, `gamma`, `loggamma`.
+  - Two methods exported only for cross-checks: `zetaEM` (Euler–Maclaurin) and `zetaBorwein`.
+- **Methods:**
+  - Re(s) ≥ 0 uses Euler–Maclaurin.
+  - Re(s) < 0 uses the functional equation, computed in log space, so ζ(−1 + 5000i) doesn't
+    overflow.
+  - Trivial zeros return exactly 0.
+  - Z(t) uses Euler–Maclaurin below `RS_MIN_T` = 2000 and Riemann–Siegel (C0–C3) above it.
+- **Accuracy:**
+  - ζ: about 1e−13 relative.
+  - Z(t): at most about 1e−9 absolute. At very large t, double precision sets a floor of roughly
+    1e−10·(t/10⁴).
+- **Cross-checks:**
+  - Euler–Maclaurin and Borwein agree to better than 1e−11.
+  - The functional-equation path and direct Euler–Maclaurin agree to about 2e−10.
+- **Riemann–Siegel coefficients:** these come from the textbook formulas (derivatives of Ψ computed
+  by Cauchy integrals), not a copied table. A test proves they are right: the error falls like
+  t^(−9/4). A deliberately corrupted C3 term makes three tests fail.
+- **Speed** (Node 24): zeta() takes about 0.004 ms per call at |t| ≤ 100; hardyZ(10⁴) about
+  0.02 ms. Fine for live domain colouring and for step 4's zero search.
+
 ### Step 4 — Zeros data
 
 `tools/compute-zeros.mjs` uses `zeta.js` to find zeros on the critical line (Z sign changes, then
@@ -189,12 +233,68 @@ as a cross-check.
   method if this proves fragile.
 - Spot-check about 10 entries at random against the LMFDB.
 
+**Done 2026-11-26.** 74/74 Node tests pass (8 new in this step).
+- **What was computed:** `node tools/compute-zeros.mjs` takes 1.7 s and writes the first 10 000
+  zeros (up to t ≈ 9877.78) to `data/zeros.json` (159 KB, 10 decimals). The file records the
+  method, the date and run statistics.
+- **Method:** Gram points plus Rosser's rule. Every Gram block contained exactly the expected
+  number of sign changes. The file states that this is a computation, not a rigorous
+  verification.
+- **Cross-check against LMFDB:** all 10 000 zeros were compared with
+  `lmfdb.org/zeros/zeta/list?N=1&limit=10000` (streamed, not stored). The worst difference was
+  6.2e−10, at zero #1923, and no zero differed by more than 1e−6. The tests embed 12 LMFDB values
+  as spot checks.
+- **Nothing skipped:** a stronger check replaces the planned "within a few of the smooth formula".
+  At every good Gram point g_n (more than 9000 of them), exactly n + 1 zeros lie below it, with
+  Gram points recomputed independently by bisection. The smooth-formula check also passes: the
+  measured max |S(T)| is about 1.44, and the test tolerance is 2.
+- **Facts for page content:** these are our own computations, so cite them as such or confirm them
+  against literature before stating them.
+  - Gram's law failed at 824 of 10 001 Gram points (about 8%). 213 blocks needed denser sampling.
+  - The closest pair of zeros is #6709/#6710, 0.0377 apart near t ≈ 7005. This is the well-known
+    "Lehmer pair"; check the attribution and details before using it on `zeros.html`.
+
 ### Step 5 — `primes.html`
 
 **Verify** (plus the Definition of done):
 - `sieve`: running it to 100 leaves exactly 25 unmarked numbers.
 - `prime-staircase`: the readout at x = 1000 shows π(x) = 168. The Li(x) curve stays above π(x)
   over the whole range shown and fits more closely than x/ln x.
+  *(Corrected during the build: Li(x) > π(x) holds for every x ≥ 8, not right down to x = 2, since
+  Li(2) = 0 < π(2) = 1. Li(x) is strictly closer than x/ln x for every x ≥ 227; below that the two
+  trade places. Both claims are proved for every real x up to 10⁷ in `tests/primes.test.mjs`.)*
+
+**Done 2026-11-26.** 77 Node tests, 139 browser checks and check-site all pass; the page counts
+as finished.
+- **Site-wide pieces added in this step:**
+  - `js/site.js` mounts every built `figure.viz[data-viz]`, using its `.viz-mount` child and
+    optional `data-options` JSON.
+  - `visualizations/lib/chart.js` holds shared canvas-chart helpers: responsive HiDPI canvas,
+    ticks, label spreading and theme tokens.
+  - `css/style.css` gained `--series-1…3` (dataviz reference slots 1–3, validated all-pairs
+    against the site's light and dark backgrounds; light slots 2–3 need direct labels or a
+    table view), plus styles for viz controls, legends, readouts, tables, `.cite`, the glossary
+    and source lists.
+  - `tests/browser-expectations.mjs` holds per-visualization behaviour checks. `browser-check`
+    runs them and flags any built visualization that has none.
+  - `tools/screenshot.mjs`, with the headless code shared via `tools/lib/headless.mjs`, lets a
+    session look at the layout without the Chrome extension.
+- **Page-fact tests:** every number the page quotes (the 25/16/6 counts, the table, the Li and
+  x/ln x errors at 10⁷, the Legendre comparison, Chebyshev's failure at 100, 30031 = 59·509) has
+  a test in `tests/primes.test.mjs`. If the text changes, the test must change with it.
+- **Sources:** all accuracy checks were confirmed and are listed in `resources.html#sources`.
+  - Gauss's "1792 or 1793" was read in Tschinkel's translation of the 1849 letter.
+  - Legendre: 1797/98 for the general form, 1808 for 1.08366.
+  - Littlewood 1914 (unconditional).
+  - Bays–Hudson 2000 for the region near 1.4·10³¹⁶; whether an earlier crossing exists is
+    unknown.
+  - Chebyshev's 0.92129/1.10555 hold only for sufficiently large x; the page says so and shows
+    the bound failing at x = 100.
+  - The Hadamard and von Koch page numbers are from memory and unverified; recheck them when
+    `resources.html` is finalised in step 16.
+- **Glossary terms added:** prime number, composite number, fundamental theorem of arithmetic,
+  twin primes, prime-counting function, natural logarithm, logarithmic integral (Li vs li),
+  Prime Number Theorem.
 
 ### Step 6 — `zeta.html`
 
@@ -203,6 +303,46 @@ as a cross-check.
   ln N, with no apparent limit.
 - `euler-product`: at s = 2 the partial sum (N = 1000) and the partial product (primes ≤ 1000)
   agree with π²/6 to 3 decimal places.
+  *(Corrected during the build: the sum of 1000 terms is 1.643935, within 0.001 of π²/6 but
+  differing in the 3rd decimal. The product over the 168 primes is 1.644725, within 0.0003, and
+  the closer of the two. The product always sits above the sum. All of this is tested in
+  `tests/zeta-page.test.mjs`.)*
+
+**Done 2026-11-26.** 90 Node tests, 196 browser checks and check-site all pass; `zeta.html`
+counts as finished.
+- **Visualizations:**
+  - `partial-sums` has an s slider (0.5–4), presets s = 1, 1.1, 2, 3, and a hover readout.
+  - `euler-product` has an s slider (1.05–4), an exact readout for any N, and labelled lines.
+  - Both use the new `visualizations/lib/logx-chart.js`, a log-N convergence chart reusable for
+    later convergence plots.
+  - Their y axes start at 1, where every partial sum and product starts, and the captions say so.
+- **Page-fact tests:** every number quoted on the page has a test in `tests/zeta-page.test.mjs`.
+  This covers the harmonic totals, the ζ table, ζ(1.001), the Bernoulli formula, Σ1/p ≈ 2.89,
+  and the 8.07-vs-10.58 slow convergence at s = 1.1.
+- **Sources** are listed under "Euler and the Zeta Function" in `resources.html#sources`:
+  - Oresme (around 1350).
+  - E41: read 5 Dec 1735, published 1740.
+  - The Basel problem (Mengoli is dated "mid-1600s" because sources say 1644 or 1650; the
+    accepted proof is from 1741).
+  - Apéry 1978/79.
+  - Riemann 1859 (Wilkins translation).
+  - E72: written 1737, published 1744; the Euler product, and Σ1/p ~ log log x.
+  - Mertens 1874.
+
+  The "Euler used real s; complex s is Riemann's" point is made explicitly on the page. The page
+  says the Bernoulli family (not "brothers") attempted the Basel problem; that's what the sources
+  support.
+- **Glossary terms added:** convergent/divergent series, harmonic series, Euler's constant γ,
+  Euler product, zeta function.
+- **Repairs found in this step:**
+  - **Step 5's glossary and sources had lost every backslash** to heredoc escaping (math showed
+    as "(operatorname{Li}(x))"). They were rewritten, and check-site now flags LaTeX command words
+    without their backslash and tab characters, with tests.
+  - **`tools/screenshot.mjs` was clipping element shots by ~8 px.** The scrollbar vanished
+    mid-capture and the layout shifted. It now makes the viewport page-height before measuring.
+    Earlier screenshots that looked clipped were this artifact, not page overflow.
+- **Write files containing backslashes with the Write/Edit tools, never Bash heredocs:** in this
+  environment heredocs halve backslashes.
 
 ### Step 7 — `complex.html`
 
@@ -213,6 +353,33 @@ as a cross-check.
   shows a pole with the cycle reversed; the colour legend matches the convention under Shared
   conventions.
 
+**Done 2026-11-26.** 100 Node tests (10 new in `tests/complex-page.test.mjs`), 208 browser checks
+and check-site all pass; `complex.html` counts as finished.
+- **Visualizations:**
+  - `complex-spiral`: σ, t and N (1–100,000, log slider) controls; presets s = 2, 2 + 3i, 1.2 + 8i,
+    0.7 + 5i (presets jump to N = 100,000); "Zoom in on the spiral" frames the chain without the long
+    first arrow. For σ ≤ 1 no ζ(s) marker is drawn and the readout says the sum has no value.
+  - `domain-coloring`: functions z, z², z² − 1, 1/z, (z − 1)/(z + 1); options `fn` and `functions`.
+    The image and overlay (axes, hover ring) are separate canvases, so the image pixels are exactly
+    the convention. **Step 8:** add ζ to `FUNCTIONS` (with its own window; the current one is fixed
+    at −2.5 ≤ Re ≤ 2.5) and pass `{"fn": "zeta", "functions": [...]}` from `continuation.html`.
+  - The colouring rule lives in `visualizations/lib/domain-color.js` (`colorFor`, plus
+    `rgbHue`/`hueWinding` for tests); the legend is drawn with the same function.
+- **Browser checks read the drawn pixels:** the image canvas carries `data-window`, and the checks
+  measure the hue winding on a circle round each point (+1 at ±1 for z² − 1, −1 for 1/z, +2 for z²),
+  plus black at zeros / white at the pole, and compare the legend ring with `colorFor`.
+- **Page-fact tests:** |3 + 2i|, 33.7°, i(3 + 2i), (1 + i)², 2^−(2+3i), ζ(2 + 3i) and the 100/1,000-term
+  gaps, the s = 2 chain tip 1.645, and the 1/|t| tail size on σ = 1.
+- **Sources** under "A Detour into Complex Numbers" in `resources.html#sources`: Riemann's 1851
+  thesis (Wilkins archive), 16th-century origins (Cardano 1545, Bombelli 1572; Wikipedia), Wessel
+  (presented 1797, published 1799) and Argand 1806, Euler's formula (Introductio 1748, E101; Cotes
+  1714), Wegert's *Visual Complex Functions* (2012).
+- **Glossary terms added:** complex number, complex plane, imaginary unit, modulus and argument,
+  Euler's formula, domain colouring, zero (of a function), pole, holomorphic function.
+- **CSS:** new `.diagram` style for static inline-SVG figures. Scope SVG rules with `> svg`: a plain
+  `.diagram svg` also hits KaTeX's internal SVG (it broke the √ in a caption). The older
+  `.viz svg` rule has the same latent problem for captions containing \sqrt.
+
 ### Step 8 — `continuation.html`
 
 **Verify:**
@@ -222,6 +389,46 @@ as a cross-check.
   non-trivial zeros sit at 1/2 ± 14.13i; the image is mirror-symmetric across the real axis.
 - The page never states 1 + 2 + 3 + … = −1/12 as a literal equality. Grep for "−1/12" and "-1/12"
   and read each hit.
+
+**Done 2026-11-26.** 109 Node tests (9 new in `tests/continuation-page.test.mjs`), 214 browser checks
+and check-site all pass; `continuation.html` counts as finished. The −1/12 grep has two hits: the
+section heading, and the sentence that quotes the popular claim and calls it false. A unit test now
+guards this too.
+- **Visualizations:**
+  - `geometric-continuation`: x slider (−2.5…3), N slider (1–40), presets x = 0.5, −1, 2; the
+    convergence band is shaded and the pole is dashed. `partialSum` is exported for the tests.
+  - `domain-coloring` now has a per-function window (`view`: centre, minimum spans, max height; equal
+    scales on both axes), optional dashed `guides`, a variable name (s for ζ), and no buttons when
+    only one function is listed.
+  - ζ is rendered progressively: an 8 px pass, then a 2 px pass, ~12 ms per animation frame.
+    `data-rendered="true"` marks the end, for tests.
+  - **Colour-only mode** ("Show size as brightness" checkbox; option `brightness: false`). It was
+    added because |ζ| is tiny along the whole negative axis out to about −13, so with brightness on
+    the trivial zeros hide in one black band. With the angle alone they show as colour pinwheels.
+    `colorFor(re, im, phaseOnly)` in `lib/domain-color.js`.
+- **Browser checks read ζ's pixels**, in a separate mount with the page's options: winding −1 and
+  white at the pole s = 1; winding +1 and dark at −2, −4, −6 and at ½ ± 14.1347i; mirror symmetry
+  across the real axis (equal brightness, reflected hue h ↔ −h, for at least 95 % of the sampled
+  pairs); and in colour-only mode the trivial zeros still wind once and are surrounded by full
+  colour.
+- **Page-fact tests:** the geometric partial sums, η(½) ≈ 0.6049 and ζ(½) ≈ −1.4604 via η, the η
+  formula in the strip, η(1) = ln 2 and the residue, η = 0 at 1 + 2πik/ln 2, the functional
+  equation and ξ(s) = ξ(1 − s), ζ(0), ζ(−1), ζ(−3) and η(−1) = ¼, the trivial zeros and the
+  conjugate symmetry.
+- **Sources** under "Extending Zeta Everywhere" in `resources.html#sources`: Edwards (Riemann's paper,
+  both proofs, ξ), the Dirichlet eta function (Widder; Sondow 2003 for η = 0 on Re = 1), Euler E352
+  (written 1749, published 1768), Ayoub 1974 (with Hardy's *Divergent Series*), and the
+  Wikipedia "1 + 2 + 3 + 4 + ⋯" article (Ramanujan's 1913 letter; no linear, stable method sums it).
+  - The account of what Euler did comes from secondary sources and was not checked against E352
+    itself. The page says Euler conjectured the relation and that accounts differ on how explicitly he
+    stated it.
+  - Ayoub's page range (Monthly 81, 1067–1086) is from memory. Recheck it in step 16.
+- **Glossary terms added:** analytic continuation, Dirichlet eta function, functional equation,
+  Gamma function, Riemann xi function, trivial zeros.
+- **Precision notes in the text:** the functional equation is stated as an identity between functions
+  (at s = 0, 1, 2, … it holds as a limit). s ↦ 1 − s is a point reflection; it is the combination with
+  conjugation that mirrors the strip's zeros across Re(s) = ½. The page says outright that the
+  picture is *not* left–right symmetric.
 
 ### Step 9 — `zeros.html`
 
@@ -299,13 +506,21 @@ as a cross-check.
 ## Shared conventions
 
 - **Math rendering:** KaTeX 0.16.11 via jsDelivr with auto-render; inline `\( … \)`, display `\[ … \]`.
-  Already wired into every page via `js/site.js`.
+  Rendered by `js/katex-init.js`, a classic (non-module) script, so math also renders when a page is
+  opened straight from disk (`file://`), where browsers block ES modules. `js/site.js` (a module) only
+  mounts the visualizations; from `file://` each figure shows a note saying to use `node tools/serve.mjs`.
+  browser-check verifies both (no raw `\(`/`\[` left over HTTP or from `file://`).
 - **Notation:** s = σ + it; ρ = a non-trivial zero; π(x), ψ(x), Li(x), N(T). Use it identically everywhere.
 - **Layering:** main text needs no prior math; rigour goes in `<details class="go-deeper">`.
 - **Visualizations:** one file per viz in `visualizations/`, each exporting
   `mount(container, options) → { destroy() }` (see `visualizations/README.md`). Pages mount them
   into `<figure class="viz" data-viz="…">`.
 - **Domain colouring:** hue = argument, brightness = modulus; same convention on every page.
+  Precisely (`visualizations/lib/domain-color.js`): hue = arg f in degrees, counterclockwise, 0° red
+  (positive real), 90° yellow-green, 180° cyan, 270° violet; lightness = (2/π)·arctan|f| (black at 0,
+  full colour at |f| = 1, white as |f| → ∞); saturation 100 %. Every picture and legend uses `colorFor`.
+  A "colour only" variant (angle alone, lightness fixed at ½) is available as a checkbox wherever the
+  explorer appears; the default is always the full convention.
 - **Shared chrome:** header nav and footer are duplicated in each HTML file — if you add or rename
   a page, update the nav in all of them.
 
@@ -453,8 +668,9 @@ as a cross-check.
 - **Seeing a complex function** — Domain colouring; reading zeros and poles on simple examples. *Viz:* `domain-coloring`. *Go deeper:* Holomorphic functions and why they are so rigid.
 
 **Accuracy checks**
-- [ ] Keep notation consistent with later pages: s = σ + it
-- [ ] Domain-colouring convention (hue = argument) must be stated and used identically on every page
+- [x] Keep notation consistent with later pages: s = σ + it (introduced in "Numbers in a plane")
+- [x] Domain-colouring convention (hue = argument) must be stated and used identically on every page
+  (stated on the page and in the glossary; one shared `colorFor`, see Shared conventions)
 
 ### 4. Extending Zeta Everywhere — `continuation.html`
 
@@ -487,9 +703,10 @@ as a cross-check.
 - **About −1/12** — What ζ(−1) = −1/12 does and does not mean.
 
 **Accuracy checks**
-- [ ] Never write 1 + 2 + 3 + … = −1/12 as a literal equality
-- [ ] Riemann (1859) proved the continuation and functional equation; attribute the functional equation's earlier glimpses to Euler carefully
-- [ ] Continuation is to ℂ \ {1}; s = 1 is a simple pole
+- [x] Never write 1 + 2 + 3 + … = −1/12 as a literal equality (also a unit test)
+- [x] Riemann (1859) proved the continuation and functional equation; attribute the functional equation's earlier glimpses to Euler carefully
+  (E352 + Ayoub 1974; worded as "found a relation, checked it, conjectured it", with the caveat that accounts differ)
+- [x] Continuation is to ℂ \ {1}; s = 1 is a simple pole
 
 ### 5. The Zeros and the Critical Line — `zeros.html`
 
@@ -710,6 +927,7 @@ as a cross-check.
 - **Glossary** — One anchor per term (e.g. #critical-line); grows as pages are built. *Go deeper:* Formal definitions.
 - **Notation** — Symbols used across the site.
 - **Reading list** — Popular (Derbyshire, du Sautoy, Sabbagh), intermediate (Mazur & Stein), technical (Edwards, Titchmarsh).
+- **Sources, by page** — One entry per cited claim, with stable `#src-…` anchors; added by each page's build step (started in step 5).
 - **Primary sources and data** — Riemann 1859 translation; Clay/Bombieri problem statement; LMFDB and Odlyzko zero tables.
 
 **Accuracy checks**

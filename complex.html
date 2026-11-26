@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/katex-init.js"></script>
   <script type="module" src="js/site.js"></script>
 </head>
 <body>
@@ -38,78 +39,233 @@
       <h1>A Detour into Complex Numbers</h1>
       <p class="lede">Why did Riemann need to feed imaginary numbers into zeta?</p>
 
-      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
-           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
-      <aside class="page-brief">
-        <h2>Page brief <span>(placeholder)</span></h2>
-        <h3>What this page explains</h3>
-        <p>Just enough complex numbers to follow the rest: the complex plane, multiplication as rotate-and-scale, what n^(−s) means when s is complex (shrink by n^(−σ), rotate by t·ln n), and how to picture a complex function using domain colouring, including how zeros and poles look.</p>
-        <h3>Why it's here</h3>
-        <p>The critical line, critical strip, and 'zeros of zeta' are all statements about the complex plane. Newcomers can't follow the hypothesis without a working picture of complex inputs and outputs; this page supplies that picture and nothing more.</p>
-        <dl>
-          <dt>Builds on</dt><dd><a href="zeta.html">Euler and the Zeta Function</a></dd>
-          <dt>Leads to</dt><dd><a href="continuation.html">Extending Zeta Everywhere</a></dd>
-        </dl>
-        <h3>Intuitive layer (main text)</h3>
-        <ul>
-          <li>Complex numbers as points/arrows in a plane</li>
-          <li>Multiplying = rotating and stretching</li>
-          <li>n^(−s) for complex s is a spinning, shrinking arrow; ζ(s) is the tip of the chain</li>
-          <li>Colour pictures of functions: zeros are where all colours meet</li>
-        </ul>
-        <h3>Go-deeper layer</h3>
-        <ul>
-          <li>Euler's formula e^{iθ} = cos θ + i sin θ and why n^{−it} = e^{−it ln n}</li>
-          <li>Holomorphic (complex-differentiable) functions and their rigidity — the setup for analytic continuation</li>
-        </ul>
-        <h3>Visualizations</h3>
-        <ul>
-          <li>Arrows in the complex plane (visualizations/complex-spiral.js)</li>
-          <li>Domain-coloring explorer (visualizations/domain-coloring.js)</li>
-        </ul>
-        <h3>Accuracy checks before publishing</h3>
-        <ul>
-          <li>Keep notation consistent with later pages: s = σ + it</li>
-          <li>Domain-colouring convention (hue = argument) must be stated and used identically on every page</li>
-        </ul>
-      </aside>
+      <p>On <a href="zeta.html">the previous page</a> the zeta function only took ordinary numbers \(s\)
+        bigger than 1. The Riemann Hypothesis is about something you can't see there at all: places where
+        \(\zeta(s) = 0\), and those only exist once \(s\) is allowed to be a <em>complex</em> number. Riemann
+        was the natural person to take that step. His doctoral thesis of 1851 had been about functions of a
+        complex variable <a class="cite" href="resources.html#src-riemann-1851">[Riemann 1851]</a>. This page
+        gives you just enough of that world to follow the rest of the site: what complex numbers are, what
+        it means to raise a whole number to a complex power, and how to draw a picture of a complex
+        function.</p>
 
     <section id="numbers-in-a-plane">
       <h2>Numbers in a plane</h2>
-      <p class="todo">TODO: Real and imaginary parts, the complex plane.</p>
+      <p>No ordinary number squares to \(-1\): positive times positive is positive, and negative times
+        negative is positive too. Italian mathematicians of the 1500s, working on cubic equations, found it
+        useful to calculate as if there were such a number anyway
+        <a class="cite" href="resources.html#src-complex-history">[history of complex numbers]</a>. Today it
+        is called \(i\), the <a href="resources.html#imaginary-unit">imaginary unit</a>, and it is defined by</p>
+      \[ i^2 = -1. \]
+      <p>A <a href="resources.html#complex-number">complex number</a> combines an ordinary number with a
+        multiple of \(i\), like \(3 + 2i\). The ordinary part (3) is its <em>real part</em>, and the number
+        multiplying \(i\) (2) is its <em>imaginary part</em>. The names are historical: the
+        "imaginary" part is no less legitimate than the real one.</p>
+      <p>The key picture is that a complex number is a <strong>point in a plane</strong>. The real part says
+        how far to go right (or left, if negative), and the imaginary part how far to go up (or down). The
+        ordinary numbers are the horizontal line through the middle. This is the
+        <a href="resources.html#complex-plane">complex plane</a>, first described by the Danish-Norwegian
+        surveyor Caspar Wessel in a paper presented in 1797 and, independently, by Jean-Robert Argand in 1806
+        <a class="cite" href="resources.html#src-wessel-argand">[Wessel, Argand]</a>.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 320 210" role="img" aria-labelledby="plane-fig-cap">
+          <g stroke="var(--border)" stroke-width="1">
+            <line x1="40" y1="20" x2="40" y2="190"/><line x1="100" y1="20" x2="100" y2="190"/>
+            <line x1="160" y1="20" x2="160" y2="190"/><line x1="220" y1="20" x2="220" y2="190"/>
+            <line x1="280" y1="20" x2="280" y2="190"/>
+            <line x1="20" y1="40" x2="300" y2="40"/><line x1="20" y1="100" x2="300" y2="100"/>
+            <line x1="20" y1="160" x2="300" y2="160"/>
+          </g>
+          <g stroke="var(--muted)" stroke-width="1.5">
+            <line x1="20" y1="160" x2="300" y2="160"/><line x1="40" y1="20" x2="40" y2="190"/>
+          </g>
+          <g fill="var(--muted)" font-family="system-ui, sans-serif" font-size="12">
+            <text x="100" y="178" text-anchor="middle">1</text><text x="160" y="178" text-anchor="middle">2</text>
+            <text x="220" y="178" text-anchor="middle">3</text><text x="280" y="178" text-anchor="middle">4</text>
+            <text x="34" y="104" text-anchor="end">i</text><text x="34" y="44" text-anchor="end">2i</text>
+            <text x="34" y="178" text-anchor="end">0</text>
+            <text x="300" y="152" text-anchor="end">real</text><text x="46" y="30">imaginary</text>
+          </g>
+          <g stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.25">
+            <line x1="220" y1="40" x2="220" y2="160"/><line x1="40" y1="40" x2="220" y2="40"/>
+          </g>
+          <path d="M 80 160 A 40 40 0 0 0 73.3 137.8" fill="none" stroke="var(--text)" stroke-width="1.25"/>
+          <text x="86" y="150" font-family="system-ui, sans-serif" font-size="12" fill="var(--text)">angle</text>
+          <line x1="40" y1="160" x2="212" y2="45" stroke="var(--accent)" stroke-width="2.5"/>
+          <polygon points="220,40 205,41 212,51" fill="var(--accent)"/>
+          <text x="118" y="125" font-family="system-ui, sans-serif" font-size="12" fill="var(--accent)" transform="rotate(-33.7 118 125)">size √13 ≈ 3.61</text>
+          <circle cx="220" cy="40" r="4.5" fill="var(--accent)"/>
+          <text x="228" y="34" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="var(--text)">3 + 2i</text>
+        </svg>
+        <figcaption id="plane-fig-cap">The complex number \(3 + 2i\) is the point 3 to the right and 2 up. Drawn
+          as an arrow from 0 it has a <em>size</em>, \(\sqrt{3^2 + 2^2} = \sqrt{13} \approx 3.61\) by
+          Pythagoras, and an <em>angle</em> measured counterclockwise from the positive real axis (here about
+          33.7°).</figcaption>
+      </figure>
+      <p>Thinking of a complex number as an arrow from 0 to its point gives it two more descriptions: its
+        <a href="resources.html#modulus-and-argument">size</a> (the length of the arrow, written \(|z|\)) and
+        its <a href="resources.html#modulus-and-argument">angle</a> (the direction it points). Adding complex
+        numbers is easy in this picture: add the real parts and the imaginary parts separately, which is the
+        same as placing the arrows head to tail. For example \((3 + 2i) + (1 - i) = 4 + i\).</p>
+      <p>One piece of notation will follow us through the rest of the site. The zeta function's input is
+        always written</p>
+      \[ s = \sigma + it, \]
+      <p>with \(\sigma\) (the Greek letter sigma) for the real part and \(t\) for the imaginary part. So
+        \(s = 2 + 3i\) has \(\sigma = 2\) and \(t = 3\). The real numbers \(s\) of the previous page are the
+        case \(t = 0\).</p>
     </section>
 
     <section id="multiplication-as-rotation">
       <h2>Multiplication as rotation</h2>
-      <p class="todo">TODO: Geometric meaning; powers of i.</p>
+      <p>Multiplying complex numbers uses ordinary algebra plus the one new rule \(i^2 = -1\). For example</p>
+      \[ i \cdot (3 + 2i) = 3i + 2i^2 = -2 + 3i. \]
+      <p>Plot both points and something striking appears: \(-2 + 3i\) is \(3 + 2i\) turned a quarter turn
+        (90°) counterclockwise about 0, with the same size. Multiplying by \(i\) <em>is</em> a quarter turn.
+        Doing it twice is a half turn, which sends every number to its negative, and that is exactly what
+        \(i^2 = -1\) says. The powers of \(i\) go round in a cycle of four:</p>
+      \[ i^1 = i, \quad i^2 = -1, \quad i^3 = -i, \quad i^4 = 1, \quad i^5 = i, \ \ldots \]
+      <p>The general rule is just as geometric: <strong>when you multiply two complex numbers, their sizes
+        multiply and their angles add.</strong> For example \(1 + i\) has size \(\sqrt2\) and angle 45°, so
+        its square should have size 2 and angle 90°. It does: \((1 + i)^2 = 1 + 2i + i^2 = 2i\). Multiplying
+        by a number of size 1 is a pure rotation, and multiplying by a positive real number is a pure
+        stretch or shrink. This rotate-and-stretch picture is what makes complex powers of whole numbers
+        understandable, which is next.</p>
       <details class="go-deeper">
         <summary>Go deeper: Euler's formula</summary>
-        <p class="todo">TODO</p>
+        <p>The exponential function has the power series \(e^x = 1 + x + x^2/2! + x^3/3! + \cdots\), and the
+          series makes sense for complex \(x\) too. Put in \(x = i\theta\) for a real number \(\theta\) and
+          use \(i^2 = -1, i^3 = -i, i^4 = 1, \dots\) to sort the terms into those with and without an \(i\):</p>
+        \[ e^{i\theta} = \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right) + i\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right) = \cos\theta + i\sin\theta. \]
+        <p>This is <a href="resources.html#eulers-formula">Euler's formula</a>, published by Euler in 1748
+          (Roger Cotes had found an equivalent statement in 1714)
+          <a class="cite" href="resources.html#src-euler-formula">[Euler's formula]</a>. Geometrically,
+          \(\cos\theta + i\sin\theta\) is the point at angle \(\theta\) (in radians) on the circle of radius 1,
+          so \(e^{i\theta}\) is "the number of size 1 pointing at angle \(\theta\)". Every complex number can
+          then be written as</p>
+        \[ z = r\,e^{i\theta}, \qquad r = |z|, \quad \theta = \text{the angle of } z. \]
+        <p>The multiplication rule is now the ordinary law of exponents:
+          \(r_1 e^{i\theta_1} \cdot r_2 e^{i\theta_2} = r_1 r_2\, e^{i(\theta_1 + \theta_2)}\). Sizes multiply,
+          angles add. Taking \(\theta = \pi\) (half a turn) gives the famous \(e^{i\pi} = -1\).</p>
+        <p>One caution for later pages: the angle of a complex number is only defined up to whole turns
+          (adding \(2\pi\) changes nothing). This site's code takes the angle between \(-\pi\) and \(\pi\),
+          the usual convention.</p>
       </details>
     </section>
 
     <section id="raising-n-to-a-complex-power">
       <h2>Raising n to a complex power</h2>
-      <p class="todo">TODO: Real part shrinks, imaginary part spins.</p>
-      <figure class="viz" data-viz="complex-spiral">
-        <div class="viz-placeholder">Visualization: <strong>Arrows in the complex plane</strong> — Each term n^(−s) drawn as a rotated, shrunk arrow; their head-to-tail chain spirals toward ζ(s) when Re(s) &gt; 1. <code>visualizations/complex-spiral.js</code></div>
+      <p>The zeta function adds up the numbers \(1/n^s = n^{-s}\). With \(s = \sigma + it\) complex, each of
+        these splits into two pieces:</p>
+      \[ n^{-s} = n^{-\sigma} \cdot n^{-it}. \]
+      <ul>
+        <li><strong>The real part \(\sigma\) sets the size.</strong> \(n^{-\sigma}\) is an ordinary positive
+          number, exactly the term from the previous page. For \(\sigma = 2\) it is \(1/n^2\).</li>
+        <li><strong>The imaginary part \(t\) makes it spin.</strong> \(n^{-it}\) always has size 1. It is a
+          pure rotation, clockwise by \(t \ln n\) radians (a radian is about 57°, so a full turn is
+          \(2\pi \approx 6.28\) radians), where \(\ln\) is the
+          <a href="resources.html#natural-logarithm">natural logarithm</a>.</li>
+      </ul>
+      <p>So for complex \(s\), each term of the zeta sum is an arrow: the \(n\)th arrow has length
+        \(1/n^{\sigma}\) and is turned clockwise by \(t \ln n\). For example, with \(s = 2 + 3i\) the second
+        term \(2^{-s}\) has length \(1/2^2 = 0.25\) and is turned by \(3 \ln 2 \approx 2.08\) radians (about
+        119°), which puts it at about \(-0.122 - 0.218i\).</p>
+      <p>Adding complex numbers means placing their arrows head to tail, so \(\zeta(s)\) is where a chain of
+        ever-shorter, ever-turning arrows ends up. The angles \(t \ln n\) keep growing, but more and more
+        slowly, so the chain curls round in a spiral:</p>
+      <figure class="viz" data-viz="complex-spiral" data-options='{"sigma": 2, "t": 3, "n": 1000}'>
+        <div class="viz-mount"></div>
+        <figcaption>The first \(N\) terms \(n^{-s}\), drawn head to tail starting from 0 (the first dozen as
+          arrows, the rest as a line). The first arrow is always the same, from 0 to 1, because 1 to any power
+          is 1; the choice of \(s\) shows from the second arrow on. And \(s\) itself isn't drawn: the picture
+          shows the terms and their sum, \(\zeta(s)\). At \(s = 2 + 3i\) the chain spirals in to
+          \(\zeta(2 + 3i) \approx 0.7980 - 0.1137i\), marked by the circle: 100 terms get within 0.004 of it,
+          1,000 terms within 0.0004. At \(s = 2\) (\(t = 0\)) nothing turns, and the arrows line up along
+          the real axis to \(\pi^2/6 \approx 1.645\). Push \(\sigma\) down to 1 or below and the chain never
+          settles. "Zoom in on the spiral" leaves out the long first arrow to show the end of the chain close
+          up.</figcaption>
       </figure>
+      <p>Whether the chain settles depends only on the sizes of the arrows, so it depends only on
+        \(\sigma\). When \(\sigma &gt; 1\) the lengths \(1/n^\sigma\) add up to something finite (that was the
+        previous page), so however the arrows turn, the chain can only wander a finite distance and it homes
+        in on a definite point. That point is \(\zeta(s)\). When \(\sigma \le 1\) the lengths add up to
+        infinity, and the chain keeps drifting: the sum has no value. That is a real problem, because the
+        zeros the Riemann Hypothesis is about all have \(\sigma\) between 0 and 1. The
+        <a href="continuation.html">next page</a> explains how \(\zeta(s)\) is still given a meaning there.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Why n^{−it} = e^{−it ln n}</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: why \(n^{-it} = e^{-it\ln n}\)</summary>
+        <p>For a positive number \(n\) and any exponent \(s\), real or complex, the power is <em>defined</em>
+          through the exponential function:</p>
+        \[ n^{s} = e^{s \ln n}. \]
+        <p>For real \(s\) this agrees with the usual powers, since \(n = e^{\ln n}\). It is the only sensible
+          choice for complex \(s\), because it keeps the law \(n^{a+b} = n^a n^b\). Then</p>
+        \[ n^{-s} = e^{-(\sigma + it)\ln n} = e^{-\sigma \ln n}\, e^{-it\ln n} = n^{-\sigma}\left(\cos(t\ln n) - i\sin(t\ln n)\right) \]
+        <p>by Euler's formula. The first factor is the length \(n^{-\sigma}\). The second has size 1 and
+          angle \(-t\ln n\): a clockwise turn by \(t \ln n\) radians.</p>
+        <p>Because \(|n^{-s}| = n^{-\sigma}\), the series \(\sum n^{-s}\) <em>converges absolutely</em> for
+          \(\sigma &gt; 1\): the total length of the arrows is the finite real sum \(\sum n^{-\sigma}\). For
+          \(\sigma \le 1\) it diverges; on the line \(\sigma = 1\), apart from \(s = 1\) itself, the partial
+          sums stay bounded but keep circling (their tail behaves like \(N^{1-s}/(1-s)\), which has constant size \(1/|t|\) there).</p>
       </details>
     </section>
 
     <section id="seeing-a-complex-function">
       <h2>Seeing a complex function</h2>
-      <p class="todo">TODO: Domain colouring; reading zeros and poles on simple examples.</p>
-      <figure class="viz" data-viz="domain-coloring">
-        <div class="viz-placeholder">Visualization: <strong>Domain-coloring explorer</strong> — Colour = angle, brightness = size. Teaches how to read zeros and poles on simple functions (complex page), then shows ζ itself (continuation page). <code>visualizations/domain-coloring.js</code></div>
+      <p>To draw an ordinary function you plot its graph: one number in, one number out, two dimensions. A
+        complex function takes a point of the plane and gives back another point of the plane, which would
+        need four dimensions to graph. The standard way round this is
+        <a href="resources.html#domain-colouring">domain colouring</a>: paint every input point \(z\) with a
+        colour that describes the output \(f(z)\)
+        <a class="cite" href="resources.html#src-wegert">[Wegert]</a>. Every picture of a complex function on
+        this site uses the same rule:</p>
+      <ul>
+        <li><strong>Colour shows the angle of \(f(z)\).</strong> Red means \(f(z)\) is a positive real number,
+          yellow-green that it points straight up (positive imaginary), cyan that it is negative real, and
+          violet that it points straight down. In between, the colours run round the colour wheel in that
+          order.</li>
+        <li><strong>Brightness shows the size of \(f(z)\).</strong> Near-black means \(f(z)\) is close to 0,
+          full colour means size 1, and near-white means very large.</li>
+      </ul>
+      <p>With this rule the most important features of a function jump out. A
+        <a href="resources.html#zero-of-a-function">zero</a>, a point where \(f(z) = 0\), is a black point
+        with every colour arranged around it. A <a href="resources.html#pole">pole</a>, a point where
+        \(f(z)\) blows up to infinity, is a white point, and the colours around it run the other way. Try it
+        on \(z^2 - 1\), which is zero at \(z = 1\) and \(z = -1\), and on \(1/z\), which has a pole at 0:</p>
+      <figure class="viz" data-viz="domain-coloring" data-options='{"fn": "z2-1"}'>
+        <div class="viz-mount"></div>
+        <figcaption>Each point \(z\) of the plane, from \(-2.5\) to \(2.5\) left to right, coloured by the
+          value \(f(z)\): colour = angle, brightness = size, as in the key. Walk once counterclockwise round a
+          zero of \(z^2 - 1\) and the colours go red, yellow, green, cyan, blue, magenta, once. Round the pole
+          of \(1/z\) they go the other way. Round the double zero of \(z^2\) they go round twice.</figcaption>
       </figure>
+      <p>That is all the equipment needed. When the Riemann Hypothesis talks about the "zeros of the zeta
+        function", it means the black points in a picture like this one drawn for \(\zeta(s)\), and its
+        claim is about where those black points are allowed to sit.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Holomorphic functions and why they are so rigid</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: holomorphic functions and why they are so rigid</summary>
+        <p>A complex function \(f\) is <a href="resources.html#holomorphic-function">holomorphic</a> on an
+          open region if it has a complex derivative at every point there:</p>
+        \[ f'(z) = \lim_{h \to 0} \frac{f(z + h) - f(z)}{h}, \]
+        <p>where the limit must be the same whichever direction the complex number \(h\) approaches 0 from.
+          That single condition is far stronger than it looks. Polynomials, \(e^z\), and (as later pages show)
+          \(\zeta(s)\) away from \(s = 1\) are all holomorphic, and every holomorphic function has these
+          properties:</p>
+        <ul>
+          <li>It can be differentiated any number of times, and near each point it equals its own power
+            series \(\sum a_k (z - z_0)^k\).</li>
+          <li>Its zeros are isolated (unless it is zero everywhere), and near a zero of order \(m\) it behaves
+            like \(a\,(z - z_0)^m\). That is why, in the pictures, the colours go round a zero exactly \(m\)
+            times, and round a pole of order \(m\) exactly \(m\) times the other way.</li>
+          <li><strong>The identity theorem:</strong> if two holomorphic functions on a connected region agree
+            on any short segment of a line (or any set of points that piles up somewhere in the region), they
+            agree on the whole region.</li>
+        </ul>
+        <p>The last property is the rigidity that the next page relies on. A holomorphic function is
+          completely determined by its values on a tiny piece of its domain, so if \(\zeta(s)\) can be
+          extended beyond the region where the sum converges at all, there is only <em>one</em> way to do it.
+          The foundations of this theory were laid by Cauchy and by Riemann himself, in his 1851 thesis
+          <a class="cite" href="resources.html#src-riemann-1851">[Riemann 1851]</a>.</p>
       </details>
+      <p>Next: <a href="continuation.html">Extending Zeta Everywhere</a>, where the sum stops working and the
+        zeta function keeps going.</p>
     </section>
     </article>
 

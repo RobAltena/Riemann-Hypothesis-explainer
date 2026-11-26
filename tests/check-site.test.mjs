@@ -2,7 +2,7 @@
 // Run: node --test tests/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -91,34 +91,85 @@ test("a duplicate id is reported", () => {
   assert.ok(hasError(r, "zeta.html", 'duplicate id "the-euler-product"'), r.errors.join("\n"));
 });
 
+// The tests below don't rely on any real page being a skeleton or being finished (that changes as
+// the site is built). They plant their own fixture: a registered viz id and markup on one page.
+const PAGE = "zeta.html";
+const FIXTURE = "fixture-viz";
+const register = (d) =>
+  appendFileSync(join(d, "OUTLINE.md"), "\n| `visualizations/" + FIXTURE + ".js` | **Fixture**: test only | tests |\n");
+const removeBrief = (h) => h.replace(/<aside class="page-brief">[\s\S]*?<\/aside>/, "");
+const append = (html) => (h) => h.replace("</article>", html + "</article>");
+const fixtureFigure = `<figure class="viz" data-viz="${FIXTURE}"></figure>`;
+const fixturePlaceholders = `<p class="todo">TODO: x</p><figure class="viz" data-viz="${FIXTURE}"><div class="viz-placeholder">x</div></figure>`;
+/** Stub every visualization the page uses that doesn't exist yet (never overwrites real ones). */
+const stubMissingViz = (d, page) => {
+  for (const [, id] of readFileSync(join(d, page), "utf8").matchAll(/data-viz="([^"]+)"/g)) {
+    const p = join(d, "visualizations", `${id}.js`);
+    if (!existsSync(p)) writeFileSync(p, "export function mount() { return { destroy() {} }; }\n");
+  }
+};
+
 test("removing the brief while placeholders remain is reported", () => {
-  const r = checkMutated((d) => edit(d, "primes.html", (h) => h.replace(/<aside class="page-brief">[\s\S]*?<\/aside>/, "")));
-  assert.ok(hasError(r, "primes.html", 'class="todo"'), r.errors.join("\n"));
-  assert.ok(hasError(r, "primes.html", "viz-placeholder"), r.errors.join("\n"));
-  assert.equal(r.pages.find((p) => p.file === "primes.html").finished, true);
+  const r = checkMutated((d) => {
+    register(d);
+    edit(d, PAGE, (h) => append(fixturePlaceholders)(removeBrief(h)));
+  });
+  assert.ok(hasError(r, PAGE, 'class="todo"'), r.errors.join("\n"));
+  assert.ok(hasError(r, PAGE, "viz-placeholder"), r.errors.join("\n"));
+  assert.equal(r.pages.find((p) => p.file === PAGE).finished, true);
 });
 
 test("a finished page whose visualization file is missing is reported", () => {
-  const r = checkMutated((d) => edit(d, "primes.html", finishPage));
-  assert.ok(hasError(r, "primes.html", "visualizations/sieve.js doesn't exist"), r.errors.join("\n"));
+  const r = checkMutated((d) => {
+    register(d);
+    edit(d, PAGE, (h) => append(fixtureFigure)(finishPage(h)));
+  });
+  assert.ok(hasError(r, PAGE, `visualizations/${FIXTURE}.js doesn't exist`), r.errors.join("\n"));
 });
 
 test("a finished page whose visualization doesn't export mount() is reported", () => {
   const r = checkMutated((d) => {
-    edit(d, "primes.html", finishPage);
-    writeFileSync(join(d, "visualizations/sieve.js"), "export function draw() {}\n");
-    writeFileSync(join(d, "visualizations/prime-staircase.js"), "export function mount() { return { destroy() {} }; }\n");
+    register(d);
+    edit(d, PAGE, (h) => append(fixtureFigure)(finishPage(h)));
+    writeFileSync(join(d, `visualizations/${FIXTURE}.js`), "export function draw() {}\n");
   });
-  assert.ok(hasError(r, "visualizations/sieve.js does not export mount()"), r.errors.join("\n"));
+  assert.ok(hasError(r, `visualizations/${FIXTURE}.js does not export mount()`), r.errors.join("\n"));
 });
 
 test("a correctly finished page passes and counts as finished", () => {
   const r = checkMutated((d) => {
-    edit(d, "primes.html", finishPage);
-    for (const id of ["sieve", "prime-staircase"]) {
-      writeFileSync(join(d, `visualizations/${id}.js`), "export function mount() { return { destroy() {} }; }\n");
-    }
+    edit(d, PAGE, finishPage);
+    stubMissingViz(d, PAGE);
   });
   assert.deepEqual(r.errors, []);
-  assert.equal(r.pages.filter((p) => p.finished).map((p) => p.file).join(), "primes.html");
+  assert.equal(r.pages.find((p) => p.file === PAGE).finished, true);
+});
+
+test("an unfinished page (brief present) may keep its placeholders", () => {
+  const r = checkMutated((d) => {
+    register(d);
+    edit(d, PAGE, (h) => {
+      const withBrief = h.includes('class="page-brief"') ? h : h.replace("<article>", '<article><aside class="page-brief">brief</aside>');
+      return append(fixturePlaceholders)(withBrief);
+    });
+  });
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.pages.find((p) => p.file === PAGE).finished, false);
+});
+
+test("math that lost its backslashes is reported", () => {
+  const r = checkMutated((d) => edit(d, PAGE, append("<p>(operatorname{Li}(x)) and (sum_{n} 1/n)</p>")));
+  assert.ok(hasError(r, PAGE, 'LaTeX command "operatorname" without its backslash'), r.errors.join("\n"));
+  assert.ok(hasError(r, PAGE, 'LaTeX command "sum_" without its backslash'), r.errors.join("\n"));
+});
+
+test("a tab character in page text is reported", () => {
+  const r = checkMutated((d) => edit(d, PAGE, append("<p>(x \tto 1)</p>")));
+  assert.ok(hasError(r, PAGE, "tab character"), r.errors.join("\n"));
+});
+
+test("correct LaTeX and ordinary prose are not flagged", () => {
+  const ok = String.raw`<p>\(\operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t} \to \infty\), an approximation; infinitely many.</p>`;
+  const r = checkMutated((d) => edit(d, PAGE, append(ok)));
+  assert.deepEqual(r.errors.filter((e) => e.includes("backslash") || e.includes("tab")), []);
 });

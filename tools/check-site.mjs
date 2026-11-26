@@ -14,9 +14,14 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 export const ALLOWED_EXTERNAL = [
   /^https:\/\/cdn\.jsdelivr\.net\/npm\/katex@\d+\.\d+\.\d+\/dist\//,
 ];
-const REQUIRED_ASSETS = ["css/style.css", "js/site.js"];
+// katex-init.js is a classic script so math renders even from file:// (see that file).
+const REQUIRED_ASSETS = ["css/style.css", "js/katex-init.js", "js/site.js"];
 const KATEX_FILES = ["katex.min.css", "katex.min.js", "contrib/auto-render.min.js"];
 const MOUNT_EXPORT = /export\s+(async\s+)?function\s+mount\b|export\s+(const|let|var)\s+mount\b|export\s*\{[^}]*\bmount\b[^}]*\}/;
+
+// LaTeX command names that never occur in ordinary prose; seen without a leading backslash they mean
+// the backslash was lost.
+const LATEX_WITHOUT_BACKSLASH = /(^|[^\\A-Za-z])(operatorname|tfrac|dfrac|frac(?=\{)|sqrt(?=\{)|sum_|prod_|int_|mathrm|mathbb|cdots|ldots|infty|varepsilon)/g;
 
 const stripComments = (html) => html.replace(/<!--[\s\S]*?-->/g, "");
 
@@ -94,6 +99,15 @@ export function checkSite(rootArg) {
   for (const abs of htmlFiles) {
     const file = rel(abs);
     const html = load(abs);
+
+    // Math that lost its backslashes (e.g. "(operatorname{Li}(x))", or "\to" turned into a tab):
+    // the fingerprint of a shell-escaping accident. KaTeX can't render it and no other check sees it.
+    const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, "");
+    for (const m of text.matchAll(LATEX_WITHOUT_BACKSLASH)) {
+      const line = text.slice(0, m.index + 1).split("\n").length;
+      err(file, `line ${line}: LaTeX command "${m[2]}" without its backslash (broken escaping?)`);
+    }
+    if (text.includes("\t")) err(file, `line ${text.slice(0, text.indexOf("\t")).split("\n").length}: tab character (a stripped "\\t…" LaTeX command?)`);
 
     const seen = new Set();
     for (const id of idsIn(html)) {

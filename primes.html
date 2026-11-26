@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/katex-init.js"></script>
   <script type="module" src="js/site.js"></script>
 </head>
 <body>
@@ -38,86 +39,192 @@
       <h1>The Primes</h1>
       <p class="lede">Is there a pattern to the prime numbers?</p>
 
-      <!-- PAGE BRIEF: placeholder for the build session. Delete this <aside> once the page is written.
-           Full spec lives in OUTLINE.md; keep the two in sync if the plan changes. -->
-      <aside class="page-brief">
-        <h2>Page brief <span>(placeholder)</span></h2>
-        <h3>What this page explains</h3>
-        <p>What primes are and why they are the building blocks of all whole numbers; that there are infinitely many; that their gaps are irregular; and that, counted in bulk, they thin out with striking regularity — the prime-counting function π(x), Gauss's and Legendre's guesses, and the Prime Number Theorem.</p>
-        <h3>Why it's here</h3>
-        <p>The Riemann Hypothesis is, at bottom, a claim about how closely a smooth curve can track the jagged count of primes. This page creates the tension the whole site resolves: locally random, globally regular. Everything later is a tool for making that 'regular' precise.</p>
-        <dl>
-          <dt>Builds on</dt><dd>—</dd>
-          <dt>Leads to</dt><dd><a href="zeta.html">Euler and the Zeta Function</a></dd>
-        </dl>
-        <h3>Intuitive layer (main text)</h3>
-        <ul>
-          <li>Primes as atoms: every whole number factors into primes in exactly one way</li>
-          <li>Euclid: there is no largest prime</li>
-          <li>Gaps look erratic (twin primes, long deserts)</li>
-          <li>Zoom out: π(x) looks like a smooth curve; the density near x is about 1/ln x</li>
-        </ul>
-        <h3>Go-deeper layer</h3>
-        <ul>
-          <li>Euclid's proof</li>
-          <li>Statement of the Prime Number Theorem: π(x) ~ x / ln x, and the sharper Li(x)</li>
-          <li>Relative vs. absolute error — the PNT controls the first, RH the second</li>
-          <li>Chebyshev's bounds (1850s) as the first rigorous progress</li>
-        </ul>
-        <h3>Visualizations</h3>
-        <ul>
-          <li>Sieve of Eratosthenes (visualizations/sieve.js)</li>
-          <li>Prime-counting staircase (visualizations/prime-staircase.js)</li>
-        </ul>
-        <h3>Accuracy checks before publishing</h3>
-        <ul>
-          <li>Gauss's conjecture date (~1792–93, aged ~15) comes from his own 1849 letter to Encke — attribute it that way</li>
-          <li>Legendre's formula x/(ln x − 1.08366) — check publication year (1798 vs 1808 edition)</li>
-          <li>Don't say Li(x) &gt; π(x) always: Littlewood (1914) proved the sign changes infinitely often</li>
-        </ul>
-      </aside>
+      <p>The Riemann Hypothesis looks like a statement about an obscure function. Underneath, it is a
+        statement about the prime numbers: how evenly they are spread among the whole numbers. This page
+        sets up the puzzle. Close up, primes look scattered almost at random. From far away, they thin out
+        with remarkable smoothness. The rest of the site is about how precisely that smoothness can be
+        pinned down.</p>
 
     <section id="atoms-of-arithmetic">
       <h2>Atoms of arithmetic</h2>
-      <p class="todo">TODO: Definition, unique factorisation, the sieve.</p>
-      <figure class="viz" data-viz="sieve">
-        <div class="viz-placeholder">Visualization: <strong>Sieve of Eratosthenes</strong> — Primes as what's left after crossing out multiples; why they are the 'atoms' of multiplication. <code>visualizations/sieve.js</code></div>
+      <p>A <a href="resources.html#prime-number">prime number</a> is a whole number greater than 1 whose
+        only divisors are 1 and itself: 2, 3, 5, 7, 11, 13, … A whole number greater than 1 that isn't prime,
+        like 12 = 2 · 2 · 3, is called <a href="resources.html#composite-number">composite</a>.</p>
+      <p>Primes matter because every whole number is built out of them, and in only one way. Just as every
+        molecule is a particular combination of atoms, every whole number greater than 1 is a product of
+        primes, and that product is unique apart from the order you write it in:</p>
+      \[ 360 = 2^3 \cdot 3^2 \cdot 5 . \]
+      <p>No other combination of primes multiplies to 360. This is the
+        <a href="resources.html#fundamental-theorem-of-arithmetic">fundamental theorem of arithmetic</a>,
+        and it is also why 1 is not counted as a prime: if it were, you could tack on as many factors of 1
+        as you liked and the "only one way" would fail.</p>
+      <p>A simple way to find the primes is the sieve traditionally credited to Eratosthenes (3rd century BC).
+        Write out the numbers, take the first one that hasn't been crossed out (it must be prime), cross out
+        all of its multiples, and repeat. Whatever survives is prime.</p>
+      <figure class="viz" data-viz="sieve" data-options='{"max": 100}'>
+        <div class="viz-mount"></div>
+        <figcaption>Press <em>Next step</em> to sieve the numbers up to 100. After 2, 3, 5 and 7 the process
+          can stop: the next candidate, 11, has 11² = 121 &gt; 100, so every composite number up to 100 has
+          already been crossed out. Exactly 25 numbers survive.</figcaption>
       </figure>
       <details class="go-deeper">
-        <summary>Go deeper: Euclid's proof of infinitely many primes</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: Euclid's proof that the primes never run out</summary>
+        <p>Suppose someone hands you a finite list of primes \(p_1, p_2, \dots, p_n\). Multiply them all
+          together and add 1:</p>
+        \[ N = p_1 p_2 \cdots p_n + 1 . \]
+        <p>\(N\) is bigger than 1, so it has at least one prime factor \(q\). But dividing \(N\) by any
+          \(p_i\) on the list leaves remainder 1, so \(q\) is not on the list. Every finite list of primes is
+          missing at least one prime, so there are infinitely many. The argument is Proposition 20 of Book IX
+          of Euclid's <cite>Elements</cite> (around 300 BC)
+          <a class="cite" href="resources.html#src-euclid">[Euclid]</a>.</p>
+        <p>A common slip is to say that \(N\) itself must be prime. It needn't be:
+          \(2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30031 = 59 \cdot 509\). The proof only needs
+          \(N\) to have <em>some</em> prime factor that is not on the list.</p>
       </details>
     </section>
 
     <section id="no-obvious-pattern">
       <h2>No obvious pattern</h2>
-      <p class="todo">TODO: Gaps, twin primes, the feeling of randomness.</p>
+      <p>Here are the primes below 100:</p>
+      <p class="callout">2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97</p>
+      <p>The gaps between them jump around: 1, 2, 2, 4, 2, 4, 2, 4, 6, 2, 6, … Some primes come in close
+        pairs two apart, like 11 and 13, or 71 and 73. These are called
+        <a href="resources.html#twin-primes">twin primes</a>, and nobody knows whether there are
+        infinitely many of them (that is the <em>twin prime conjecture</em>, still open). Other gaps can be as
+        long as you like. For example, none of the four numbers \(5! + 2, \dots, 5! + 5\) (that is,
+        122, 123, 124, 125) is prime, because \(5! + k\) is divisible by \(k\). The same trick with
+        \(n!\) gives a run of \(n - 1\) composite numbers in a row, for any \(n\).</p>
+      <p>Nobody has found a simple rule that tells you where the next prime will be. Yet the primes do
+        thin out in a steady way. There are 25 primes among the first hundred numbers, 16 in the hundred
+        numbers after 1,000, and only 6 in the hundred numbers after 1,000,000. Counting in larger blocks
+        makes that thinning much more regular, and that is where we go next.</p>
     </section>
 
     <section id="counting-primes-x">
       <h2>Counting primes: π(x)</h2>
-      <p class="todo">TODO: Introduce π(x) and the staircase picture.</p>
-      <figure class="viz" data-viz="prime-staircase">
-        <div class="viz-placeholder">Visualization: <strong>Prime-counting staircase</strong> — π(x) against x/ln x and Li(x), zoomable from x≈100 to x≈10^7: jagged up close, smooth from afar; Li(x) is the better fit. <code>visualizations/prime-staircase.js</code></div>
+      <p>Write \(\pi(x)\) for the number of primes up to \(x\). (This \(\pi\) has nothing to do with the
+        circle constant 3.14…; the notation is just traditional.) So \(\pi(10) = 4\), because of 2, 3, 5
+        and 7, and \(\pi(100) = 25\). This is the
+        <a href="resources.html#prime-counting-function">prime-counting function</a>.</p>
+      <p>Drawn as a graph, \(\pi(x)\) is a staircase that steps up by 1 at every prime. Zoom in and the
+        steps are irregular. Zoom out and the staircase looks like a smooth, gently bending curve. The
+        other two curves in the chart are guesses for that smooth shape, explained in the next section.</p>
+      <figure class="viz" data-viz="prime-staircase" data-options='{"xMax": 1000, "lookup": 1000}'>
+        <div class="viz-mount"></div>
+        <figcaption>Drag <em>Show x up to</em> from 100 to 10 million and watch the staircase turn into a
+          smooth curve. Type any number into <em>Look up x</em> to read off \(\pi(x)\) exactly. The
+          <em>Differences</em> view plots how far each guess is from the true count.</figcaption>
       </figure>
+      <p>Counting further shows the pattern. The table below gives \(\pi(x)\) at powers of ten, and in the
+        last column the average gap between primes up to \(x\), which is \(x / \pi(x)\)
+        <a class="cite" href="resources.html#src-oeis-a006880">[OEIS A006880]</a>:</p>
+      <div class="table-scroll">
+        <table class="number-table">
+          <caption>Every factor of 10 in \(x\) adds about 2.3 to the average gap.</caption>
+          <thead><tr><th scope="col">\(x\)</th><th scope="col">\(\pi(x)\)</th><th scope="col">\(x / \pi(x)\)</th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>4</td><td>2.50</td></tr>
+            <tr><td>100</td><td>25</td><td>4.00</td></tr>
+            <tr><td>1,000</td><td>168</td><td>5.95</td></tr>
+            <tr><td>10,000</td><td>1,229</td><td>8.14</td></tr>
+            <tr><td>100,000</td><td>9,592</td><td>10.43</td></tr>
+            <tr><td>1,000,000</td><td>78,498</td><td>12.74</td></tr>
+            <tr><td>10,000,000</td><td>664,579</td><td>15.05</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Each time \(x\) gets ten times bigger, the average gap grows by roughly the same amount, about
+        2.3. Something that grows by a fixed amount whenever its input is multiplied by a fixed factor is a
+        logarithm. In fact \(\ln 10 \approx 2.303\), where \(\ln\) is the
+        <a href="resources.html#natural-logarithm">natural logarithm</a>. So the average gap between
+        primes near \(x\) is about \(\ln x\).</p>
     </section>
 
     <section id="gauss-s-guess">
       <h2>Gauss's guess</h2>
-      <p class="todo">TODO: Density ~ 1/ln x, x/ln x, and the logarithmic integral Li(x).</p>
+      <p>Carl Friedrich Gauss noticed exactly this as a teenager. In a letter to his former student Johann
+        Encke, dated 24 December 1849, he recalled that his prime counting began "in 1792 or 1793", when he
+        was 15 or 16. He had found that the frequency of primes is "on the average inversely proportional to
+        the logarithm" <a class="cite" href="resources.html#src-gauss-1849">[Gauss 1849]</a>. In other
+        words, near \(x\) roughly one number in \(\ln x\) is prime.</p>
+      <p>If near each number \(t\) the chance of being prime is about \(1/\ln t\), then adding up those
+        chances from 2 to \(x\) should give about the number of primes up to \(x\). That sum, done as an
+        integral, is the <a href="resources.html#logarithmic-integral">logarithmic integral</a>:</p>
+      \[ \pi(x) \approx \operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t} . \]
+      <p>Gauss wrote down essentially this integral in the same letter. A cruder version replaces the
+        changing density by its value at \(x\), giving \(x / \ln x\). Both curves are in the chart above.
+        \(\operatorname{Li}(x)\) hugs the staircase; \(x/\ln x\) falls visibly below it. At \(x\) = 10 million,
+        \(\operatorname{Li}(x)\) overshoots \(\pi(x)\) by about 340, while \(x/\ln x\) undershoots by about
+        44,000.</p>
+      <p>Adrien-Marie Legendre proposed a formula of the form \(x/(A\ln x + B)\) in the first edition of his
+        book on number theory (1797 or 1798). In the 1808 edition he gave \(x/(\ln x - 1.08366)\) <a class="cite" href="resources.html#src-legendre">[Legendre]</a>.
+        It fits the tables of his day remarkably well: up to \(x\) = 100,000 it is even closer than
+        \(\operatorname{Li}(x)\). But its constant turns out to be wrong in the long run (the best constant is
+        exactly 1), and by \(x\) = 10 million \(\operatorname{Li}(x)\) is already ahead.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Definition of Li(x); why it beats x/ln x</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: Li(x) versus li(x), and why Li(x) beats x/ln x</summary>
+        <p>Two versions of the logarithmic integral are in use. The one above starts at 2:
+          \(\operatorname{Li}(x) = \int_2^x dt/\ln t\). The other starts at 0, stepping over the point
+          \(t = 1\) where \(1/\ln t\) blows up by taking a symmetric limit (a "principal value"):</p>
+        \[ \operatorname{li}(x) = \lim_{\varepsilon \to 0^+} \left( \int_0^{1-\varepsilon} \frac{dt}{\ln t} + \int_{1+\varepsilon}^x \frac{dt}{\ln t} \right),
+           \qquad \operatorname{Li}(x) = \operatorname{li}(x) - \operatorname{li}(2), \quad \operatorname{li}(2) \approx 1.045 . \]
+        <p>The difference of about 1.045 doesn't matter for how good the approximation is. Later pages use
+          \(\operatorname{li}\), because it is the version that appears in Riemann's formulas.</p>
+        <p>Integrating by parts repeatedly shows how the two approximations are related:</p>
+        \[ \operatorname{Li}(x) = \frac{x}{\ln x} + \frac{x}{(\ln x)^2} + \frac{2x}{(\ln x)^3} + \cdots \]
+        <p>(this is an asymptotic series: you stop after a few terms). So \(x/\ln x\) is just the first term of
+          \(\operatorname{Li}(x)\). The terms it drops are of size about \(x/(\ln x)^2\), which is why its
+          error keeps growing so quickly. At \(x = 10^7\), \(x/(\ln x)^2\) alone is about 38,000.</p>
       </details>
     </section>
 
     <section id="the-prime-number-theorem">
       <h2>The Prime Number Theorem</h2>
-      <p class="todo">TODO: Stated here, proved 1896 (story on the History page). The open question: how big is the error π(x) − Li(x)?</p>
+      <p>Gauss's and Legendre's guesses were confirmed in 1896, when Jacques Hadamard and Charles de la
+        Vallée Poussin independently proved the
+        <a href="resources.html#prime-number-theorem">Prime Number Theorem</a>
+        <a class="cite" href="resources.html#src-pnt-1896">[Hadamard; de la Vallée Poussin 1896]</a>:</p>
+      \[ \lim_{x \to \infty} \frac{\pi(x)}{x / \ln x} = 1, \qquad \text{equivalently} \qquad \lim_{x \to \infty} \frac{\pi(x)}{\operatorname{Li}(x)} = 1 . \]
+      <p>Both proofs went through Riemann's zeta function, the subject of the next pages. The story of that
+        proof is on the <a href="history.html">History</a> page.</p>
+      <p>The theorem says that \(\operatorname{Li}(x)\) gets the count right <em>in proportion</em>: the
+        error becomes a vanishing fraction of the total. It says nothing precise about how big the error
+        \(\pi(x) - \operatorname{Li}(x)\) actually is. That is the open question. Switch the chart to
+        <em>Differences</em> and the error \(\operatorname{Li}(x) - \pi(x)\) grows, but much more slowly
+        than \(\pi(x)\) itself. How fast can it grow? The Riemann Hypothesis turns out to be exactly the
+        statement that it grows only about as fast as \(\sqrt{x}\,\ln x\), essentially as small as it could
+        possibly be. We will get there on the page
+        <a href="explicit-formula.html">How the Zeros Control the Primes</a>.</p>
+      <p>One warning about trusting the pictures. For every \(x\) from 8 up to 10 million, and in fact as
+        far as anyone has ever counted, \(\operatorname{Li}(x)\) is larger than \(\pi(x)\). It is tempting to
+        conclude that it always is. In 1914 John Edensor Littlewood proved that it isn't: the difference
+        changes sign infinitely often <a class="cite" href="resources.html#src-littlewood-1914">[Littlewood 1914]</a>.
+        The first place where \(\pi(x)\) overtakes is so far out that no direct count will ever reach it.
+        Calculations have found a region near \(1.4 \times 10^{316}\) where it happens, and nobody knows
+        whether there is an earlier crossing <a class="cite" href="resources.html#src-bays-hudson-2000">[Bays &amp; Hudson 2000]</a>.
+        With primes, even overwhelming numerical evidence is not a proof.</p>
       <details class="go-deeper">
-        <summary>Go deeper: Relative vs. absolute error; Chebyshev's bounds</summary>
-        <p class="todo">TODO</p>
+        <summary>Go deeper: relative versus absolute error, and Chebyshev's bounds</summary>
+        <p>Write \(E(x) = \pi(x) - \operatorname{Li}(x)\). The Prime Number Theorem says the
+          <em>relative</em> error \(E(x)/\pi(x)\) tends to 0. That is compatible with \(E(x)\) itself growing
+          without bound, and it does, since Littlewood showed it is sometimes larger than a constant times
+          \(\sqrt{x}\,\ln\ln\ln x / \ln x\) in absolute value. The question that matters for the Riemann
+          Hypothesis is the <em>absolute</em> size of \(E(x)\). In 1901 Helge von Koch showed that the
+          Riemann Hypothesis is equivalent to</p>
+        \[ |\pi(x) - \operatorname{Li}(x)| \le C \sqrt{x}\, \ln x \quad \text{for some constant } C \text{ and all } x \ge 2 \]
+        <p><a class="cite" href="resources.html#src-von-koch-1901">[von Koch 1901]</a>.</p>
+        <p>Before the Prime Number Theorem was proved, the first rigorous progress came from Pafnuty
+          Chebyshev in memoirs from 1848–1850 <a class="cite" href="resources.html#src-chebyshev">[Chebyshev]</a>.
+          He proved that for all sufficiently large \(x\),</p>
+        \[ 0.92129 \, \frac{x}{\ln x} \;<\; \pi(x) \;<\; 1.10555 \, \frac{x}{\ln x}, \]
+        <p>so \(x/\ln x\) is the right size, up to about 10%. He also proved that <em>if</em> the ratio
+          \(\pi(x) / (x/\ln x)\) settles down to a limit, that limit must be 1. Proving that the limit exists
+          took another half century. ("Sufficiently large" matters here: the bounds as written can fail for
+          small \(x\). At \(x = 100\), for instance, \(1.10555 \cdot 100/\ln 100 \approx 24.0\), which is less
+          than \(\pi(100) = 25\).)</p>
       </details>
+      <p>Next: <a href="zeta.html">Euler and the Zeta Function</a>, a function that turns out to encode all
+        of the primes at once.</p>
     </section>
     </article>
 

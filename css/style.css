@@ -94,6 +94,9 @@ h2 { margin-top: 2.5rem; }
   color: var(--muted);
 }
 .lede { font-size: 1.25rem; color: var(--muted); margin-top: 0; }
+/* Shown only on narrow screens: the site is designed for desktop, phones are best-effort. */
+.small-screen-note { display: none; font: 0.85rem/1.4 system-ui, sans-serif; color: var(--muted); }
+@media (max-width: 40rem) { .small-screen-note { display: block; } }
 
 /* ---------- layered depth ---------- */
 .go-deeper {

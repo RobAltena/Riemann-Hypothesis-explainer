@@ -21,6 +21,14 @@ curious newcomer and a math enthusiast can both get something out of it.
   would be genuinely painful — don't add a library for convenience alone.
 - Vanilla JS modules (`<script type="module">`), split by page/feature, no transpilation.
 
+## Target devices
+
+- Desktop/laptop browsers are the priority. Design and tune layouts and visualizations for those.
+- Phones are best-effort: pages must stay usable at 375px (no horizontal scroll, nothing broken,
+  which `tools/browser-check.mjs` still enforces), but don't spend effort optimizing visualizations
+  or layouts for small screens. The title page shows a small-screen-only note saying so
+  (`.small-screen-note` in `index.html`).
+
 ## Structure conventions
 
 - One HTML file per major topic/page; shared chrome (nav, footer) duplicated or templated

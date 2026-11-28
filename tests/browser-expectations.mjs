@@ -169,6 +169,70 @@ export const EXPECTATIONS = {
       }
     `),
   ],
+  "grid-warp": [
+    check("five function buttons; ζ settings hidden; slider to the end shows the image", `
+      if (host.querySelectorAll("button[data-fn]").length !== 5) return "buttons: " + host.querySelectorAll("button[data-fn]").length;
+      const sel = host.querySelector("select");
+      if (sel && sel.closest(".viz-controls").style.display !== "none") return "ζ settings visible for simple functions";
+      const cv = host.querySelector("canvas");
+      await setInput(host.querySelector('input[type="range"]'), 1000, "input");
+      return (cv.dataset.lambda === "1.000" && text().includes("image f(z)")) || "lambda " + cv.dataset.lambda;
+    `),
+    check("Play runs the animation to the image, then offers to play back", `
+      await setInput(host.querySelector('input[type="range"]'), 0, "input");
+      button("Play ▶").click();
+      const cv = host.querySelector("canvas");
+      for (let i = 0; i < 100 && !button("Play back ◀"); i++) await sleep(50);
+      return (cv.dataset.lambda === "1.000" && !!button("Play back ◀")) || "lambda " + cv.dataset.lambda;
+    `),
+    check("switching function rebuilds, and the legend lists zeros/poles", `
+      host.querySelector('button[data-fn="inv"]').click(); await sleep(50);
+      const cv = host.querySelector("canvas");
+      if (cv.dataset.fn !== "inv" || !text().includes("✕ pole") || text().includes("● zero")) return "inv: " + text();
+      host.querySelector('button[data-fn="mobius"]').click(); await sleep(50);
+      return (cv.dataset.fn === "mobius" && text().includes("● zero") && text().includes("✕ pole")) || "mobius: " + text();
+    `),
+    check("ζ as continuation.html mounts it: no buttons, settings shown and working", `
+      const { mount } = await import("./grid-warp.js");
+      const box = document.createElement("div");
+      box.style.width = "343px";
+      document.body.append(box);
+      const inst = mount(box, { fn: "zeta", functions: ["zeta"] });
+      try {
+        if (box.querySelector("button[data-fn]")) return "single-function mount should not show buttons";
+        const sels = box.querySelectorAll("select");
+        if (sels.length !== 2 || sels[0].closest(".viz-controls").style.display === "none") return "settings missing";
+        sels[0].value = "1.1"; sels[0].dispatchEvent(new Event("change"));
+        sels[1].value = "20"; sels[1].dispatchEvent(new Event("change"));
+        const cv = box.querySelector("canvas");
+        return (cv.dataset.ready === "true" && cv.dataset.fn === "zeta" && /1\\.1 ≤ Re\\(s\\)|ζ\\(s\\) on part/.test(cv.getAttribute("aria-label"))) || "aria: " + cv.getAttribute("aria-label");
+      } finally {
+        inst.destroy();
+        box.remove();
+      }
+    `),
+    check("full ζ as continuation.html mounts it: one height setting, 'Highlighted lines only' works, height switch rebuilds", `
+      const { mount } = await import("./grid-warp.js");
+      const box = document.createElement("div");
+      box.style.width = "600px";
+      document.body.append(box);
+      const inst = mount(box, { fn: "zeta-full", functions: ["zeta-full"], lambda: 1 });
+      try {
+        const sels = box.querySelectorAll("select");
+        if (sels.length !== 1) return "settings: " + sels.length + " selects";
+        const only = box.querySelector(".gw-special-only");
+        if (!only || only.style.display === "none") return "no 'Highlighted lines only' box";
+        const cv = box.querySelector("canvas");
+        if (cv.dataset.fn !== "zeta-full" || cv.dataset.lambda !== "1.000") return "fn/lambda " + cv.dataset.fn + " " + cv.dataset.lambda;
+        only.querySelector("input").click(); await sleep(50);
+        sels[0].value = "15"; sels[0].dispatchEvent(new Event("change")); await sleep(50);
+        return (cv.dataset.ready === "true" && /critical line/.test(box.textContent)) || "legend: " + box.textContent;
+      } finally {
+        inst.destroy();
+        box.remove();
+      }
+    `),
+  ],
   "geometric-continuation": [
     check("at x = 0.5 the partial sums approach 2", `
       button("x = 0.5").click(); await sleep(100);

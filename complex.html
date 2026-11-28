@@ -236,6 +236,20 @@
           zero of \(z^2 - 1\) and the colours go red, yellow, green, cyan, blue, magenta, once. Round the pole
           of \(1/z\) they go the other way. Round the double zero of \(z^2\) they go round twice.</figcaption>
       </figure>
+      <p>There is a second way to see the same functions. Draw a grid of straight lines in the plane, apply
+        \(f\) to every point of every line, and look at where the lines end up. The colour picture is better
+        at showing zeros and poles. The grid is better at showing what \(f\) does to the plane's shape: lines
+        bend into curves, but wherever two lines crossed at right angles, their images still cross at right
+        angles (except where the derivative \(f'(z)\) is 0).</p>
+      <figure class="viz" data-viz="grid-warp" data-options='{"fn": "z2"}'>
+        <div class="viz-mount"></div>
+        <figcaption>A grid on the square from \(-2.5\) to \(2.5\), and its image under the chosen \(f\). Press
+          Play or drag the slider. The in-between frames are only a straight-line blend,
+          \((1 - \lambda)\,z + \lambda\,f(z)\), so the eye can follow each line; only the two ends are
+          meaningful. Zeros (dots) slide to 0. Poles (crosses) fade out, because their image is at infinity;
+          for \(1/z\) and \((z - 1)/(z + 1)\) the grid is shifted by \(\tfrac14\) so that no line runs through
+          the pole. Both axes always use the same scale, so angles on screen are true angles.</figcaption>
+      </figure>
       <p>That is all the equipment needed. When the Riemann Hypothesis talks about the "zeros of the zeta
         function", it means the black points in a picture like this one drawn for \(\zeta(s)\), and its
         claim is about where those black points are allowed to sit.</p>

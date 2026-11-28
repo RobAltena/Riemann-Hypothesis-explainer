@@ -58,6 +58,29 @@
         factors that are never zero, and the product can't be zero either. The zeros the Riemann Hypothesis
         is about all have real part between 0 and 1, in territory the sum can't reach. To talk about them at
         all, \(\zeta\) has to be extended.</p>
+      <p>Here is what \(\zeta\) does on the half where the sum works, drawn as a
+        <a href="complex.html#seeing-a-complex-function">grid warp</a>: a grid of lines in the \(s\)-plane,
+        animated to where \(\zeta\) sends them.</p>
+      <figure class="viz" data-viz="grid-warp" data-options='{"fn": "zeta", "functions": ["zeta"]}'>
+        <div class="viz-mount"></div>
+        <figcaption>A grid on \(\sigma_{\min} \le \sigma \le 4\), \(|t| \le T\), and its image under \(\zeta\).
+          Press Play or drag the slider; only the two ends of the animation are meaningful, the frames in
+          between are a straight-line blend for the eye. The real axis (green) stays real, since every term
+          \(n^{-\sigma}\) is then positive. The top half mirrors the bottom, because
+          \(\zeta(\bar s) = \overline{\zeta(s)}\). Above all, the image never reaches 0.</figcaption>
+      </figure>
+      <details class="go-deeper">
+        <summary>Go deeper: why the image stays inside a ring around 0</summary>
+        <p>For \(\sigma &gt; 1\) the triangle inequality gives \(|\zeta(s)| \le \sum n^{-\sigma} = \zeta(\sigma)\).
+          In the other direction, each factor of the Euler product satisfies
+          \(|1 - p^{-s}|^{-1} \ge (1 + p^{-\sigma})^{-1}\), and
+          \(\prod_p (1 + p^{-\sigma}) = \zeta(\sigma)/\zeta(2\sigma)\). So along the vertical line at \(\sigma\),</p>
+        \[ \frac{\zeta(2\sigma)}{\zeta(\sigma)} \le |\zeta(\sigma + it)| \le \zeta(\sigma). \]
+        <p>Each vertical line's image stays in a ring around 0, and the rings shrink onto the circle
+          \(|w| = 1\) as \(\sigma\) grows. That is a second proof that there are no zeros with
+          \(\sigma &gt; 1\). It says nothing about the critical strip: as \(\sigma\) comes down to 1, the inner
+          radius \(\zeta(2\sigma)/\zeta(\sigma)\) shrinks to 0.</p>
+      </details>
     </section>
 
     <section id="a-simpler-example">
@@ -204,6 +227,17 @@
       <p>That second point is the first hint of why the line \(\operatorname{Re}(s) = \tfrac12\) matters.
         Zeros in the strip either sit exactly on it or come in pairs placed symmetrically about it. The
         Riemann Hypothesis says it is always the first.</p>
+      <p>The same extended \(\zeta\) as a grid warp, like the one for \(\sigma &gt; 1\) at the top of this page,
+        now with the grid reaching across the critical strip and into \(\sigma &lt; 0\):</p>
+      <figure class="viz" data-viz="grid-warp" data-options='{"fn": "zeta-full", "functions": ["zeta-full"]}'>
+        <div class="viz-mount"></div>
+        <figcaption>A grid on \(-5 \le \sigma \le 3\), \(|t| \le 30\), and its image under the extended
+          \(\zeta\). The final picture is cut off at a fixed window around 0, because on the left, away from
+          the real axis, the values become very large. Every zero, trivial or not, slides to 0, so the
+          image of the critical line (green) passes through 0 once for each zero on it: three times above the
+          real axis and three times below, at heights \(14.13\), \(21.02\) and \(25.01\). Tick "Highlighted
+          lines only" to see just the critical line and the real axis.</figcaption>
+      </figure>
       <details class="go-deeper">
         <summary>Go deeper: the full functional equation, and \(\xi(s)\)</summary>
         <p>In one standard form:</p>

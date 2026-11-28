@@ -881,6 +881,7 @@ check-site all pass, with 12 finished and 0 pending.
 | `visualizations/euler-product.js` | **Sum vs. Euler product** — Partial sums over integers and partial products over primes converging to the same ζ(s). | zeta |
 | `visualizations/complex-spiral.js` | **Arrows in the complex plane** — Each term n^(−s) drawn as a rotated, shrunk arrow; their head-to-tail chain spirals toward ζ(s) when Re(s) > 1. | complex |
 | `visualizations/domain-coloring.js` | **Domain-coloring explorer** — Colour = angle, brightness = size. Teaches how to read zeros and poles on simple functions (complex page), then shows ζ itself (continuation page). | complex, continuation |
+| `visualizations/grid-warp.js` | **Grid warp** — A grid of lines animated into its image under f (z, z², z² − 1, 1/z, (z − 1)/(z + 1)), then under ζ on part of Re(s) > 1, then under the extended ζ on −5 ≤ Re(s) ≤ 3. Shows lines bending while right angles survive, z² covering the plane twice, ζ crowding towards 1 and never reaching 0 on the half-plane where the sum converges, and the image of the critical line passing through 0 at each zero. | complex, continuation |
 | `visualizations/geometric-continuation.js` | **Continuing 1 + x + x² + …** — Partial sums agree with 1/(1−x) inside |x| < 1 and blow up outside, while 1/(1−x) carries on: the model case of analytic continuation. | continuation |
 | `visualizations/z-function.js` | **Hardy Z-function** — Real-valued Z(t) along the critical line; every sign change is a zero of ζ on the line. Pan along t, zeros marked. | zeros |
 | `visualizations/zeta-curve.js` | **The image of a vertical line** — Trace ζ(σ+it) as t increases, σ on a slider: at σ = 1/2 the curve keeps passing through 0; nearby σ it misses. | zeros |
@@ -1014,7 +1015,7 @@ check-site all pass, with 12 finished and 0 pending.
 - **Numbers in a plane** — Real and imaginary parts, the complex plane.
 - **Multiplication as rotation** — Geometric meaning; powers of i. *Go deeper:* Euler's formula.
 - **Raising n to a complex power** — Real part shrinks, imaginary part spins. *Viz:* `complex-spiral`. *Go deeper:* Why n^{−it} = e^{−it ln n}.
-- **Seeing a complex function** — Domain colouring; reading zeros and poles on simple examples. *Viz:* `domain-coloring`. *Go deeper:* Holomorphic functions and why they are so rigid.
+- **Seeing a complex function** — Domain colouring; reading zeros and poles on simple examples. Then the same functions as grid warps. *Viz:* `domain-coloring`, `grid-warp`. *Go deeper:* Holomorphic functions and why they are so rigid.
 
 **Accuracy checks**
 - [x] Keep notation consistent with later pages: s = σ + it (introduced in "Numbers in a plane")
@@ -1044,10 +1045,10 @@ check-site all pass, with 12 finished and 0 pending.
 - Why the trivial zeros come from the Gamma/sine factor
 
 **Sections**
-- **Where the sum breaks down** — Convergence only for Re(s) > 1.
+- **Where the sum breaks down** — Convergence only for Re(s) > 1, and no zeros there. *Viz:* `grid-warp` on ζ. *Go deeper:* Why the image sits inside a ring.
 - **A simpler example** — Geometric series vs. 1/(1−x). *Viz:* `geometric-continuation`. *Go deeper:* The identity theorem.
 - **Continuing ζ** — First to Re(s) > 0 via the alternating series, then everywhere; the pole at s = 1. *Go deeper:* Eta function formula.
-- **The mirror: functional equation** — Symmetry about Re(s) = 1/2. *Viz:* `domain-coloring`. *Go deeper:* Full functional equation; ξ(s).
+- **The mirror: functional equation** — Symmetry about Re(s) = 1/2. *Viz:* `domain-coloring`, `grid-warp` on the extended ζ. *Go deeper:* Full functional equation; ξ(s).
 - **Trivial zeros** — Zeros at −2, −4, −6, … and why they're 'trivial'. *Go deeper:* Gamma/sine factor.
 - **About −1/12** — What ζ(−1) = −1/12 does and does not mean.
 
